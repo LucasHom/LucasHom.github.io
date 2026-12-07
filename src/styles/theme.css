@@ -1,0 +1,89 @@
+/* ==========================================================================
+   theme.css: THE ONLY PLACE TO RESTYLE THE WHOLE SITE.
+   Colors, fonts, sizes and motion all live here as "tokens" (CSS variables).
+   Change a value here and every page updates. Think of it like a shared
+   ScriptableObject of settings that every prefab reads from.
+   ========================================================================== */
+
+/* ---------- fonts (files live in public/fonts/) ---------- */
+@font-face {
+  font-family: 'Hiruko';
+  src: url('/fonts/hiruko-black-alternate.ttf') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+}
+/* Nunito: soft, rounded "game dialogue" font (music page text box) */
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/nunito-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cascadia Code';
+  src: url('/fonts/cascadia-code-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cascadia Code';
+  src: url('/fonts/cascadia-code-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cascadia Code';
+  src: url('/fonts/cascadia-code-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- colors ----------
+     Placeholder palette: swap these once your art sets the real colors. */
+  --paper: #eef1f1;          /* page background, light grey */
+  --paper-light: #fbfcfb;    /* cards / paper sheets */
+  --ink: #1d2830;            /* main text */
+  --ink-soft: #4e5d66;       /* secondary text (still passes contrast on paper) */
+  --aqua: #8fd3e8;           /* accent 1 */
+  --sky: #a8cdee;            /* accent 2 */
+  --aqua-deep: #1f6f87;      /* accent for links/focus: dark enough to read */
+  --kraft: #e6dcc6;          /* muted paper accent (tape, labels) */
+  --sage: #cfdcc8;           /* muted paper accent 2 */
+
+  --grid-line: rgb(31 111 135 / 0.07);   /* graph-paper lines */
+  /* home wallpaper (your desktop wallpaper, in white with blue-tinted depth) */
+  --wall-top: #f1f4f7;                   /* gradient: near-white at the top… */
+  --wall-bottom: #cdd7e3;                /* …soft blue-grey at the bottom */
+  --tile-rim: rgb(255 255 255 / 0.30);   /* the rim around each tile */
+  --tile-face: rgb(255 255 255 / 0.34);  /* the tile face (sits on the rim, so it's lighter) */
+  /* CRT texture over the wallpaper (0 = off). Raise for a stronger look. */
+  --crt-bands: 0.012;                   /* soft horizontal bands */
+  --crt-band-size: 18px;                 /* height of each band */
+  --focus: var(--aqua-deep);
+
+  /* ---------- type ---------- */
+  --font-display: 'Hiruko', 'Arial Black', system-ui, sans-serif; /* headings + name */
+  --font-body: 'Cascadia Code', ui-monospace, Consolas, monospace; /* everything else */
+  --text-s: 0.8125rem;
+  --text-m: 0.9375rem;
+  --text-l: 1.25rem;
+  --text-xl: clamp(2rem, 5vw, 3rem);
+  --text-name: clamp(2.6rem, 9vw, 5rem);
+
+  /* ---------- shapes & sizes ---------- */
+  --radius-tile: 22%;        /* rounded-square icons (relative = 3DS feel) */
+  --radius-card: 6px;
+  --icon-size: 92px;         /* home icon tiles */
+  --page-width: 960px;
+  --gap: 1.25rem;
+  --mini-player-h: 56px;     /* content gets this much bottom padding so the player never covers it */
+
+  /* ---------- motion ----------
+     The site is instant: no page transitions or hover easing. The only
+     moving things are listed here. */
+  --hover-scale: 1.1;        /* icons snap to 1.1x on hover/focus */
+  --bob-time: 1.6s;          /* home art bob: time for one move up OR down */
+  --bob-height: 3px;         /* home art bob: how far it moves each way */
+}

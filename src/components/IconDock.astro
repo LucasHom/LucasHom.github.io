@@ -1,0 +1,37 @@
+---
+// IconDock: the row of icons from src/data/home-grid.yaml.
+// Used big on the home screen and small at the top of every other page.
+import IconTile from './IconTile.astro';
+import { getHomeIcons } from '../lib/site';
+
+interface Props { size?: 'large' | 'small' }
+const { size = 'large' } = Astro.props;
+const icons = await getHomeIcons();
+
+// which icon is the page we're on? ("/" only matches the home page itself)
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+---
+
+<nav class:list={['dock', size]} aria-label="sections">
+  <ul>
+    {icons.map((icon) => <IconTile {...icon} current={isCurrent(icon.href)} />)}
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--dock-gap, 2.25rem);
+    margin: 0;
+    padding: 0;
+  }
+  .small {
+    --icon-size: 72px;   /* icon size on projects / music / about */
+    --dock-gap: 1.75rem;
+  }
+  .small ul { justify-content: flex-start; }
+</style>

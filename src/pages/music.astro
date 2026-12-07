@@ -1,0 +1,159 @@
+---
+// Music page: the full player. Tracks live in src/content/music/tracks.yaml.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FullPlayer from '../components/FullPlayer.astro';
+import Sheet from '../components/Sheet.astro';
+
+const tracks = (await getCollection('music')).flatMap((m) => m.data.tracks);
+---
+
+<BaseLayout title="original music" page="music">
+  <!-- two speakers hanging from the top of the page, beside the paper -->
+  <div class="speakers" aria-hidden="true">
+    <div class="rig left">
+      <img class="speaker" src="/art/props/speaker.png" alt="" width="280" height="614" />
+      <span class="note n1"></span><span class="note n2"></span><span class="note n3"></span>
+    </div>
+    <div class="rig right">
+      <img class="speaker" src="/art/props/speaker.png" alt="" width="280" height="614" />
+      <span class="note n1"></span><span class="note n2"></span><span class="note n3"></span>
+    </div>
+  </div>
+  <main class="page">
+    <Sheet pin="blue" seed={3}> {/* pin color = the music icon blue */}
+      <FullPlayer tracks={tracks} />
+    </Sheet>
+    <!-- Lucas's real AirPods case, left lying beside the player -->
+    <img class="airpods" src="/art/props/airpods-case.png" alt="" width="640" height="532" />
+    <!-- a suitcase record player beside the middle of the player -->
+    <img class="record-player" src="/art/props/record-player.png" alt="" width="718" height="631" />
+  </main>
+</BaseLayout>
+
+<style>
+  /* a strip across the top of the page that cuts off anything past the
+     screen edge (so a speaker hanging off the side never adds a sideways scroll) */
+  .speakers {
+    --speaker-w: 180px;          /* speaker size */
+    --gap: 80px;                 /* space between the paper and each speaker (bigger = further out) */
+    position: absolute;          /* measured from the very top of the page */
+    inset: 0 0 auto 0;
+    height: 560px;               /* tall enough for the lowest speaker */
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+  }
+  /* rig = one speaker + the notes coming out of it. --page-width is the paper's width */
+  .rig { position: absolute; width: var(--speaker-w); }
+  .rig.left  { top: -70px; left:  calc(50% - var(--page-width) / 2 - var(--speaker-w) - var(--gap)); } /* top: how low it hangs */
+  .rig.right { top: 0px;   right: calc(50% - var(--page-width) / 2 - var(--speaker-w) - var(--gap)); }
+  .speaker {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform-origin: 50% 0;     /* swings from where the chains hang */
+    filter: drop-shadow(3px 4px 2px rgb(29 40 48 / 0.25)); /* same shadow as the pin */
+  }
+  .rig.right .speaker {
+    transform: scaleX(-1);       /* flipped to face the other way */
+    filter: drop-shadow(-3px 4px 2px rgb(29 40 48 / 0.25)); /* flipped too, so the shadow still falls right */
+  }
+
+  /* while music plays: a gentle sway on the chains */
+  .speakers.is-playing .speaker { animation: sway var(--sway-time, 2.4s) ease-in-out infinite alternate; }
+  .speakers.is-playing .rig.right .speaker { animation-delay: -1.2s; }   /* out of step with the left one */
+  @keyframes sway {
+    from { rotate: -1.5deg; }    /* how far it swings */
+    to   { rotate: 1.5deg; }
+  }
+
+  /* music notes (the QuarterNote sprites) floating out of the speakers while
+     music plays: each rises, drifts outward, and fades, then starts over */
+  .note {
+    --s: 4;                      /* note size: art pixels -> screen pixels (whole numbers stay crisp) */
+    display: none;
+    position: absolute;
+    top: 66%;                    /* where the notes start: the middle of the speaker's front */
+    left: var(--front);
+    width: calc(9px * var(--s));
+    height: calc(9px * var(--s));
+    background: url(/art/mural/quarternote-Fundamentals4-03.png) center / contain no-repeat;
+    image-rendering: pixelated;
+    opacity: 0;
+  }
+  .note.n2 { width: calc(6px * var(--s)); background-image: url(/art/mural/quarternote-Fundamentals4-02.png); }
+  .speakers.is-playing .note {
+    display: block;
+    animation: float var(--note-time, 2.7s) linear infinite;
+  }
+  .note.n2 { animation-delay: -0.9s !important; }
+  .note.n3 { animation-delay: -1.8s !important; left: calc(var(--front) - 12%); }
+  /* --dir: which way the notes drift (away from the paper) */
+  /* --front: how far across the speaker its front (the grille side) is */
+  .rig.left  { --dir: -1; --front: 58%; }
+  .rig.right { --dir: 1;  --front: 34%; }   /* flipped, so its front is on the other side */
+  @keyframes float {
+    0%   { opacity: 0; translate: 0 0; rotate: 0deg; }
+    15%  { opacity: 1; }
+    70%  { opacity: 1; }
+    100% { opacity: 0; translate: calc(var(--dir) * 70px) -170px; rotate: calc(var(--dir) * 20deg); } /* how far they travel */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .speakers.is-playing .speaker { animation: none; }
+    .speakers.is-playing .note { display: none; }
+  }
+
+  /* the AirPods case, lying in the right margin beside the bottom of the player */
+  .page { position: relative; }
+  .airpods {
+    position: absolute;
+    bottom: 1.5rem;              /* how far up from the bottom of the player */
+    right: -250px;               /* how far out to the right of the paper */
+    width: 220px;                /* case size */
+    height: auto;
+    rotate: 10deg;
+    pointer-events: none;
+    filter: drop-shadow(3px 4px 2px rgb(29 40 48 / 0.25)); /* same shadow as the pin */
+  }
+  /* the record player, in the left margin halfway down the player */
+  .record-player {
+    position: absolute;
+    top: 50%;                    /* how far down the page (50% = the middle) */
+    left: -300px;                /* how far out to the left of the paper */
+    width: 260px;                /* record player size */
+    height: auto;
+    translate: 0 -50%;
+    transform: scaleX(-1);       /* flipped to face the paper */
+    pointer-events: none;
+    filter: drop-shadow(-3px 4px 2px rgb(29 40 48 / 0.25)); /* flipped too, so the shadow still falls right */
+  }
+  /* things hanging past the screen edge never add a sideways scroll */
+  :global(body[data-page='music']) { overflow-x: clip; }
+
+  /* not enough room beside the paper on smaller screens */
+  @media (max-width: 1240px) { .speakers, .airpods, .record-player { display: none; } }
+</style>
+
+<script>
+  // Speakers only move while music plays: this switches them on and off.
+  import { getPlayer, type PlayerState } from '../scripts/player';
+
+  let stop: (() => void) | null = null;
+
+  function setup() {
+    stop?.();
+    const box = document.querySelector<HTMLElement>('.speakers');
+    const player = getPlayer();
+    if (!box || !player) return;
+    const render = (s: PlayerState) => box.classList.toggle('is-playing', s.playing);
+    const onUpdate = (e: Event) => render((e as CustomEvent<PlayerState>).detail);
+    document.addEventListener('player:update', onUpdate);
+    render(player.state());
+    stop = () => document.removeEventListener('player:update', onUpdate);
+  }
+
+  document.addEventListener('astro:page-load', setup);
+  document.addEventListener('astro:before-swap', () => stop?.());
+</script>

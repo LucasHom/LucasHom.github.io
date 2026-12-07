@@ -1,0 +1,35 @@
+# ==========================================================================
+# home-grid.yaml: the row of icons ("apps"). It sits under your art on the
+# home screen and at the top of every other page, so it doubles as the menu.
+#
+# TO ADD AN ICON: copy a block below, change it, and put it where you want
+# it in the list (top = leftmost). Keep it to a handful so the home screen
+# stays mostly art.
+#   label:  text under the icon
+#   href:   the page it opens
+#   color:  color of the square inside the white frame (bright, like DSi menu colors)
+#   icon:   optional: /icons/<name>.png, a white symbol drawn on the color.
+#           More icons to pick from: assets/kenney-game-icons/white/ (copy
+#           the one you want into public/icons/ first)
+# ==========================================================================
+
+icons:
+  - label: home
+    href: /
+    color: "#f26d21"   # orange
+    icon: /icons/home.png
+
+  - label: projects
+    href: /projects
+    color: "#f5b30c"   # yellow
+    icon: /icons/wrench.png
+
+  - label: music
+    href: /music
+    color: "#2f8ee0"   # blue
+    icon: /icons/musicOn.png
+
+  - label: about
+    href: /about
+    color: "#3fb34f"   # green
+    icon: /icons/singleplayer.png

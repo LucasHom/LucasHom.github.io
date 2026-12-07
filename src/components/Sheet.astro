@@ -1,0 +1,48 @@
+---
+// Sheet: a sheet of paper with slightly rough, hand-cut edges, optionally
+// pinned to the wall with a pushpin.
+// Wrap page content in it: <Sheet pin="blue">  (blue, green or yellow: public/art/pins/)...</Sheet>
+import { seeded } from '../lib/site';
+import Pin from './Pin.astro';
+
+interface Props { pin?: string; seed?: number; class?: string }
+const { pin, seed = 7, class: cls = '' } = Astro.props;
+
+// Build a clip-path with tiny random nicks along each edge (max 2.5px),
+// so the paper looks cut by hand rather than perfectly straight.
+const rand = seeded(seed);
+const j = () => (rand() * 2.5).toFixed(2);
+const pts: string[] = [];
+const steps = 18;
+for (let i = 0; i <= steps; i++) pts.push(`${(i / steps) * 100}% ${j()}px`);                        // top
+for (let i = 1; i <= steps; i++) pts.push(`calc(100% - ${j()}px) ${(i / steps) * 100}%`);           // right
+for (let i = steps - 1; i >= 0; i--) pts.push(`${(i / steps) * 100}% calc(100% - ${j()}px)`);       // bottom
+for (let i = steps - 1; i >= 1; i--) pts.push(`${j()}px ${(i / steps) * 100}%`);                    // left
+const clip = `polygon(${pts.join(', ')})`;
+---
+
+<div class:list={['sheet-wrap', cls]}>
+  {pin && <span class="pin-spot"><Pin color={pin} /></span>}
+  <div class="sheet" style={`clip-path: ${clip}`}>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .sheet-wrap { position: relative; }
+  .sheet {
+    background: var(--paper-light);
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    /* soft shadow is drawn by the wrapper so the clip-path doesn't cut it */
+  }
+  .sheet-wrap { filter: drop-shadow(0 1px 1.5px rgb(29 40 48 / 0.10)); }
+
+  /* the pushpin, stuck in near the top middle */
+  .pin-spot {
+    position: absolute;
+    z-index: 3;
+    top: -22px;
+    left: 50%;
+    translate: -50% 0;
+  }
+</style>

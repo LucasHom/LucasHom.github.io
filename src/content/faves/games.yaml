@@ -1,0 +1,32 @@
+# ==========================================================================
+# faves/games.yaml: the "games" row of your favorites (on the about page).
+# Pictures only: each favorite is one square image, all the same size.
+# Only the first 4 entries show.
+#
+#   title: the name (screen readers read it; it shows on hover)
+#   image: put the file in public/faves/games/ and write its path here
+#   link:  optional, makes the picture clickable
+#
+# TO ADD A WHOLE NEW ROW: copy this file with a new name (e.g. books.yaml)
+# and change title/order. It appears on the about page automatically.
+# ==========================================================================
+
+title: games
+order: 1                 # lower number = shown first
+
+entries:
+  - title: "The Legend of Zelda: Breath of the Wild"
+    image: /faves/games/breath-of-the-wild.jpg
+    link:                        # optional
+
+  - title: "Inscryption"
+    image: /faves/games/inscryption.jpg
+    link:                        # optional
+
+  - title: "Yo-kai Watch 2: Bony Spirits"
+    image: /faves/games/yokai-watch-2.jpg
+    link:                        # optional
+
+  - title: "Stardew Valley"
+    image: /faves/games/stardew-valley.jpg
+    link:                        # optional

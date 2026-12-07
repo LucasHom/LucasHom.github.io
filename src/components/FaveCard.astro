@@ -1,0 +1,44 @@
+---
+// FaveCard: one favorite, shown as a square picture tile (3DS app-icon style).
+// No text on the page: the title is the picture's alt text and hover tooltip.
+// Until the picture exists, a placeholder slot shows where to put it.
+// TEMPLATE for the `faves` schema in src/content.config.ts.
+import { assetExists } from '../lib/site';
+
+interface Props {
+  title: string;
+  image?: string | null;
+  link?: string | null;
+}
+const { title, image, link } = Astro.props;
+const has = assetExists(image);
+const Tag = link ? 'a' : 'div';
+---
+
+<li class="fave">
+  <Tag class="tile" href={link || undefined} title={title}>
+    {
+      has ? (
+        <img src={image} alt={title} loading="lazy" decoding="async" />
+      ) : (
+        <span class="slot" role="img" aria-label={title}>
+          <span>{image || 'image'}</span>
+        </span>
+      )
+    }
+  </Tag>
+</li>
+
+<style>
+  .fave { list-style: none; }
+  .tile {
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: var(--radius-tile);
+    box-shadow: 0 2px 5px rgb(29 40 48 / 0.2);
+  }
+  a.tile:hover { scale: 1.1; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .slot { height: 100%; border-radius: inherit; }
+</style>

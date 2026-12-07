@@ -1,0 +1,76 @@
+---
+// ToolChips: the tools a project was made with (the `tools:` list in a project's .md),
+// shown as logo tiles. The name appears on hover.
+// Each tool needs a logo in public/icons/tools/ named after the tool, in lowercase
+// with dashes ("#" → "sharp", "+" → "plus"):
+//   Unity → unity.svg   Netcode for GameObjects → netcode-for-gameobjects.svg
+//   C# → csharp.svg     FL Studio → fl-studio.png
+// Logos are full square app icons (their own background); the corners get rounded here.
+// A tool with no logo file falls back to a small text chip, so add its logo.
+// Used by: src/pages/projects/[slug].astro (big) and src/pages/projects/index.astro (small)
+import { assetExists } from '../lib/site';
+
+interface Props {
+  tools: string[];
+  small?: boolean;
+}
+const { tools, small = false } = Astro.props;
+const slug = (t: string) =>
+  t.toLowerCase().replace(/#/g, 'sharp').replace(/\+/g, 'plus').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const logo = (t: string) => {
+  const svg = `/icons/tools/${slug(t)}.svg`;
+  const png = `/icons/tools/${slug(t)}.png`;
+  return assetExists(svg) ? svg : assetExists(png) ? png : null;
+};
+---
+
+{
+  tools.length > 0 && (
+    <ul class:list={['tools', { small }]} aria-label="made with">
+      {tools.map((t) => {
+        const l = logo(t);
+        return (
+          <li>
+            {l ? (
+              <img class="icon" src={l} alt={t} title={t} width="64" height="64" />
+            ) : (
+              <span class="chip">{t}</span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  )
+}
+
+<style>
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .icon {
+    display: block;
+    width: 2.5rem;                     /* logo size on the project page */
+    height: 2.5rem;
+    border-radius: var(--radius-tile);
+    filter: drop-shadow(0 1px 1.5px rgb(29 40 48 / 0.3)); /* follows the logo's shape (round Steam logo too) */
+  }
+  .chip {
+    display: block;
+    padding: 0.3em 0.8em;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-size: var(--text-s);
+    font-weight: 700;
+    box-shadow: 0 1px 3px rgb(29 40 48 / 0.18);
+  }
+  .small { gap: 0.35rem; }
+  .small .icon { width: 1.6rem; height: 1.6rem; }   /* logo size on the projects list */
+  .small .chip { font-size: 0.7rem; padding: 0.2em 0.65em; }
+</style>

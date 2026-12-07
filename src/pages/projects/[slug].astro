@@ -1,0 +1,96 @@
+---
+// One project's page. Builds a page for every file in src/content/projects/.
+// TEMPLATE for the `projects` schema in src/content.config.ts: if you add a
+// field there (e.g. year), show it here, e.g. <p>{data.year}</p>
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaperImage from '../../components/PaperImage.astro';
+import Sheet from '../../components/Sheet.astro';
+import ToolChips from '../../components/ToolChips.astro';
+import { assetExists } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={data.title} page="project" description={data.summary} backHref="/projects" backLabel="all projects">
+  {
+    assetExists(data.background) && (
+      <div class="bg" style={`background-image: url('${data.background}')`} aria-hidden="true" />
+    )
+  }
+  <main class="page">
+    <Sheet pin="yellow" seed={data.title.length}> {/* pin color = the projects icon yellow */}
+      <div class="top">
+        <PaperImage src={data.cover} alt={data.coverAlt} label="cover art" ratio="16 / 9" />
+        <div>
+          <div class="body"><Content /></div>
+          {data.tools?.length > 0 && <div class="made-with"><ToolChips tools={data.tools} /></div>}
+          {
+            data.playLinks.length > 0 && (
+              <p class="play">
+                {data.playLinks.map((l) => <a class="button" href={l.url}>{l.label}</a>)}
+              </p>
+            )
+          }
+        </div>
+      </div>
+
+      {
+        data.screenshots.length > 0 && (
+          <section>
+            <h2>screenshots</h2>
+            <ul class="shots">
+              {data.screenshots.map((s) => (
+                <li>
+                  <PaperImage src={s.src} alt={s.alt} label="screenshot" ratio="auto" /> {/* auto = the screenshot's own shape, never cropped */}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </Sheet>
+  </main>
+</BaseLayout>
+
+<style>
+  /* the game's background art, very faint, behind everything */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.16;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.75rem;
+    align-items: start;
+    padding-top: 1.75rem;        /* room under the pin so it doesn't cover the cover art */
+    margin-bottom: 1.5rem;
+  }
+  .made-with { margin: 1rem 0; }
+  .play { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    align-items: start;          /* tall and wide screenshots keep their own heights */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .shots li { position: relative; }
+  @media (max-width: 700px) {
+    .top { grid-template-columns: 1fr; }
+  }
+</style>

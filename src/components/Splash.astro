@@ -1,0 +1,140 @@
+---
+// Splash: the top of the home screen. Your sprites are packed into one
+// "mural" (like a Smash Bros. poster), with your name on top like a game logo.
+// The mural bobs gently as one piece (3DS home banner); the name stays still.
+// Content: src/data/site.yaml → name, mural.
+// Bob speed/height: --bob-time / --bob-height in theme.css.
+//
+// How the mural is measured: it's a 240 × 135 grid of "art pixels". The site
+// picks the biggest WHOLE number of screen pixels per art pixel that fits, so
+// every sprite stays perfectly crisp at any window size.
+import { pngSize } from '../lib/site';
+
+interface Props {
+  name: string;
+  handle: string;
+  nameY: number;
+  mural: { src?: string | null; alt: string; x: number; y: number; scale: number; tilt: number; tint?: string | null; tintMode: 'multiply' | 'bright' }[];
+}
+const { name, mural, nameY } = Astro.props;
+const editing = import.meta.env.DEV; // the mural editor only exists on the dev server
+
+const pieces = mural.flatMap((m, i) => {
+  const size = pngSize(m.src);
+  if (!size) return []; // missing file: skip it
+  return [{ ...m, i, w: size.w * m.scale, h: size.h * m.scale }];
+});
+---
+
+<section class="splash" aria-label="intro">
+  <div class="bob">
+    <div class="mural">
+      {
+        pieces.map((p) => (
+          <span class="piece" data-i={p.i} style={`--x:${p.x}; --y:${p.y}; --w:${p.w}; --h:${p.h}; rotate:${p.tilt}deg`}>
+            <img src={p.src} alt={p.alt} />
+            {p.tint && <span class:list={['tint', p.tintMode]} style={`--tint:${p.tint}; --src:url(${p.src})`} />}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+  <div class="name" style={`--name-y:${nameY}`}>
+    <h1>{name}</h1>
+  </div>
+</section>
+{editing && <script is:inline type="module" src="/__mural/editor.js"></script>}
+
+<style>
+  .splash {
+    position: relative;
+    height: 100%;
+    container-type: size; /* lets sizes below scale with this box (cqh / cqw units) */
+    display: grid;
+    place-items: center;
+    /* one art pixel = --p screen pixels (a whole number, at least 1) */
+    --p: max(1px, round(down, min(100cqw / 240, 100cqh / 135), 1px));
+    --lift: 9; /* raises the whole mural (and name) this many art pixels (9 = centered under the icons) */
+  }
+
+  /* the mural layer bobs as one piece */
+  .bob {
+    grid-area: 1 / 1;
+    animation: bob var(--bob-time) ease-in-out infinite alternate;
+  }
+  @keyframes bob {
+    from { translate: 0 calc(var(--bob-height) * -1); }
+    to   { translate: 0 var(--bob-height); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bob { animation: none; }
+  }
+
+  .mural {
+    position: relative;
+    top: calc(var(--lift) * -1 * var(--p));
+    width: calc(240 * var(--p));
+    height: calc(135 * var(--p));
+    /* no clipping: sprites may poke past the edges */
+  }
+  /* each sprite: x = its center, y = where its feet are (bottom edge).
+     Later sprites in the list sit on top of earlier ones. */
+  .piece {
+    position: absolute;
+    isolation: isolate; /* the tint only mixes with this one sprite */
+    left: calc((var(--x) - var(--w) / 2) * var(--p));
+    top: calc((var(--y) - var(--h)) * var(--p));
+    width: calc(var(--w) * var(--p));
+    height: calc(var(--h) * var(--p));
+    transform-origin: 50% 100%; /* tilts pivot on the sprite's feet */
+  }
+  .piece img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  /* tint: works like a Unity SpriteRenderer color. The color is multiplied
+     onto the sprite: white parts become the tint, dark outlines stay dark. */
+  .tint {
+    position: absolute;
+    inset: 0;
+    background: var(--tint);
+    mix-blend-mode: multiply;
+    -webkit-mask: var(--src) 0 0 / 100% 100%;
+    mask: var(--src) 0 0 / 100% 100%;
+    image-rendering: pixelated;
+  }
+  /* bright: like multiply, but greys light up into a vivid color instead of
+     a dark one (outlines still stay dark) */
+  .tint.bright { mix-blend-mode: overlay; }
+
+  /* the title: still, over the mural: dark letters with a white outline,
+     over a soft dark shade, so it reads on top of busy art */
+  .name {
+    grid-area: 1 / 1;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    /* sits over the lower part of the mural, like a game logo.
+       Set by muralNameY in site.yaml (art pixels). */
+    translate: 0 calc((var(--name-y) - var(--lift)) * var(--p));
+  }
+  /* soft dark shade behind the name that fades out before the edges */
+  .name::before {
+    content: '';
+    position: absolute;
+    inset: -120% -40%;    /* how far the shade spreads past the name */
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgb(16 22 32 / 0.8), rgb(16 22 32 / 0.6) 50%, transparent); /* darkness: center, middle */
+  }
+  .name h1 {
+    margin: 0;
+    font-size: min(19cqh, 8.5cqw);
+    line-height: 0.95;
+    letter-spacing: 0.03em;
+    color: var(--ink);                  /* dark letters */
+    -webkit-text-stroke: 0.14em #fff;   /* white outline (thickness) */
+    paint-order: stroke fill;           /* outline sits behind the letters */
+  }
+
+  @media (max-aspect-ratio: 1 / 1) {
+    .name h1 { font-size: 12cqw; }
+  }
+</style>

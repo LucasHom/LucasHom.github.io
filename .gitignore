@@ -1,0 +1,19 @@
+# build output (GitHub builds this for you, so it's never committed)
+dist/
+.astro/
+
+# installed packages (recreated by `npm install`)
+node_modules/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# inspiration images: kept on your computer, never shipped
+references/*
+!references/README.md
+
+# Claude Code's local preview settings
+.claude/

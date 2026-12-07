@@ -1,0 +1,60 @@
+---
+// SocialLinks: a row of square icon links (GitHub, itch.io…), each in its
+// brand color. Edit them in src/data/site.yaml → links (icon + color).
+// Icons live in public/icons/social/ (Font Awesome brand icons, CC BY 4.0;
+// the credit is kept inside each .svg).
+// size: square size in rem (footer 3.5, about page 2.6).
+import { getSite, assetExists } from '../lib/site';
+interface Props { size?: number }
+const { size = 3.5 } = Astro.props;
+const site = await getSite();
+---
+
+<ul class="social" style={`--size: ${size}rem; --gap: ${size * 0.43}rem`}>
+  {
+    site.links.map((l) => {
+      const src = l.icon ? `/icons/social/${l.icon}.svg` : null;
+      return (
+        <li>
+          <a href={l.url} aria-label={l.label} title={l.label} style={`--brand: ${l.color ?? 'var(--ink)'}`}>
+            {src && assetExists(src) ? <span class="logo" style={`--src: url(${src})`} aria-hidden="true" /> : l.label}
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .social { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); list-style: none; margin: 0; padding: 0; }
+  /* the colored square: lighter at the top, deeper at the bottom (like the
+     squares inside the app icons) */
+  a {
+    display: grid;
+    place-items: center;
+    width: var(--size);        /* square size */
+    aspect-ratio: 1;
+    border-radius: calc(var(--size) * 0.17);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--brand), white 18%),
+      var(--brand) 55%,
+      color-mix(in srgb, var(--brand), black 10%)
+    );
+    box-shadow: 0 1px 3px rgb(30 60 110 / 0.18);
+  }
+  .logo {
+    display: block;
+    width: 55%;                /* white symbol size inside the square */
+    height: 55%;
+    background: currentColor;
+    -webkit-mask: var(--src) center / contain no-repeat;
+    mask: var(--src) center / contain no-repeat;
+  }
+  /* hover: snap to 1.1x, like the app icons (no animation) */
+  @media (hover: hover) { a:hover { transform: scale(var(--hover-scale)); } }
+</style>

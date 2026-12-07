@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+// PageHeader: the icon row (small) + page title at the top of every subpage.
+import IconDock from './IconDock.astro';
+
+interface Props { title: string; backHref?: string; backLabel?: string }
+const { title, backHref, backLabel } = Astro.props;
+---
+
+<header class="page-header page">
+  <IconDock size="small" />
+  {backHref && <a class="back" href={backHref}><Icon name="arrowLeft" />{backLabel ?? 'back'}</a>}
+  <h1>{title}</h1>
+</header>
+
+<style>
+  .page-header { padding-top: 1.5rem; }
+  .back { display: inline-flex; align-items: center; gap: 0.5em; margin-top: 1.5rem; font-size: var(--text-l); } /* "all projects" link size */
+  h1 { margin-top: 1.25rem; }
+  .back + h1 { margin-top: 0.5rem; }
+</style>

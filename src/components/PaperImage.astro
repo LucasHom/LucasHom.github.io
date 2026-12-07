@@ -1,0 +1,37 @@
+---
+// PaperImage: shows an image if the file exists in public/,
+// otherwise a dashed "art slot" placeholder telling you where to put it.
+import { assetExists } from '../lib/site';
+
+interface Props {
+  src?: string | null;
+  alt?: string;
+  label?: string;       // placeholder text, e.g. "cover art"
+  ratio?: string;       // e.g. "16 / 9"; "auto" = the image's own shape (placeholder stays 16 / 9)
+  class?: string;
+}
+const { src, alt = '', label = 'art slot', ratio = '4 / 3', class: cls = '' } = Astro.props;
+const has = assetExists(src);
+---
+
+{
+  has ? (
+    <img class:list={['paper-image', cls]} src={src} alt={alt} loading="lazy" decoding="async" style={`aspect-ratio: ${ratio}`} />
+  ) : (
+    <div class:list={['slot', cls]} style={`aspect-ratio: ${ratio === 'auto' ? '16 / 9' : ratio}`} aria-hidden="true">
+      <span>
+        {label}
+        {src && <small>{src}</small>}
+      </span>
+    </div>
+  )
+}
+
+<style>
+  .paper-image {
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    background: var(--paper-light);
+  }
+</style>

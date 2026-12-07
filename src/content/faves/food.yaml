@@ -1,0 +1,32 @@
+# ==========================================================================
+# faves/food.yaml: the "food" row of your favorites (on the about page).
+# Pictures only: each favorite is one square image, all the same size.
+# Only the first 4 entries show.
+#
+#   title: the name (screen readers read it; it shows on hover)
+#   image: put the file in public/faves/food/ and write its path here
+#   link:  optional, makes the picture clickable
+#
+# TO ADD A WHOLE NEW ROW: copy this file with a new name (e.g. books.yaml)
+# and change title/order. It appears on the about page automatically.
+# ==========================================================================
+
+title: food
+order: 4                 # lower number = shown first
+
+entries:
+  - title: "Peking duck"
+    image: /faves/food/peking-duck.jpg
+    link:                        # optional
+
+  - title: "Toro nigiri"
+    image: /faves/food/toro-nigiri.jpg
+    link:                        # optional
+
+  - title: "Stir-fried rice cakes"
+    image: /faves/food/rice-cakes.jpg
+    link:                        # optional
+
+  - title: "Xiao long bao"
+    image: /faves/food/xiao-long-bao.jpg
+    link:                        # optional

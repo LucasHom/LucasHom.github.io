@@ -1,0 +1,109 @@
+/* ==========================================================================
+   global.css: base styles used on every page.
+   Colors / fonts / motion come from theme.css. Restyle there first.
+   ========================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  /* graph paper: two sets of faint lines */
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-m);
+  line-height: 1.65;
+  /* room at the bottom so the mini player never covers content */
+  padding-bottom: calc(var(--mini-player-h) + 2rem);
+}
+
+/* home uses the tile wallpaper instead of graph paper */
+body[data-page='home'] { background-image: none; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: var(--text-xl); }
+h2 { font-size: var(--text-l); }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--aqua-deep); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+img { max-width: 100%; display: block; }
+
+/* one clear, consistent keyboard focus ring */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page {
+  width: min(100% - 2rem, var(--page-width));
+  margin-inline: auto;
+  padding-top: 1.5rem;
+}
+
+.muted { color: var(--ink-soft); }
+
+/* ---------- placeholder art slot (shown until real art exists) ---------- */
+.slot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 10px, rgb(29 40 48 / 0.03) 10px 11px),
+    var(--paper-light);
+  border: 1.5px dashed rgb(29 40 48 / 0.22);
+  border-radius: var(--radius-card);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  text-align: center;
+  padding: 0.5rem;
+}
+.slot small { display: block; opacity: 0.7; font-size: 0.7rem; word-break: break-all; }
+
+/* ---------- buttons (play links etc.) ----------
+   Same look as the music page player buttons: dark fill, white text.
+   Hover: snaps to 1.1x, no animation. */
+.button {
+  display: inline-block;
+  padding: 0.5em 1.1em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+@media (hover: hover) { .button:hover { transform: scale(var(--hover-scale)); } }
+.button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- no motion ----------
+   Pages swap instantly: no enter animation, no cross-fade. The router is only
+   there so the music keeps playing between pages. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) { animation: none; }

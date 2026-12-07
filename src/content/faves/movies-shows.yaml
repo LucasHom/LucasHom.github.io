@@ -1,0 +1,32 @@
+# ==========================================================================
+# faves/movies-shows.yaml: the "movies & shows" row of your favorites (on the about page).
+# Pictures only: each favorite is one square image, all the same size.
+# Only the first 4 entries show.
+#
+#   title: the name (screen readers read it; it shows on hover)
+#   image: put the file in public/faves/movies-shows/ and write its path here
+#   link:  optional, makes the picture clickable
+#
+# TO ADD A WHOLE NEW ROW: copy this file with a new name (e.g. books.yaml)
+# and change title/order. It appears on the about page automatically.
+# ==========================================================================
+
+title: movies & shows
+order: 3                 # lower number = shown first
+
+entries:
+  - title: "Project Hail Mary"
+    image: /faves/movies-shows/project-hail-mary.jpg
+    link:                        # optional
+
+  - title: "Regular Show"
+    image: /faves/movies-shows/regular-show.jpg
+    link:                        # optional
+
+  - title: "Catch Me If You Can"
+    image: /faves/movies-shows/catch-me-if-you-can.jpg
+    link:                        # optional
+
+  - title: "Monster"
+    image: /faves/movies-shows/monster.jpg
+    link:                        # optional

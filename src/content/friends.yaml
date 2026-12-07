@@ -1,0 +1,58 @@
+# The polaroid wall on the about page, in order (left to right, top to bottom).
+# Photos live in public/photos/friends/ (keep them ~900px so the page stays fast).
+#   caption: written under the photo
+#   focus:   which part of the photo stays in the square crop, "x% y%"
+#            (50% 50% = middle, 50% 80% = lower middle, 0% 50% = left side ...)
+#   wide:    true = a wide print (4:3) instead of square, so a group photo fits
+#   zoom:    1.5 = zoom in 1.5x toward `focus`
+#   holder:  what holds it to the wall: blue, green, yellow or orange (a pushpin) or clip (a binder clip)
+photos:
+  # 1
+  - src: /photos/friends/osaka.jpg
+    alt: Me and three friends doing peace signs under the Glico sign in Osaka at night
+    caption: "Glico Man + Super Kawaii"
+    holder: clip
+    focus: 50% 78%
+  # 2
+  - src: /photos/friends/twenties-party.jpg
+    alt: Four of us dressed up for a 1920s party in front of gold tinsel
+    caption: "College OG's"
+    holder: clip
+  # 3
+  - src: /photos/friends/gingerbread.jpg
+    alt: Eight friends behind a table of gingerbread houses
+    caption: "Winning Gingerbread Night!"
+    holder: clip
+    focus: 50% 40%
+  # 4
+  - src: /photos/friends/robot-expo.jpg
+    alt: Three of us posing next to a giant robot spider at an expo
+    caption: "Opensauce"
+    holder: clip
+    focus: 35% 50%
+  # 5
+  - src: /photos/friends/lake-day.jpg
+    alt: Four of us sitting in the back of a pickup truck by a lake
+    caption: "South Dakota Home Base"
+    holder: clip
+    wide: true
+    focus: 25% 40%
+    zoom: 1.2
+  # 6
+  - src: /photos/friends/halloween.jpg
+    alt: Four of us in Halloween costumes outside at night
+    caption: "CPGD Halloween + Aaron from Twilight"
+    holder: clip
+    focus: 52% 70%
+    zoom: 1.3
+  # 7
+  - src: /photos/friends/houseboat.jpg
+    alt: Friends on a houseboat at night, pointing at one of us cleaning a fish
+    caption: "Indonesian Child"
+    holder: clip
+  # 8
+  - src: /photos/friends/road-trip.jpg
+    alt: Car selfie with two friends in the back seat
+    caption: "Me at Safari"
+    holder: clip
+    focus: 50% 55%

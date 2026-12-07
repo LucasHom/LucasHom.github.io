@@ -1,0 +1,31 @@
+# Publishes the site every time you push to the `main` branch.
+# GitHub runs `npm run build` for you (like building to WebGL) and hosts the result.
+# One-time setup on github.com: repo Settings → Pages → Source: "GitHub Actions".
+name: deploy to github pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you re-run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

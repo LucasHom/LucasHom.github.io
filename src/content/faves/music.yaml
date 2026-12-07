@@ -1,0 +1,32 @@
+# ==========================================================================
+# faves/music.yaml: the "albums" row of your favorites (on the about page).
+# Pictures only: each favorite is one square image, all the same size.
+# Only the first 4 entries show.
+#
+#   title: the name (screen readers read it; it shows on hover)
+#   image: put the file in public/faves/music/ and write its path here
+#   link:  optional, makes the picture clickable
+#
+# TO ADD A WHOLE NEW ROW: copy this file with a new name (e.g. books.yaml)
+# and change title/order. It appears on the about page automatically.
+# ==========================================================================
+
+title: albums
+order: 2                 # lower number = shown first
+
+entries:
+  - title: "Nectar by Joji"
+    image: /faves/music/nectar.jpg
+    link:                        # optional
+
+  - title: "Twenty Twenty by Djo"
+    image: /faves/music/twenty-twenty.jpg
+    link:                        # optional
+
+  - title: "Songs About Jane by Maroon 5"
+    image: /faves/music/songs-about-jane.jpg
+    link:                        # optional
+
+  - title: "Steven Universe: Season 1 (Original Score)"
+    image: /faves/music/steven-universe-season-1.jpg
+    link:                        # optional

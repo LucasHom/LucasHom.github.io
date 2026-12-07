@@ -1,0 +1,73 @@
+---
+// Polaroid: one printed photo with a white border and a handwritten caption,
+// held to the wall by a pushpin (blue/green/yellow/orange) or a binder clip.
+// Used by the friends wall on the about page.
+import Pin from './Pin.astro';
+
+interface Props {
+  src: string; alt?: string; caption?: string; focus?: string; zoom?: number; wide?: boolean; tilt?: number; holder?: string;
+}
+const {
+  src, alt = '', caption = '', focus = '50% 50%', zoom = 1, wide = false, tilt = 0, holder = 'clip',
+} = Astro.props;
+---
+
+<figure class="polaroid" style={`rotate: ${tilt}deg`}>
+  {
+    holder === 'clip' ? (
+      <img class="clip" src="/art/props/binder-clip.png" width="264" height="278" alt="" />
+    ) : (
+      <span class="pin-spot"><Pin color={holder} /></span>
+    )
+  }
+  <div class:list={['frame', { wide }]}>
+    <img class="photo" src={src} alt={alt} loading="lazy" decoding="async"
+      style={`object-position: ${focus}; transform-origin: ${focus}; scale: ${zoom}`} />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .polaroid {
+    position: relative;
+    margin: 0;
+    padding: 0.6rem 0.6rem 0;
+    background: #fdfdfb;
+    filter: drop-shadow(2px 3px 2px rgb(29 40 48 / 0.22));
+  }
+  .frame { overflow: hidden; aspect-ratio: 1 / 1; }
+  .frame.wide { aspect-ratio: 4 / 3; }
+  .photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  figcaption {
+    font-family: var(--font-display);
+    font-size: var(--text-m, 1.1rem);
+    text-align: center;
+    padding: 0.55rem 0 0.7rem;
+    min-height: 1.2em;
+  }
+  .pin-spot {
+    position: absolute;
+    z-index: 1;
+    top: -18px;
+    left: 50%;
+    translate: -50% 0;
+  }
+  /* binder clip gripping the top edge */
+  .clip {
+    position: absolute;
+    z-index: 1;
+    top: -34px;
+    left: 50%;
+    width: 52px;
+    height: auto;
+    translate: -50% 0;
+    filter: drop-shadow(2px 3px 1px rgb(29 40 48 / 0.3));
+  }
+  /* pins are big for a small print */
+  .pin-spot :global(.pin) { width: 30px; height: auto; }
+</style>

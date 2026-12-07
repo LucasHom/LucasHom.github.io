@@ -1,0 +1,191 @@
+# ==========================================================================
+# site.yaml: who you are, and the bits shown on every page.
+# ==========================================================================
+
+name: Lucas Hom          # big title on the home screen + browser tab title
+handle: highwire         # not shown anywhere right now
+description: lorem ipsum dolor sit amet   # <- 1 sentence for search engines / link previews
+
+# Home screen mural: your sprites packed together behind your name, like a
+# Smash Bros. poster. Images live in public/art/mural/.
+# The mural is a 240 x 135 grid of "art pixels" (its real pixels get scaled up
+# by a whole number, so it always stays crisp).
+#   x:     where the sprite's CENTER is, 0 (left) to 240 (right)
+#   y:     where the sprite's BOTTOM (its feet) is, 0 (top) to 135 (bottom)
+#   scale: 1 = its real size, 2 = double, 3 = triple (0.5 = half: may look a
+#          touch softer, since its pixels can't always land on whole pixels)
+#   tilt:  degrees of lean (it pivots on its feet). Current pattern: things
+#          on the left lean left, things on the right lean right, more
+#          toward the edges (a "fan"), floating things tilt the most.
+#   tint:  optional color multiplied onto the sprite, like the Color on a
+#          Unity SpriteRenderer (white parts take the color, dark stays dark)
+#   tintMode: multiply (default, same as Unity) or bright (greys turn into
+#          a vivid color instead of a dark one)
+# Order matters: sprites lower in this list are drawn IN FRONT of earlier ones.
+muralNameY: 22   # how far below the mural's middle your name sits (art pixels)
+
+mural:
+  - src: /art/mural/cloudcontrol-sewage_cloud.png
+    alt: "sewage cloud from Cloud Control"
+    x: 144
+    y: 43
+    scale: 1
+    tilt: -3
+
+  - src: /art/mural/cloudcontrol-clothesline.png
+    alt: "clothesline from Cloud Control"
+    x: 127
+    y: 143
+    scale: 1
+    tilt: -1
+
+  - src: /art/mural/anotherme-explosion-01.png
+    alt: "explosion burst from Another Me"
+    x: 96
+    y: 68
+    scale: 1
+    tilt: -8
+    tint: "#ffd21f"
+
+  - src: /art/mural/slotsick-sammy-sheet.png
+    alt: "Sammy, the purple SLOTSICK dealer, with big white hands"
+    x: 141
+    y: 111
+    scale: 1
+    tilt: 2
+
+  - src: /art/mural/slotsick-sheet32x32-05.png
+    alt: "cherries from SLOTSICK"
+    x: 178
+    y: 63
+    scale: 1
+    tilt: -12
+
+  - src: /art/mural/cloudcontrol-large_guarded_sewage_ball.png
+    alt: "sewage ball from Cloud Control"
+    x: 207
+    y: 69
+    scale: 1
+    tilt: 10
+
+  - src: /art/mural/pawnartist-sheet1-01.png
+    alt: "red flag from PawnArtist"
+    x: 211
+    y: 111
+    scale: 1
+    tilt: 12
+
+  - src: /art/mural/slotsick-sheet1-04.png
+    alt: "gold coin from SLOTSICK"
+    x: 168
+    y: 84
+    scale: 1
+    tilt: 8
+
+  - src: /art/mural/mycomyco-fungus.png
+    alt: "red mushroom from MycoMyco"
+    x: 30
+    y: 82
+    scale: 0.5
+    tilt: -10
+    tint: "#ff0000"
+
+  - src: /art/mural/slotsick-sheet32x32-09.png
+    alt: "casino chip from SLOTSICK"
+    x: 167
+    y: 132
+    scale: 1
+    tilt: 10
+
+  - src: /art/mural/csc203project4-chef.png
+    alt: "chef from CSC203 Project 4"
+    x: 60
+    y: 94
+    scale: 2
+    tilt: -6
+
+  - src: /art/mural/amillionbeers-sheet1-01.png
+    alt: "beer barrel from A Million Beers"
+    x: 113
+    y: 135
+    scale: 1
+    tilt: -4
+
+  - src: /art/mural/cloudcontrol-fire_hydrant-01.png
+    alt: "fire hydrant from Cloud Control"
+    x: 186
+    y: 135
+    scale: 2
+    tilt: 5
+
+  - src: /art/mural/pawnartist-sheet1-06.png
+    alt: "chess pawn from PawnArtist"
+    x: 205
+    y: 136
+    scale: 1
+    tilt: 7
+
+  - src: /art/mural/anotherme-characterSheet-04.png
+    alt: "blue trapezoid-headed character from Another Me"
+    x: 54
+    y: 135
+    scale: 2
+    tilt: -7
+    tint: "#2f8ee0"
+
+  - src: /art/mural/cloudcontrol-player.png
+    alt: "player from Cloud Control"
+    x: 149
+    y: 135
+    scale: 3
+    tilt: 3
+
+  - src: /art/mural/cloudcontrol-midge.png
+    alt: "midge from Cloud Control"
+    x: 86
+    y: 135
+    scale: 2
+    tilt: -3
+
+  - src: /art/mural/slotsick-sheet32x32-04.png
+    alt: "diamond from SLOTSICK"
+    x: 192
+    y: 43
+    scale: 1
+    tilt: 12
+
+  - src: /art/mural/quarternote-Fundamentals4-03.png
+    alt: "double music note from QuarterNote"
+    x: 30
+    y: 31
+    scale: 2
+    tilt: -12
+
+  - src: /art/mural/quarternote-Fundamentals4-02.png
+    alt: "music note from QuarterNote"
+    x: 214
+    y: 33
+    scale: 2
+    tilt: 10
+
+# Socials: icon links in the footer.
+# TO ADD ONE: copy a block. icon = a file in public/icons/social/ (no .svg),
+# color = the square behind it.
+# label is what screen readers say (and shows if the icon file is missing).
+links:
+  - label: GitHub
+    icon: github
+    color: "#24292f"
+    url: https://github.com/lucashom
+  - label: itch.io
+    icon: itch
+    color: "#fa5c5c"
+    url: https://itch.io                    # <- your itch.io page
+  - label: Discord
+    icon: discord
+    color: "#5865f2"
+    url: https://discord.com                # <- your Discord invite / profile link
+  - label: LinkedIn
+    icon: linkedin
+    color: "#0a66c2"
+    url: https://www.linkedin.com           # <- your LinkedIn profile

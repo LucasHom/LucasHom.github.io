@@ -1,0 +1,18 @@
+---
+// Pin: the pushpin that holds a page's card to the wall.
+// Images: public/art/pins/pin-<color>.png (blue, green, yellow, orange).
+// Used by Sheet.astro: <Sheet pin="green"> and Polaroid.astro.
+interface Props { color?: string }
+const { color = 'blue' } = Astro.props;
+---
+
+<img class="pin" src={`/art/pins/pin-${color}.png`} alt="" width="120" height="178" />
+
+<style>
+  .pin {
+    display: block;
+    width: 40px;               /* pin size */
+    height: auto;
+    filter: drop-shadow(3px 4px 2px rgb(29 40 48 / 0.25)); /* its shadow on the card */
+  }
+</style>

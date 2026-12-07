@@ -1,0 +1,95 @@
+---
+// IconTile: one "app" icon. Shows your icon art if it exists, otherwise a
+// colored square, inside a white frame. Hover/focus: snaps to 1.1x (--hover-scale
+// in theme.css), instantly.
+// The page you're on gets a ring in its color around the frame.
+import { assetExists } from '../lib/site';
+
+interface Props {
+  label: string;
+  href: string;
+  color: string;
+  icon?: string | null;
+  current?: boolean;
+}
+const { label, href, color, icon, current = false } = Astro.props;
+const hasIcon = assetExists(icon);
+---
+
+<li>
+  <a class:list={['tile', { current }]} href={href} aria-current={current ? 'page' : undefined}>
+    <span class="face" style={`--tile-color: ${color}`}>
+      <span class="screen">{hasIcon && <img src={icon} alt="" />}</span>
+    </span>
+    <span class="label">{label}</span>
+  </a>
+</li>
+
+<style>
+  li { list-style: none; }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--ink);
+    text-decoration: none;
+    text-align: center;
+    font-size: var(--text-s);
+    line-height: 1.2;
+    border-radius: var(--radius-card);
+  }
+  .tile:focus-visible { outline: none; }
+
+  /* the frame: a thick, soft white rounded square (glossy, slightly
+     shaded toward the bottom), like a plastic button */
+  .face {
+    position: relative;
+    display: block;
+    width: var(--icon-size);
+    aspect-ratio: 1;
+    border-radius: var(--radius-tile);
+    background: linear-gradient(to bottom, #ffffff 0%, #f6f8fa 60%, #e9edf1 100%);
+    border: 1px solid #d9dfe5;
+    box-shadow:
+      inset 0 1px 0 #ffffff,             /* bright top edge */
+      inset 0 -2px 3px rgb(30 60 110 / 0.08), /* soft shade at the bottom */
+      0 1px 3px rgb(30 60 110 / 0.14);   /* lifts it off the wallpaper */
+  }
+  /* the colored square inside the frame: lighter at the top, deeper at the
+     bottom, with a soft glow where it meets the white frame.
+     Its color comes from home-grid.yaml (color:). */
+  .screen {
+    position: absolute;
+    inset: 15%;               /* how thick the white frame is */
+    display: grid;
+    place-items: center;
+    border-radius: 10%;
+    overflow: hidden;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--tile-color), white 25%),
+      var(--tile-color) 55%,
+      color-mix(in srgb, var(--tile-color), black 10%)
+    );
+    box-shadow: 0 0 5px 1px rgb(30 60 110 / 0.14); /* soft shade where it meets the frame */
+  }
+  .screen img { width: 72%; height: 72%; object-fit: contain; } /* the white symbol */
+
+  /* hover / keyboard focus: snap to 1.1x (no animation) */
+  .tile:focus-visible .face {
+    transform: scale(var(--hover-scale));
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+  @media (hover: hover) {
+    .tile:hover .face { transform: scale(var(--hover-scale)); }
+  }
+
+  /* "you are here": a ring in the icon's own color around the frame,
+     like the 3DS selection highlight. Thickness: the 4px below. */
+  .current .face {
+    outline: 4px solid var(--tile-color);
+    outline-offset: 0;          /* 0 = ring sits right on the frame */
+  }
+</style>

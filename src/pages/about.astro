@@ -1,0 +1,134 @@
+---
+// About page: you (src/content/about.md), your favorites (one row of 4 pictures
+// per file in src/content/faves/). Your links are in the footer (src/data/site.yaml).
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sheet from '../components/Sheet.astro';
+import FaveCard from '../components/FaveCard.astro';
+import Polaroid from '../components/Polaroid.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+
+const about = await getEntry('about', 'about');
+if (!about) throw new Error('src/content/about.md is missing');
+const { Content } = await render(about);
+const faves = (await getCollection('faves')).sort((a, b) => a.data.order - b.data.order);
+const friends = (await getEntry('friends', 'friends'))?.data.photos ?? [];
+const photoTilts = [-3, 2, -1.5, 3.5, -2.5, 1, -3.5, 2.5]; // polaroids hang a bit crooked
+---
+
+<BaseLayout title={about.data.title} page="about">
+  <main class="page">
+    <Sheet pin="green" seed={11}> {/* pin color = the about icon green */}
+      <div class="about">
+        <div class="text">
+          <Content />
+        </div>
+        <aside class="side">
+          {about.data.photo && <img class="me" src={about.data.photo} alt={about.data.photoAlt} loading="eager" decoding="async" />}
+          <SocialLinks size={2.6} />
+        </aside>
+      </div>
+    </Sheet>
+
+    {/* my real keychains hanging in the margins beside the about sheet, like the music page speakers (public/art/props/keychain-*.png) */}
+    <div class="keychains left" aria-hidden="true">
+      <img class="kc" style="--w: 216; --y: 30px" src="/art/props/keychain-scizor.png" width="216" height="480" alt="" />
+      <img class="kc" style="--w: 240; --y: 0px" src="/art/props/keychain-whimsicott.png" width="240" height="456" alt="" />
+    </div>
+    <div class="keychains right" aria-hidden="true">
+      <img class="kc" style="--w: 176; --y: 10px" src="/art/props/keychain-cat.png" width="176" height="521" alt="" />
+      <img class="kc" style="--w: 242; --y: 44px" src="/art/props/keychain-white.png" width="242" height="359" alt="" />
+    </div>
+
+    {
+      friends.length > 0 && (
+        <section class="friends" aria-label="friends">
+          <ul class="wall">
+            {friends.map((p, i) => (
+              <li>
+                <Polaroid {...p} tilt={photoTilts[i % photoTilts.length]} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="faves" aria-labelledby="faves-title">
+      <h2 id="faves-title" class="faves-title">favorites</h2>
+      {
+        faves.map((cat) => (
+          <section class="cat">
+            <h3>{cat.data.title}</h3>
+            <ul class="grid">
+              {cat.data.entries.slice(0, 4).map((e) => <FaveCard {...e} />)}
+            </ul>
+          </section>
+        ))
+      }
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .page { position: relative; }
+
+  /* bio on the left, a photo of me on the right */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 250px);
+    gap: 2.5rem;
+    align-items: start;
+    padding-top: 1.25rem; /* room under the pin */
+  }
+  .about:not(:has(> :nth-child(2))) { grid-template-columns: 1fr; }
+  .side { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+  .me { display: block; width: 100%; height: auto; border-radius: 18px; }
+
+
+  /* keychains hanging in the side margins, two per side; hidden when there's no room */
+  .keychains {
+    position: absolute;
+    top: 0;
+    width: max-content;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    pointer-events: none;
+  }
+  .keychains.left { right: calc(100% + 40px); }
+  .keychains.right { left: calc(100% + 40px); }
+  .kc {
+    width: calc(var(--w) * 0.4px); /* images are 2x; shown at 80% */
+    margin-top: var(--y, 0px); /* each hangs a little lower or higher */
+    height: auto;
+    flex-shrink: 0;
+    filter: drop-shadow(2px 3px 1px rgb(29 40 48 / 0.25));
+  }
+  @media (max-width: 1480px) { .keychains { display: none; } }
+  :global(body[data-page='about']) { overflow-x: clip; }
+
+  .friends { margin-top: 4.5rem; /* room for the binder clips */ }
+  .wall {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 3.5rem 1.75rem; /* rows, columns */
+  }
+
+  .faves { margin-top: 3rem; }
+  .faves-title { font-size: var(--text-xl); }
+  .cat { margin-top: 2rem; }
+  .cat h3 { font-family: var(--font-display); font-size: 1.75rem; margin: 0 0 0.75rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+  }
+  @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .about { grid-template-columns: 1fr; } .side { max-width: 250px; } }
+</style>

@@ -1,0 +1,22 @@
+---
+// Footer: social links, centered. Edit the links in src/data/site.yaml.
+import SocialLinks from './SocialLinks.astro';
+---
+
+<footer class="footer page">
+  <SocialLinks />
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    margin-top: 3rem;
+    padding-block: 2rem;
+    border-top: 2px dashed rgb(29 40 48 / 0.45); /* the dotted line: thickness, darkness */
+    font-size: var(--text-s);
+  }
+</style>

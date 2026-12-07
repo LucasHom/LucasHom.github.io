@@ -1,0 +1,49 @@
+---
+// BaseLayout: the frame around every page (like a scene template).
+// It loads the theme, the page router (instant, no animation), the footer and the
+// mini music player that keeps playing while you move between pages.
+import { ClientRouter } from 'astro:transitions';
+import { getCollection } from 'astro:content';
+import '../styles/theme.css';
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import MiniPlayer from '../components/MiniPlayer.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getSite } from '../lib/site';
+
+interface Props {
+  title?: string;        // page title (shown in the header + browser tab)
+  page?: string;         // short id, used for page-specific styling
+  description?: string;
+  backHref?: string;     // optional extra "back" link (e.g. project → projects list)
+  backLabel?: string;
+}
+const { title, page = 'page', description, backHref, backLabel } = Astro.props;
+const site = await getSite();
+const tracks = (await getCollection('music')).flatMap((m) => m.data.tracks);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.name}</title> <!-- every page's tab just says your name -->
+    <meta name="description" content={description ?? site.description} />
+    <link rel="icon" href="/favicon.png" type="image/png" /> <!-- tab icon: your profile picture -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/cascadia-code-400.woff2" as="font" type="font/woff2" crossorigin />
+    <ClientRouter fallback="none" />
+  </head>
+  <body data-page={page}>
+    {title && <PageHeader title={title} backHref={backHref} backLabel={backLabel} />}
+    <slot />
+    {page !== 'home' && <Footer /> /* home is one fixed screen, so no footer there */}
+
+    <!-- transition:persist keeps this exact element (and the song playing in it)
+         alive while you move between pages -->
+    <div transition:persist="site-player">
+      <MiniPlayer tracks={tracks} />
+    </div>
+  </body>
+</html>

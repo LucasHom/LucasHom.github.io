@@ -1,0 +1,23 @@
+---
+// Icon: a small Kenney icon (public/icons/ui/) drawn in the text color around it,
+// so the same file works dark on light buttons and white on colored ones.
+// To add one: copy a PNG from assets/kenney-game-icons/black/ into
+// public/icons/ui/, then use <Icon name="theFileName" />.
+interface Props { name: string }
+const { name } = Astro.props;
+---
+
+<span class="icon" style={`--src: url(/icons/ui/${name}.png)`} aria-hidden="true"></span>
+
+<style>
+  /* the PNG is used as a stencil (mask); the color comes from `color` */
+  .icon {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: -0.15em;
+    background: currentColor;
+    -webkit-mask: var(--src) center / contain no-repeat;
+    mask: var(--src) center / contain no-repeat;
+  }
+</style>

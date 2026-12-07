@@ -1,0 +1,2732 @@
+[
+ {
+  "game": "AMillionBeers",
+  "file": "AMillionBeers/16x16-01.png",
+  "w": 31,
+  "h": 31,
+  "from": "AMillionBeers/16x16.png (first frame)",
+  "box": [
+   0,
+   1,
+   31,
+   31
+  ]
+ },
+ {
+  "game": "AMillionBeers",
+  "file": "AMillionBeers/16x16-02.png",
+  "w": 12,
+  "h": 15,
+  "from": "AMillionBeers/16x16.png (first frame)",
+  "box": [
+   34,
+   1,
+   12,
+   15
+  ]
+ },
+ {
+  "game": "AMillionBeers",
+  "file": "AMillionBeers/sheet1-01.png",
+  "w": 48,
+  "h": 58,
+  "from": "AMillionBeers/sheet1.png (first frame)",
+  "box": [
+   8,
+   3,
+   48,
+   58
+  ]
+ },
+ {
+  "game": "AMillionBeers",
+  "file": "AMillionBeers/sheet1-02.png",
+  "w": 51,
+  "h": 61,
+  "from": "AMillionBeers/sheet1.png (first frame)",
+  "box": [
+   73,
+   1,
+   51,
+   61
+  ]
+ },
+ {
+  "game": "AMillionBeers",
+  "file": "AMillionBeers/sheet1-03.png",
+  "w": 48,
+  "h": 54,
+  "from": "AMillionBeers/sheet1.png (first frame)",
+  "box": [
+   8,
+   69,
+   48,
+   54
+  ]
+ },
+ {
+  "game": "AMillionBeers",
+  "file": "AMillionBeers/sheet1-04.png",
+  "w": 54,
+  "h": 55,
+  "from": "AMillionBeers/sheet1.png (first frame)",
+  "box": [
+   69,
+   69,
+   54,
+   55
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/16x16.png",
+  "w": 48,
+  "h": 16,
+  "from": "AnotherMe/16x16.png (first frame)",
+  "box": [
+   0,
+   0,
+   48,
+   16
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/32x32_tiles-01.png",
+  "w": 144,
+  "h": 160,
+  "from": "AnotherMe/32x32_tiles.png (first frame)",
+  "box": [
+   0,
+   0,
+   144,
+   160
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/32x32_tiles-02.png",
+  "w": 9,
+  "h": 32,
+  "from": "AnotherMe/32x32_tiles.png (first frame)",
+  "box": [
+   151,
+   0,
+   9,
+   32
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/32x32_tiles-03.png",
+  "w": 32,
+  "h": 9,
+  "from": "AnotherMe/32x32_tiles.png (first frame)",
+  "box": [
+   112,
+   15,
+   32,
+   9
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/banner.png",
+  "w": 1260,
+  "h": 1000,
+  "from": "AnotherMe/banner.png (first frame)",
+  "box": [
+   0,
+   0,
+   1260,
+   1000
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/bannerSquare.png",
+  "w": 1024,
+  "h": 1024,
+  "from": "AnotherMe/bannerSquare.png (first frame)",
+  "box": [
+   0,
+   0,
+   1024,
+   1024
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/buttonSlice.png",
+  "w": 32,
+  "h": 32,
+  "from": "AnotherMe/buttonSlice.png (first frame)",
+  "box": [
+   0,
+   0,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/buttonSliceDotted.png",
+  "w": 32,
+  "h": 32,
+  "from": "Aseprite - AnotherMe/buttonSliceDotted.png",
+  "box": [
+   0,
+   0,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/buttonSliceDottedLight.png",
+  "w": 32,
+  "h": 32,
+  "from": "Aseprite - AnotherMe/buttonSliceDottedLight.png",
+  "box": [
+   0,
+   0,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/buttonSliceThin.png",
+  "w": 32,
+  "h": 32,
+  "from": "Aseprite - AnotherMe/buttonSliceThin.png",
+  "box": [
+   0,
+   0,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/characterSheet-01.png",
+  "w": 22,
+  "h": 38,
+  "from": "AnotherMe/characterSheet.png (first frame)",
+  "box": [
+   12,
+   10,
+   22,
+   38
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/characterSheet-02.png",
+  "w": 22,
+  "h": 38,
+  "from": "AnotherMe/characterSheet.png (first frame)",
+  "box": [
+   61,
+   10,
+   22,
+   38
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/characterSheet-03.png",
+  "w": 22,
+  "h": 38,
+  "from": "AnotherMe/characterSheet.png (first frame)",
+  "box": [
+   109,
+   10,
+   22,
+   38
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/characterSheet-04.png",
+  "w": 33,
+  "h": 38,
+  "from": "AnotherMe/characterSheet.png (first frame)",
+  "box": [
+   153,
+   10,
+   33,
+   38
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/explosion-01.png",
+  "w": 46,
+  "h": 50,
+  "from": "AnotherMe/explosion.png (first frame)",
+  "box": [
+   393,
+   7,
+   46,
+   50
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/iconSheet-01.png",
+  "w": 32,
+  "h": 47,
+  "from": "AnotherMe/iconSheet.png (first frame)",
+  "box": [
+   0,
+   1,
+   32,
+   47
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/iconSheet-02.png",
+  "w": 9,
+  "h": 9,
+  "from": "AnotherMe/iconSheet.png (first frame)",
+  "box": [
+   19,
+   4,
+   9,
+   9
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/iconSheet-04.png",
+  "w": 32,
+  "h": 32,
+  "from": "AnotherMe/iconSheet.png (first frame)",
+  "box": [
+   48,
+   16,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/iconSheet-05.png",
+  "w": 32,
+  "h": 32,
+  "from": "AnotherMe/iconSheet.png (first frame)",
+  "box": [
+   96,
+   16,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/iconSheet-06.png",
+  "w": 48,
+  "h": 48,
+  "from": "AnotherMe/iconSheet.png (first frame)",
+  "box": [
+   144,
+   16,
+   48,
+   48
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/itemSheet.png",
+  "w": 34,
+  "h": 16,
+  "from": "AnotherMe/itemSheet.png (first frame)",
+  "box": [
+   7,
+   7,
+   34,
+   16
+  ]
+ },
+ {
+  "game": "AnotherMe",
+  "file": "AnotherMe/pattern.png",
+  "w": 250,
+  "h": 250,
+  "from": "AnotherMe/pattern.png (first frame)",
+  "box": [
+   0,
+   0,
+   250,
+   250
+  ]
+ },
+ {
+  "game": "BuildByBubble",
+  "file": "BuildByBubble/BBBDropper.png",
+  "w": 64,
+  "h": 32,
+  "from": "Aseprite - BuildByBubble/images/BBBDropper.png",
+  "box": [
+   0,
+   0,
+   64,
+   32
+  ]
+ },
+ {
+  "game": "BuildByBubble",
+  "file": "BuildByBubble/BBBFlag.png",
+  "w": 128,
+  "h": 64,
+  "from": "Aseprite - BuildByBubble/images/BBBFlag.png",
+  "box": [
+   0,
+   0,
+   128,
+   64
+  ]
+ },
+ {
+  "game": "BuildByBubble",
+  "file": "BuildByBubble/BuildByBubbleTileset.png",
+  "w": 128,
+  "h": 128,
+  "from": "Aseprite - BuildByBubble/images/BuildByBubbleTileset.png",
+  "box": [
+   0,
+   0,
+   128,
+   128
+  ]
+ },
+ {
+  "game": "BuildByBubble",
+  "file": "BuildByBubble/BuildByBubbleUpdatedTileset.png",
+  "w": 192,
+  "h": 192,
+  "from": "Aseprite - BuildByBubble/images/BuildByBubbleUpdatedTileset.png",
+  "box": [
+   0,
+   0,
+   192,
+   192
+  ]
+ },
+ {
+  "game": "BuildByBubble",
+  "file": "BuildByBubble/DirtyBubble.png",
+  "w": 30,
+  "h": 28,
+  "from": "Aseprite - BuildByBubble/images/DirtyBubble.png",
+  "box": [
+   1,
+   2,
+   30,
+   28
+  ]
+ },
+ {
+  "game": "BuildByBubble",
+  "file": "BuildByBubble/GoodBubble.png",
+  "w": 126,
+  "h": 28,
+  "from": "Aseprite - BuildByBubble/images/GoodBubble.png",
+  "box": [
+   1,
+   2,
+   126,
+   28
+  ]
+ },
+ {
+  "game": "BuildByBubble",
+  "file": "BuildByBubble/GoodBubbleSprite.png",
+  "w": 30,
+  "h": 28,
+  "from": "Aseprite - BuildByBubble/images/GoodBubbleSprite.png",
+  "box": [
+   1,
+   2,
+   30,
+   28
+  ]
+ },
+ {
+  "game": "BuildByBubble",
+  "file": "BuildByBubble/WASD.png",
+  "w": 43,
+  "h": 26,
+  "from": "BuildByBubble/WASD.png (first frame)",
+  "box": [
+   0,
+   0,
+   43,
+   26
+  ]
+ },
+ {
+  "game": "BuildByBubble",
+  "file": "BuildByBubble/WASDxS.png",
+  "w": 43,
+  "h": 26,
+  "from": "Aseprite - BuildByBubble/images/WASDxS.png",
+  "box": [
+   0,
+   0,
+   43,
+   26
+  ]
+ },
+ {
+  "game": "BuildByBubble",
+  "file": "BuildByBubble/WASDxW.png",
+  "w": 43,
+  "h": 26,
+  "from": "Aseprite - BuildByBubble/images/WASDxW.png",
+  "box": [
+   0,
+   0,
+   43,
+   26
+  ]
+ },
+ {
+  "game": "CSC203Project4",
+  "file": "CSC203Project4/chef.png",
+  "w": 32,
+  "h": 32,
+  "from": "CSC203Project4/chef.png (first frame)",
+  "box": [
+   0,
+   0,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "CSC203Project4",
+  "file": "CSC203Project4/mush_tile.png",
+  "w": 32,
+  "h": 32,
+  "from": "CSC203Project4/mush_tile.png (first frame)",
+  "box": [
+   0,
+   0,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "CSC203Project4",
+  "file": "CSC203Project4/mushroom.png",
+  "w": 14,
+  "h": 16,
+  "from": "CSC203Project4/mushroom.png (first frame)",
+  "box": [
+   9,
+   16,
+   14,
+   16
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/TEST_outline_large_puddle.png",
+  "w": 28,
+  "h": 12,
+  "from": "Aseprite - CloudControl/images/TEST_outline_large_puddle.png",
+  "box": [
+   0,
+   0,
+   28,
+   12
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/UNUSEDlarge_open_pipe.png",
+  "w": 6,
+  "h": 7,
+  "from": "Aseprite - CloudControl/images/UNUSEDlarge_open_pipe.png",
+  "box": [
+   0,
+   0,
+   6,
+   7
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/UNUSEDmedium_sewage_puddle.png",
+  "w": 20,
+  "h": 8,
+  "from": "Aseprite - CloudControl/images/UNUSEDmedium_sewage_puddle.png",
+  "box": [
+   3,
+   0,
+   20,
+   8
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/apartment_building.png",
+  "w": 97,
+  "h": 294,
+  "from": "CloudControl/apartment_building.png (first frame)",
+  "box": [
+   17,
+   17,
+   97,
+   294
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/background_building1.png",
+  "w": 97,
+  "h": 294,
+  "from": "Aseprite - CloudControl/images/background_building1.png",
+  "box": [
+   17,
+   17,
+   97,
+   294
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/bar_fill.png",
+  "w": 12,
+  "h": 12,
+  "from": "CloudControl/bar_fill.png (first frame)",
+  "box": [
+   0,
+   0,
+   12,
+   12
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/bar_outline.png",
+  "w": 46,
+  "h": 12,
+  "from": "CloudControl/bar_outline.png (first frame)",
+  "box": [
+   0,
+   0,
+   46,
+   12
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/brick_wall.png",
+  "w": 194,
+  "h": 65,
+  "from": "CloudControl/brick_wall.png (first frame)",
+  "box": [
+   0,
+   0,
+   194,
+   65
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/brick_wall_shadow.png",
+  "w": 194,
+  "h": 65,
+  "from": "Aseprite - CloudControl/images/brick_wall_shadow.png",
+  "box": [
+   0,
+   0,
+   194,
+   65
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/ccp_van.png",
+  "w": 96,
+  "h": 58,
+  "from": "CloudControl/ccp_van.png (first frame)",
+  "box": [
+   0,
+   0,
+   96,
+   58
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/citizen_reactions.png",
+  "w": 16,
+  "h": 16,
+  "from": "CloudControl/citizen_reactions.png (first frame)",
+  "box": [
+   0,
+   0,
+   16,
+   16
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/city_nature.png",
+  "w": 46,
+  "h": 63,
+  "from": "CloudControl/city_nature.png (first frame)",
+  "box": [
+   1,
+   24,
+   46,
+   63
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/clothesline.png",
+  "w": 159,
+  "h": 30,
+  "from": "CloudControl/clothesline.png (first frame)",
+  "box": [
+   0,
+   0,
+   159,
+   30
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/cloudy_background.png",
+  "w": 576,
+  "h": 324,
+  "from": "CloudControl/cloudy_background.png (first frame)",
+  "box": [
+   0,
+   0,
+   576,
+   324
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/coin_particle.png",
+  "w": 12,
+  "h": 12,
+  "from": "CloudControl/coin_particle.png (first frame)",
+  "box": [
+   0,
+   0,
+   12,
+   12
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/concrete_tile.png",
+  "w": 16,
+  "h": 16,
+  "from": "CloudControl/concrete_tile.png (first frame)",
+  "box": [
+   0,
+   0,
+   16,
+   16
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/crosshair.png",
+  "w": 36,
+  "h": 36,
+  "from": "CloudControl/crosshair.png (first frame)",
+  "box": [
+   0,
+   0,
+   36,
+   36
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/crosshair_active.png",
+  "w": 36,
+  "h": 36,
+  "from": "Aseprite - CloudControl/images/crosshair_active.png",
+  "box": [
+   0,
+   0,
+   36,
+   36
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/crosshair_inactive.png",
+  "w": 36,
+  "h": 36,
+  "from": "Aseprite - CloudControl/images/crosshair_inactive.png",
+  "box": [
+   0,
+   0,
+   36,
+   36
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/currency_symbol.png",
+  "w": 14,
+  "h": 24,
+  "from": "CloudControl/currency_symbol.png (first frame)",
+  "box": [
+   0,
+   0,
+   14,
+   24
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/cursor.png",
+  "w": 36,
+  "h": 51,
+  "from": "CloudControl/cursor.png (first frame)",
+  "box": [
+   0,
+   0,
+   36,
+   51
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/fire_hydrant-01.png",
+  "w": 16,
+  "h": 24,
+  "from": "CloudControl/fire_hydrant.png (first frame)",
+  "box": [
+   7,
+   17,
+   16,
+   24
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/fire_hydrant-02.png",
+  "w": 13,
+  "h": 20,
+  "from": "CloudControl/fire_hydrant.png (first frame)",
+  "box": [
+   29,
+   21,
+   13,
+   20
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/freeze_gust.png",
+  "w": 24,
+  "h": 34,
+  "from": "CloudControl/freeze_gust.png (first frame)",
+  "box": [
+   2,
+   0,
+   24,
+   34
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/happy_reaction.png",
+  "w": 16,
+  "h": 16,
+  "from": "Aseprite - CloudControl/images/happy_reaction.png",
+  "box": [
+   0,
+   0,
+   16,
+   16
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/heal_plus.png",
+  "w": 3,
+  "h": 3,
+  "from": "CloudControl/heal_plus.png (first frame)",
+  "box": [
+   0,
+   0,
+   3,
+   3
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/health_bar_outline.png",
+  "w": 54,
+  "h": 13,
+  "from": "CloudControl/health_bar_outline.png (first frame)",
+  "box": [
+   0,
+   0,
+   54,
+   13
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/large_guarded_sewage_ball.png",
+  "w": 38,
+  "h": 34,
+  "from": "Aseprite - CloudControl/images/large_guarded_sewage_ball.png",
+  "box": [
+   0,
+   0,
+   38,
+   34
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/large_sewage_ball.png",
+  "w": 32,
+  "h": 32,
+  "from": "Aseprite - CloudControl/images/large_sewage_ball.png",
+  "box": [
+   0,
+   0,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/large_sewage_puddle.png",
+  "w": 26,
+  "h": 11,
+  "from": "Aseprite - CloudControl/images/large_sewage_puddle.png",
+  "box": [
+   0,
+   0,
+   26,
+   11
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/large_sewage_puddle_alt.png",
+  "w": 26,
+  "h": 9,
+  "from": "Aseprite - CloudControl/images/large_sewage_puddle_alt.png",
+  "box": [
+   0,
+   0,
+   26,
+   9
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/left_apartment_building.png",
+  "w": 97,
+  "h": 294,
+  "from": "Aseprite - CloudControl/images/left_apartment_building.png",
+  "box": [
+   17,
+   17,
+   97,
+   294
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/medium_guarded_sewage_ball.png",
+  "w": 30,
+  "h": 26,
+  "from": "Aseprite - CloudControl/images/medium_guarded_sewage_ball.png",
+  "box": [
+   4,
+   4,
+   30,
+   26
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/medium_sewage_ball.png",
+  "w": 24,
+  "h": 24,
+  "from": "Aseprite - CloudControl/images/medium_sewage_ball.png",
+  "box": [
+   4,
+   4,
+   24,
+   24
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/medium_sewage_puddle.png",
+  "w": 20,
+  "h": 8,
+  "from": "Aseprite - CloudControl/images/medium_sewage_puddle.png",
+  "box": [
+   3,
+   0,
+   20,
+   8
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/medium_sewage_puddle_alt.png",
+  "w": 20,
+  "h": 7,
+  "from": "Aseprite - CloudControl/images/medium_sewage_puddle_alt.png",
+  "box": [
+   3,
+   0,
+   20,
+   7
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/medpack.png",
+  "w": 20,
+  "h": 16,
+  "from": "CloudControl/medpack.png (first frame)",
+  "box": [
+   0,
+   0,
+   20,
+   16
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/midge.png",
+  "w": 22,
+  "h": 16,
+  "from": "CloudControl/midge.png (first frame)",
+  "box": [
+   4,
+   16,
+   22,
+   16
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/midge-sitting-Sheet.png",
+  "w": 17,
+  "h": 18,
+  "from": "Aseprite - CloudControl/images/midge-sitting-Sheet.png",
+  "box": [
+   7,
+   14,
+   17,
+   18
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/midge_head.png",
+  "w": 11,
+  "h": 10,
+  "from": "Aseprite - CloudControl/images/midge_head.png",
+  "box": [
+   11,
+   11,
+   11,
+   10
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/net.png",
+  "w": 32,
+  "h": 35,
+  "from": "CloudControl/net.png (first frame)",
+  "box": [
+   0,
+   0,
+   32,
+   35
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/neutral_reaction.png",
+  "w": 16,
+  "h": 16,
+  "from": "Aseprite - CloudControl/images/neutral_reaction.png",
+  "box": [
+   0,
+   0,
+   16,
+   16
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/no_water_symbol.png",
+  "w": 20,
+  "h": 20,
+  "from": "CloudControl/no_water_symbol.png (first frame)",
+  "box": [
+   0,
+   0,
+   20,
+   20
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/open_pipe.png",
+  "w": 5,
+  "h": 6,
+  "from": "CloudControl/open_pipe.png (first frame)",
+  "box": [
+   0,
+   0,
+   5,
+   6
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/pigeon.png",
+  "w": 11,
+  "h": 8,
+  "from": "CloudControl/pigeon.png (first frame)",
+  "box": [
+   3,
+   5,
+   11,
+   8
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/pigeon_dead.png",
+  "w": 13,
+  "h": 5,
+  "from": "Aseprite - CloudControl/images/pigeon_dead.png",
+  "box": [
+   1,
+   8,
+   13,
+   5
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/player.png",
+  "w": 12,
+  "h": 21,
+  "from": "CloudControl/player.png (first frame)",
+  "box": [
+   0,
+   0,
+   12,
+   21
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/player_falling.png",
+  "w": 12,
+  "h": 20,
+  "from": "CloudControl/player_falling.png (first frame)",
+  "box": [
+   0,
+   0,
+   12,
+   20
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/player_speed_upgrade_icon.png",
+  "w": 19,
+  "h": 16,
+  "from": "Aseprite - CloudControl/images/player_speed_upgrade_icon.png",
+  "box": [
+   0,
+   3,
+   19,
+   16
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/radial_health_bar.png",
+  "w": 21,
+  "h": 21,
+  "from": "CloudControl/radial_health_bar.png (first frame)",
+  "box": [
+   0,
+   0,
+   21,
+   21
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/reload_speed_upgrade_icon.png",
+  "w": 20,
+  "h": 9,
+  "from": "Aseprite - CloudControl/images/reload_speed_upgrade_icon.png",
+  "box": [
+   0,
+   5,
+   20,
+   9
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/replay_button.png",
+  "w": 27,
+  "h": 27,
+  "from": "CloudControl/replay_button.png (first frame)",
+  "box": [
+   2,
+   2,
+   27,
+   27
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/right_apartment_building.png",
+  "w": 114,
+  "h": 311,
+  "from": "Aseprite - CloudControl/images/right_apartment_building.png",
+  "box": [
+   0,
+   0,
+   114,
+   311
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/sad_reaction.png",
+  "w": 16,
+  "h": 16,
+  "from": "Aseprite - CloudControl/images/sad_reaction.png",
+  "box": [
+   0,
+   0,
+   16,
+   16
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/sewage_balls.png",
+  "w": 8,
+  "h": 8,
+  "from": "CloudControl/sewage_balls.png (first frame)",
+  "box": [
+   12,
+   12,
+   8,
+   8
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/sewage_balls_guarded.png",
+  "w": 20,
+  "h": 17,
+  "from": "CloudControl/sewage_balls_guarded.png (first frame)",
+  "box": [
+   9,
+   8,
+   20,
+   17
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/sewage_cloud.png",
+  "w": 117,
+  "h": 31,
+  "from": "CloudControl/sewage_cloud.png (first frame)",
+  "box": [
+   0,
+   0,
+   117,
+   31
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/sewage_cloud_support.png",
+  "w": 8,
+  "h": 8,
+  "from": "CloudControl/sewage_cloud_support.png (first frame)",
+  "box": [
+   12,
+   12,
+   8,
+   8
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/sewage_explosion.png",
+  "w": 23,
+  "h": 22,
+  "from": "CloudControl/sewage_explosion.png (first frame)",
+  "box": [
+   20,
+   24,
+   23,
+   22
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/shield_bubble.png",
+  "w": 30,
+  "h": 15,
+  "from": "CloudControl/shield_bubble.png (first frame)",
+  "box": [
+   0,
+   0,
+   30,
+   15
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/shield_bubble_active.png",
+  "w": 30,
+  "h": 15,
+  "from": "Aseprite - CloudControl/images/shield_bubble_active.png",
+  "box": [
+   0,
+   0,
+   30,
+   15
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/shield_bubble_condensed.png",
+  "w": 26,
+  "h": 26,
+  "from": "CloudControl/shield_bubble_condensed.png (first frame)",
+  "box": [
+   0,
+   0,
+   26,
+   26
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/small_sewage_ball.png",
+  "w": 16,
+  "h": 16,
+  "from": "Aseprite - CloudControl/images/small_sewage_ball.png",
+  "box": [
+   8,
+   8,
+   16,
+   16
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/small_sewage_puddle.png",
+  "w": 14,
+  "h": 4,
+  "from": "Aseprite - CloudControl/images/small_sewage_puddle.png",
+  "box": [
+   6,
+   0,
+   14,
+   4
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/small_sewage_puddle_alt.png",
+  "w": 14,
+  "h": 5,
+  "from": "Aseprite - CloudControl/images/small_sewage_puddle_alt.png",
+  "box": [
+   6,
+   0,
+   14,
+   5
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/support_ball.png",
+  "w": 8,
+  "h": 8,
+  "from": "Aseprite - CloudControl/images/support_ball.png",
+  "box": [
+   12,
+   12,
+   8,
+   8
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/titleCard.png",
+  "w": 300,
+  "h": 158,
+  "from": "CloudControl/titleCard.png (first frame)",
+  "box": [
+   0,
+   2,
+   300,
+   158
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/titleCard2.png",
+  "w": 130,
+  "h": 71,
+  "from": "CloudControl/titleCard2.png (first frame)",
+  "box": [
+   0,
+   1,
+   130,
+   71
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_buttons-01.png",
+  "w": 13,
+  "h": 12,
+  "from": "Aseprite - CloudControl/images/tutorial_buttons.png",
+  "box": [
+   1,
+   2,
+   13,
+   12
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_buttons-02.png",
+  "w": 13,
+  "h": 11,
+  "from": "Aseprite - CloudControl/images/tutorial_buttons.png",
+  "box": [
+   17,
+   3,
+   13,
+   11
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_buttons-03.png",
+  "w": 13,
+  "h": 12,
+  "from": "Aseprite - CloudControl/images/tutorial_buttons.png",
+  "box": [
+   33,
+   2,
+   13,
+   12
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_buttons-04.png",
+  "w": 13,
+  "h": 11,
+  "from": "Aseprite - CloudControl/images/tutorial_buttons.png",
+  "box": [
+   49,
+   3,
+   13,
+   11
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_buttons-05.png",
+  "w": 13,
+  "h": 12,
+  "from": "Aseprite - CloudControl/images/tutorial_buttons.png",
+  "box": [
+   65,
+   2,
+   13,
+   12
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_buttons-06.png",
+  "w": 13,
+  "h": 11,
+  "from": "Aseprite - CloudControl/images/tutorial_buttons.png",
+  "box": [
+   81,
+   3,
+   13,
+   11
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_buttons-07.png",
+  "w": 13,
+  "h": 12,
+  "from": "Aseprite - CloudControl/images/tutorial_buttons.png",
+  "box": [
+   97,
+   2,
+   13,
+   12
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_buttons-08.png",
+  "w": 13,
+  "h": 11,
+  "from": "Aseprite - CloudControl/images/tutorial_buttons.png",
+  "box": [
+   113,
+   3,
+   13,
+   11
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_buttons-09.png",
+  "w": 13,
+  "h": 12,
+  "from": "Aseprite - CloudControl/images/tutorial_buttons.png",
+  "box": [
+   129,
+   2,
+   13,
+   12
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_buttons-10.png",
+  "w": 13,
+  "h": 11,
+  "from": "Aseprite - CloudControl/images/tutorial_buttons.png",
+  "box": [
+   145,
+   3,
+   13,
+   11
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_controls-01.png",
+  "w": 17,
+  "h": 21,
+  "from": "CloudControl/tutorial_controls.png (first frame)",
+  "box": [
+   0,
+   0,
+   17,
+   21
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_mouses-02.png",
+  "w": 17,
+  "h": 21,
+  "from": "Aseprite - CloudControl/images/tutorial_mouses.png",
+  "box": [
+   39,
+   5,
+   17,
+   21
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/tutorial_mouses-03.png",
+  "w": 17,
+  "h": 21,
+  "from": "Aseprite - CloudControl/images/tutorial_mouses.png",
+  "box": [
+   71,
+   5,
+   17,
+   21
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/umbrella.png",
+  "w": 26,
+  "h": 21,
+  "from": "CloudControl/umbrella.png (first frame)",
+  "box": [
+   0,
+   0,
+   26,
+   21
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/upgrade_background.png",
+  "w": 176,
+  "h": 100,
+  "from": "CloudControl/upgrade_background.png (first frame)",
+  "box": [
+   0,
+   0,
+   176,
+   100
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/upgrade_background_brick.png",
+  "w": 176,
+  "h": 100,
+  "from": "Aseprite - CloudControl/images/upgrade_background_brick.png",
+  "box": [
+   0,
+   0,
+   176,
+   100
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/upgrade_icons.png",
+  "w": 20,
+  "h": 14,
+  "from": "CloudControl/upgrade_icons.png (first frame)",
+  "box": [
+   0,
+   3,
+   20,
+   14
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/upgrade_menu_arrow.png",
+  "w": 18,
+  "h": 17,
+  "from": "CloudControl/upgrade_menu_arrow.png (first frame)",
+  "box": [
+   0,
+   0,
+   18,
+   17
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/upgrade_unit.png",
+  "w": 40,
+  "h": 55,
+  "from": "CloudControl/upgrade_unit.png (first frame)",
+  "box": [
+   0,
+   0,
+   40,
+   55
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/upgrade_unit_gate-01.png",
+  "w": 32,
+  "h": 47,
+  "from": "Aseprite - CloudControl/images/upgrade_unit_gate.png",
+  "box": [
+   4,
+   4,
+   32,
+   47
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/upgrade_unit_locked.png",
+  "w": 40,
+  "h": 55,
+  "from": "Aseprite - CloudControl/images/upgrade_unit_locked.png",
+  "box": [
+   0,
+   0,
+   40,
+   55
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/upgraded_pipes.png",
+  "w": 8,
+  "h": 13,
+  "from": "CloudControl/upgraded_pipes.png (first frame)",
+  "box": [
+   1,
+   2,
+   8,
+   13
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/utility_poles.png",
+  "w": 168,
+  "h": 106,
+  "from": "CloudControl/utility_poles.png (first frame)",
+  "box": [
+   0,
+   0,
+   168,
+   106
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/water_pellet.png",
+  "w": 10,
+  "h": 14,
+  "from": "CloudControl/water_pellet.png (first frame)",
+  "box": [
+   0,
+   0,
+   10,
+   14
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/water_special_bar.png",
+  "w": 32,
+  "h": 5,
+  "from": "CloudControl/water_special_bar.png (first frame)",
+  "box": [
+   0,
+   0,
+   32,
+   5
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/water_special_filler.png",
+  "w": 5,
+  "h": 3,
+  "from": "CloudControl/water_special_filler.png (first frame)",
+  "box": [
+   0,
+   0,
+   5,
+   3
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/white_circle.png",
+  "w": 32,
+  "h": 32,
+  "from": "Aseprite - CloudControl/images/white_circle.png",
+  "box": [
+   0,
+   0,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/white_shapes.png",
+  "w": 32,
+  "h": 32,
+  "from": "CloudControl/white_shapes.png (first frame)",
+  "box": [
+   0,
+   0,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "CloudControl",
+  "file": "CloudControl/worried_reaction.png",
+  "w": 16,
+  "h": 16,
+  "from": "Aseprite - CloudControl/images/worried_reaction.png",
+  "box": [
+   0,
+   0,
+   16,
+   16
+  ]
+ },
+ {
+  "game": "FLHAPPY_FACES",
+  "file": "FLHAPPY_FACES/spritesheet_1-01.png",
+  "w": 122,
+  "h": 82,
+  "from": "FLHAPPY_FACES/spritesheet_1.png (first frame)",
+  "box": [
+   248,
+   38,
+   122,
+   82
+  ]
+ },
+ {
+  "game": "FLHAPPY_FACES",
+  "file": "FLHAPPY_FACES/spritesheet_1-02.png",
+  "w": 50,
+  "h": 54,
+  "from": "FLHAPPY_FACES/spritesheet_1.png (first frame)",
+  "box": [
+   470,
+   38,
+   50,
+   54
+  ]
+ },
+ {
+  "game": "FLHAPPY_FACES",
+  "file": "FLHAPPY_FACES/spritesheet_1-03.png",
+  "w": 50,
+  "h": 54,
+  "from": "FLHAPPY_FACES/spritesheet_1.png (first frame)",
+  "box": [
+   534,
+   38,
+   50,
+   54
+  ]
+ },
+ {
+  "game": "FLHAPPY_FACES",
+  "file": "FLHAPPY_FACES/spritesheet_1-04.png",
+  "w": 61,
+  "h": 67,
+  "from": "FLHAPPY_FACES/spritesheet_1.png (first frame)",
+  "box": [
+   385,
+   53,
+   61,
+   67
+  ]
+ },
+ {
+  "game": "FLHAPPY_FACES",
+  "file": "FLHAPPY_FACES/spritesheet_1-05.png",
+  "w": 66,
+  "h": 321,
+  "from": "FLHAPPY_FACES/spritesheet_1.png (first frame)",
+  "box": [
+   165,
+   136,
+   66,
+   321
+  ]
+ },
+ {
+  "game": "FLHAPPY_FACES",
+  "file": "FLHAPPY_FACES/spritesheet_1-06.png",
+  "w": 66,
+  "h": 321,
+  "from": "FLHAPPY_FACES/spritesheet_1.png (first frame)",
+  "box": [
+   251,
+   137,
+   66,
+   321
+  ]
+ },
+ {
+  "game": "FLHAPPY_FACES",
+  "file": "FLHAPPY_FACES/spritesheet_1-07.png",
+  "w": 116,
+  "h": 65,
+  "from": "FLHAPPY_FACES/spritesheet_1.png (first frame)",
+  "box": [
+   417,
+   164,
+   116,
+   65
+  ]
+ },
+ {
+  "game": "FLHAPPY_FACES",
+  "file": "FLHAPPY_FACES/spritesheet_backgrounds.png",
+  "w": 395,
+  "h": 209,
+  "from": "FLHAPPY_FACES/spritesheet_backgrounds.png (first frame)",
+  "box": [
+   335,
+   266,
+   395,
+   209
+  ]
+ },
+ {
+  "game": "MycoMyco",
+  "file": "MycoMyco/fungusSource.png",
+  "w": 75,
+  "h": 72,
+  "from": "Aseprite - MycoMyco/fungusSource.png",
+  "box": [
+   30,
+   26,
+   75,
+   72
+  ]
+ },
+ {
+  "game": "PawnArtist",
+  "file": "PawnArtist/sheet1-01.png",
+  "w": 28,
+  "h": 46,
+  "from": "PawnArtist/sheet1.png (first frame)",
+  "box": [
+   158,
+   54,
+   28,
+   46
+  ]
+ },
+ {
+  "game": "PawnArtist",
+  "file": "PawnArtist/sheet1-03.png",
+  "w": 28,
+  "h": 46,
+  "from": "PawnArtist/sheet1.png (first frame)",
+  "box": [
+   201,
+   90,
+   28,
+   46
+  ]
+ },
+ {
+  "game": "PawnArtist",
+  "file": "PawnArtist/sheet1-04.png",
+  "w": 23,
+  "h": 34,
+  "from": "PawnArtist/sheet1.png (first frame)",
+  "box": [
+   28,
+   113,
+   23,
+   34
+  ]
+ },
+ {
+  "game": "PawnArtist",
+  "file": "PawnArtist/sheet1-06.png",
+  "w": 35,
+  "h": 36,
+  "from": "PawnArtist/sheet1.png (first frame)",
+  "box": [
+   107,
+   115,
+   35,
+   36
+  ]
+ },
+ {
+  "game": "PawnArtist",
+  "file": "PawnArtist/sheet1-07.png",
+  "w": 35,
+  "h": 36,
+  "from": "PawnArtist/sheet1.png (first frame)",
+  "box": [
+   150,
+   115,
+   35,
+   36
+  ]
+ },
+ {
+  "game": "PawnArtist",
+  "file": "PawnArtist/sheet1-09.png",
+  "w": 407,
+  "h": 215,
+  "from": "PawnArtist/sheet1.png (first frame)",
+  "box": [
+   47,
+   167,
+   407,
+   215
+  ]
+ },
+ {
+  "game": "PawnArtist",
+  "file": "PawnArtist/sheet1-10.png",
+  "w": 55,
+  "h": 23,
+  "from": "PawnArtist/sheet1.png (first frame)",
+  "box": [
+   4,
+   459,
+   55,
+   23
+  ]
+ },
+ {
+  "game": "PawnArtist",
+  "file": "PawnArtist/sheet1-11.png",
+  "w": 19,
+  "h": 14,
+  "from": "PawnArtist/sheet1.png (first frame)",
+  "box": [
+   80,
+   468,
+   19,
+   14
+  ]
+ },
+ {
+  "game": "PawnArtist",
+  "file": "PawnArtist/sheet1-12.png",
+  "w": 29,
+  "h": 25,
+  "from": "PawnArtist/sheet1.png (first frame)",
+  "box": [
+   120,
+   471,
+   29,
+   25
+  ]
+ },
+ {
+  "game": "PawnArtist",
+  "file": "PawnArtist/sheet1-13.png",
+  "w": 25,
+  "h": 19,
+  "from": "PawnArtist/sheet1.png (first frame)",
+  "box": [
+   54,
+   479,
+   25,
+   19
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals-01.png",
+  "w": 64,
+  "h": 160,
+  "from": "QuarterNote/Fundamentals.png (first frame)",
+  "box": [
+   0,
+   0,
+   64,
+   160
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals-02.png",
+  "w": 13,
+  "h": 10,
+  "from": "QuarterNote/Fundamentals.png (first frame)",
+  "box": [
+   78,
+   3,
+   13,
+   10
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals-03.png",
+  "w": 80,
+  "h": 66,
+  "from": "QuarterNote/Fundamentals.png (first frame)",
+  "box": [
+   120,
+   10,
+   80,
+   66
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals-04.png",
+  "w": 80,
+  "h": 66,
+  "from": "QuarterNote/Fundamentals.png (first frame)",
+  "box": [
+   216,
+   9,
+   80,
+   66
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals-05.png",
+  "w": 11,
+  "h": 12,
+  "from": "QuarterNote/Fundamentals.png (first frame)",
+  "box": [
+   78,
+   17,
+   11,
+   12
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals-06.png",
+  "w": 11,
+  "h": 11,
+  "from": "QuarterNote/Fundamentals.png (first frame)",
+  "box": [
+   78,
+   33,
+   11,
+   11
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals-07.png",
+  "w": 8,
+  "h": 11,
+  "from": "QuarterNote/Fundamentals.png (first frame)",
+  "box": [
+   80,
+   50,
+   8,
+   11
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals-08.png",
+  "w": 10,
+  "h": 10,
+  "from": "QuarterNote/Fundamentals.png (first frame)",
+  "box": [
+   79,
+   66,
+   10,
+   10
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals-09.png",
+  "w": 13,
+  "h": 10,
+  "from": "QuarterNote/Fundamentals.png (first frame)",
+  "box": [
+   78,
+   81,
+   13,
+   10
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals-10.png",
+  "w": 136,
+  "h": 84,
+  "from": "QuarterNote/Fundamentals.png (first frame)",
+  "box": [
+   134,
+   89,
+   136,
+   84
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals-11.png",
+  "w": 64,
+  "h": 10,
+  "from": "QuarterNote/Fundamentals.png (first frame)",
+  "box": [
+   0,
+   163,
+   64,
+   10
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-01.png",
+  "w": 38,
+  "h": 44,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   155,
+   11,
+   38,
+   44
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-02.png",
+  "w": 16,
+  "h": 27,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   64,
+   19,
+   16,
+   27
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-03.png",
+  "w": 5,
+  "h": 11,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   102,
+   19,
+   5,
+   11
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-04.png",
+  "w": 13,
+  "h": 23,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   208,
+   17,
+   13,
+   23
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-05.png",
+  "w": 18,
+  "h": 18,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   127,
+   31,
+   18,
+   18
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-06.png",
+  "w": 14,
+  "h": 12,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   97,
+   33,
+   14,
+   12
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-07.png",
+  "w": 21,
+  "h": 26,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   87,
+   51,
+   21,
+   26
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-08.png",
+  "w": 45,
+  "h": 39,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   236,
+   53,
+   45,
+   39
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-09.png",
+  "w": 15,
+  "h": 21,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   64,
+   57,
+   15,
+   21
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-10.png",
+  "w": 10,
+  "h": 9,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   116,
+   69,
+   10,
+   9
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-11.png",
+  "w": 11,
+  "h": 12,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   130,
+   66,
+   11,
+   12
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-12.png",
+  "w": 12,
+  "h": 11,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   147,
+   67,
+   12,
+   11
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-13.png",
+  "w": 29,
+  "h": 50,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   164,
+   78,
+   29,
+   50
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals2-14.png",
+  "w": 21,
+  "h": 52,
+  "from": "Aseprite - QuarterNote/images/Fundamentals2.png",
+  "box": [
+   196,
+   78,
+   21,
+   52
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals3-01.png",
+  "w": 22,
+  "h": 23,
+  "from": "Aseprite - QuarterNote/images/Fundamentals3.png",
+  "box": [
+   171,
+   95,
+   22,
+   23
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals3-02.png",
+  "w": 96,
+  "h": 32,
+  "from": "Aseprite - QuarterNote/images/Fundamentals3.png",
+  "box": [
+   32,
+   112,
+   96,
+   32
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals4-01.png",
+  "w": 13,
+  "h": 10,
+  "from": "Aseprite - QuarterNote/images/Fundamentals4.png",
+  "box": [
+   82,
+   35,
+   13,
+   10
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals4-02.png",
+  "w": 6,
+  "h": 9,
+  "from": "Aseprite - QuarterNote/images/Fundamentals4.png",
+  "box": [
+   101,
+   35,
+   6,
+   9
+  ]
+ },
+ {
+  "game": "QuarterNote",
+  "file": "QuarterNote/Fundamentals4-03.png",
+  "w": 9,
+  "h": 9,
+  "from": "Aseprite - QuarterNote/images/Fundamentals4.png",
+  "box": [
+   114,
+   36,
+   9,
+   9
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/fire_asset_red.png",
+  "w": 24,
+  "h": 29,
+  "from": "SLOTSICK/fire asset red.png (first frame)",
+  "box": [
+   6,
+   5,
+   24,
+   29
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sammy-hands-01.png",
+  "w": 66,
+  "h": 72,
+  "from": "Aseprite - SLOTSICK/sammy-hands.png",
+  "box": [
+   0,
+   14,
+   66,
+   72
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sammy-hands-02.png",
+  "w": 66,
+  "h": 72,
+  "from": "Aseprite - SLOTSICK/sammy-hands.png",
+  "box": [
+   103,
+   14,
+   66,
+   72
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sammy-sheet.png",
+  "w": 169,
+  "h": 86,
+  "from": "SLOTSICK/sammy-sheet.png (first frame)",
+  "box": [
+   0,
+   0,
+   169,
+   86
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet1-01.png",
+  "w": 128,
+  "h": 64,
+  "from": "Aseprite - SLOTSICK/sheet1.png",
+  "box": [
+   0,
+   0,
+   128,
+   64
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet1-02.png",
+  "w": 24,
+  "h": 26,
+  "from": "Aseprite - SLOTSICK/sheet1.png",
+  "box": [
+   3,
+   67,
+   24,
+   26
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet1-03.png",
+  "w": 18,
+  "h": 19,
+  "from": "Aseprite - SLOTSICK/sheet1.png",
+  "box": [
+   7,
+   103,
+   18,
+   19
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet1-04.png",
+  "w": 16,
+  "h": 22,
+  "from": "Aseprite - SLOTSICK/sheet1.png",
+  "box": [
+   8,
+   133,
+   16,
+   22
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet1-10.png",
+  "w": 19,
+  "h": 19,
+  "from": "Aseprite - SLOTSICK/sheet1.png",
+  "box": [
+   6,
+   167,
+   19,
+   19
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet32x32-03.png",
+  "w": 22,
+  "h": 22,
+  "from": "SLOTSICK/sheet32x32.png (first frame)",
+  "box": [
+   37,
+   69,
+   22,
+   22
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet32x32-04.png",
+  "w": 22,
+  "h": 22,
+  "from": "SLOTSICK/sheet32x32.png (first frame)",
+  "box": [
+   69,
+   70,
+   22,
+   22
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet32x32-05.png",
+  "w": 25,
+  "h": 24,
+  "from": "SLOTSICK/sheet32x32.png (first frame)",
+  "box": [
+   99,
+   68,
+   25,
+   24
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet32x32-06.png",
+  "w": 26,
+  "h": 25,
+  "from": "SLOTSICK/sheet32x32.png (first frame)",
+  "box": [
+   131,
+   67,
+   26,
+   25
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet32x32-08.png",
+  "w": 13,
+  "h": 19,
+  "from": "SLOTSICK/sheet32x32.png (first frame)",
+  "box": [
+   41,
+   102,
+   13,
+   19
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet32x32-09.png",
+  "w": 18,
+  "h": 19,
+  "from": "SLOTSICK/sheet32x32.png (first frame)",
+  "box": [
+   71,
+   103,
+   18,
+   19
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet64x64-01.png",
+  "w": 7,
+  "h": 7,
+  "from": "SLOTSICK/sheet64x64.png (first frame)",
+  "box": [
+   29,
+   30,
+   7,
+   7
+  ]
+ },
+ {
+  "game": "SLOTSICK",
+  "file": "SLOTSICK/sheet64x64-04.png",
+  "w": 37,
+  "h": 37,
+  "from": "SLOTSICK/sheet64x64.png (first frame)",
+  "box": [
+   14,
+   79,
+   37,
+   37
+  ]
+ },
+ {
+  "game": "TCOBO",
+  "file": "TCOBO/event_icon.png",
+  "w": 34,
+  "h": 34,
+  "from": "Aseprite - TCOBO/event_icon.png",
+  "box": [
+   1,
+   1,
+   34,
+   34
+  ]
+ },
+ {
+  "game": "TCOBO",
+  "file": "TCOBO/tcobo_sheet-01.png",
+  "w": 34,
+  "h": 34,
+  "from": "TCOBO/tcobo_sheet.png (first frame)",
+  "box": [
+   8,
+   10,
+   34,
+   34
+  ]
+ },
+ {
+  "game": "TCOBO",
+  "file": "TCOBO/tcobo_sheet-02.png",
+  "w": 66,
+  "h": 96,
+  "from": "TCOBO/tcobo_sheet.png (first frame)",
+  "box": [
+   64,
+   16,
+   66,
+   96
+  ]
+ },
+ {
+  "game": "TCOBO",
+  "file": "TCOBO/tcobo_sheet-03.png",
+  "w": 19,
+  "h": 9,
+  "from": "TCOBO/tcobo_sheet.png (first frame)",
+  "box": [
+   142,
+   19,
+   19,
+   9
+  ]
+ },
+ {
+  "game": "TCOBO",
+  "file": "TCOBO/tcobo_sheet-04.png",
+  "w": 18,
+  "h": 12,
+  "from": "TCOBO/tcobo_sheet.png (first frame)",
+  "box": [
+   143,
+   34,
+   18,
+   12
+  ]
+ },
+ {
+  "game": "TCOBO",
+  "file": "TCOBO/tcobo_sheet-05.png",
+  "w": 34,
+  "h": 34,
+  "from": "TCOBO/tcobo_sheet.png (first frame)",
+  "box": [
+   8,
+   58,
+   34,
+   34
+  ]
+ }
+]

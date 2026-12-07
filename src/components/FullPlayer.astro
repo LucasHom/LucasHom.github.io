@@ -1,0 +1,443 @@
+---
+// FullPlayer: the big player on the music page.
+// Left: song title, play buttons and the progress bar
+//   (Midge from Cloud Control runs along it while a song plays, sits when paused).
+// Right: a bubbly game-style text box with the song's notes (an SVG shape
+//   that stretches to fit; colors are the --box-* settings in the styles).
+// Below: the track list.
+// Tracks + notes come from src/content/music/tracks.yaml.
+// Player art lives in public/art/player/ (all from your own games):
+//   midge-run.png Midge's run cycle (5 frames, 32 × 20 each)
+//   midge-sit.png Midge sitting (shown while paused)
+import Icon from './Icon.astro';
+import { mp3Duration, assetExists } from '../lib/site';
+// what each song was made in: app icon in public/icons/studio/<studio>.png
+// (if the icon file is missing, a text tag shows instead)
+const studios = { fl: 'FL Studio', kira: 'Kira Studio' } as const;
+const studioIcon = (k: keyof typeof studios) => `/icons/studio/${k}.png`;
+
+interface Props {
+  tracks: { title: string; file: string; notes: string; new: boolean; fave: boolean; studio?: 'fl' | 'kira' | null; start?: boolean }[];
+}
+const { tracks } = Astro.props;
+const first = tracks.find((t) => t.start) ?? tracks[0]; // the song it starts on (start: true in tracks.yaml)
+// song length, e.g. "2:41", read from each mp3 when the site is built
+const length = (file: string) => {
+  const s = mp3Duration(file);
+  return s == null ? '' : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+};
+---
+
+<div class="full-player">
+  {tracks.length === 0 && <p class="muted">no tracks yet. add some to src/content/music/tracks.yaml</p>}
+
+  {tracks.length > 0 && (
+    <>
+      <div class="now">
+        <div class="deck">
+          <h2 data-fp="title">{first.title}</h2>
+          <p class="error" data-fp="error" role="status"></p>
+
+          <div class="controls">
+            <button type="button" data-fp="prev" aria-label="previous track"><span class="disc"><Icon name="previous" /></span></button>
+            <button type="button" class="main" data-fp="toggle" aria-label="play">
+              <span class="disc">
+                <span class="i-play"><Icon name="right" /></span>
+                <span class="i-pause"><Icon name="pause" /></span>
+              </span>
+            </button>
+            <button type="button" data-fp="next" aria-label="next track"><span class="disc"><Icon name="next" /></span></button>
+          </div>
+
+          <!-- volume: click the speaker to mute -->
+          <div class="volume" style="--vol: 1">
+            <button type="button" data-fp="mute" aria-label="mute">
+              <span class="i-on"><Icon name="audioOn" /></span>
+              <span class="i-off"><Icon name="audioOff" /></span>
+            </button>
+            <input type="range" min="0" max="100" value="100" step="1" data-fp="volume" aria-label="volume" />
+          </div>
+
+          <div class="bar" style="--pos: 0">
+            <span class="fill"></span>
+            <span class="midge" aria-hidden="true"></span>
+            <input type="range" min="0" max="1000" value="0" step="1" data-fp="seek" aria-label="song position" />
+          </div>
+          <p class="times"><span data-fp="time">0:00</span><span data-fp="duration">0:00</span></p>
+        </div>
+
+        <div class="dialog">
+          <!-- the box shape stretches to fit; the border keeps the same width -->
+          <svg class="dialog-bg" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <!-- diagonal stripes on the border (kept straight by the script below) -->
+              <pattern id="box-stripes" width="10" height="10" patternUnits="userSpaceOnUse">
+                <rect width="10" height="10" class="stripe-a" />
+                <rect width="5" height="10" class="stripe-b" />
+              </pattern>
+            </defs>
+            <path d="M70 28 C260 6 590 6 730 24 C790 32 800 98 758 124 C798 150 790 226 724 238 C560 256 240 256 82 242 C20 236 8 176 46 150 C6 126 12 38 70 28 Z" vector-effect="non-scaling-stroke" />
+          </svg>
+          <span class="speaker">Lucas</span>
+          <p data-fp="notes">{first.notes}</p>
+          <span class="more" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <ol class="tracklist">
+        {tracks.map((t, i) => (
+          <li>
+            <button type="button" data-track={i}>
+              <span class="num">{i + 1}</span>
+              <span class="name">
+                {t.title}
+                {t.new && <span class="new">NEW</span>}
+              </span>
+              <span class="right">
+                {t.fave && (
+                  <svg class="heart" viewBox="0 0 16 14" role="img" aria-label="favorite">
+                    <path d="M8 13.5 1.6 7.2A3.9 3.9 0 0 1 7.2 1.7L8 2.5l.8-.8a3.9 3.9 0 0 1 5.6 5.5Z" />
+                  </svg>
+                ) || <span class="heart" />}
+                {t.studio && (assetExists(studioIcon(t.studio))
+                  ? <img class="studio-icon" src={studioIcon(t.studio)} alt={studios[t.studio]} title={`made in ${studios[t.studio]}`} width="64" height="64" />
+                  : <span class:list={['studio', t.studio]}>{studios[t.studio]}</span>)}
+                <span class="len">{length(t.file)}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </>
+  )}
+</div>
+
+<script>
+  import { getPlayer, formatTime, type PlayerState } from '../scripts/player';
+
+  // Re-connects the full player each time the music page is shown.
+  let cleanup: AbortController | null = null;
+
+  function setup() {
+    cleanup?.abort();
+    const root = document.querySelector<HTMLElement>('.full-player');
+    const player = getPlayer();
+    if (!root || !player) return;
+    cleanup = new AbortController();
+    const opts = { signal: cleanup.signal };
+    const $ = (k: string) => root.querySelector<HTMLElement>(`[data-fp="${k}"]`)!;
+    const bar = root.querySelector<HTMLElement>('.bar')!;
+    const setPos = (f: number) => bar.style.setProperty('--pos', String(Math.min(1, Math.max(0, f))));
+
+    $('toggle').addEventListener('click', () => player.toggle(), opts);
+    $('prev').addEventListener('click', () => player.prev(), opts);
+    $('next').addEventListener('click', () => player.next(), opts);
+    const seek = $('seek') as HTMLInputElement;
+    let dragging = false;
+    seek.addEventListener('input', () => { dragging = true; setPos(Number(seek.value) / 1000); }, opts);
+    const vol = $('volume') as HTMLInputElement;
+    const volBox = root.querySelector<HTMLElement>('.volume')!;
+    vol.addEventListener('input', () => player.setVolume(Number(vol.value) / 100), opts);
+    $('mute').addEventListener('click', () => player.toggleMute(), opts);
+    seek.addEventListener('change', () => { player.seek(Number(seek.value) / 1000); dragging = false; }, opts);
+    root.querySelectorAll<HTMLElement>('[data-track]').forEach((b) =>
+      b.addEventListener('click', () => player.select(Number(b.dataset.track)), opts),
+    );
+
+    // The text box stretches to fit, which would also stretch its border
+    // stripes. Undo that stretch on the stripe pattern so they stay even.
+    const dialog = root.querySelector<HTMLElement>('.dialog')!;
+    const stripes = dialog.querySelector('#box-stripes')!;
+    const ro = new ResizeObserver(() => {
+      const sx = 800 / dialog.offsetWidth, sy = 260 / dialog.offsetHeight;
+      stripes.setAttribute('patternTransform', `scale(${sx} ${sy}) rotate(40)`);
+    });
+    ro.observe(dialog);
+    cleanup.signal.addEventListener('abort', () => ro.disconnect());
+
+    const render = (s: PlayerState) => {
+      const t = s.tracks[s.index];
+      if (!t) return;
+      root.classList.toggle('is-playing', s.playing);
+      $('toggle').setAttribute('aria-label', s.playing ? 'pause' : 'play');
+      $('title').textContent = t.title;
+      $('notes').textContent = t.notes ?? '';
+      $('error').textContent = s.error ?? '';
+      const v = s.muted ? 0 : s.volume;
+      vol.value = String(Math.round(v * 100));
+      volBox.style.setProperty('--vol', String(v));
+      volBox.classList.toggle('is-muted', v === 0);
+      $('mute').setAttribute('aria-label', v === 0 ? 'unmute' : 'mute');
+      $('time').textContent = formatTime(s.time);
+      $('duration').textContent = formatTime(s.duration);
+      if (!dragging) {
+        const f = s.duration ? s.time / s.duration : 0;
+        seek.value = String(Math.round(f * 1000));
+        setPos(f);
+      }
+      root.querySelectorAll<HTMLElement>('[data-track]').forEach((b) => {
+        const current = Number(b.dataset.track) === s.index;
+        b.classList.toggle('is-current', current);
+        if (current) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+    };
+
+    document.addEventListener('player:update', (e) => render((e as CustomEvent<PlayerState>).detail), opts);
+    render(player.state()); // show whatever is already playing
+  }
+
+  document.addEventListener('astro:page-load', setup);
+</script>
+
+<style>
+  .full-player {
+    --px: 2px;            /* one art pixel on screen, for Midge */
+    --blue: #2f8ee0;      /* the music icon's blue: every blue on this page comes from it */
+    --bar-color: var(--blue); /* played part of the progress bar */
+
+    --font-dialog: 'Nunito', 'Cascadia Code', sans-serif; /* text box font */
+    --box-fill: color-mix(in srgb, var(--blue), white 91%);   /* text box inside */
+    --box-border: color-mix(in srgb, var(--blue), white 25%); /* text box border */
+    --box-stripe: color-mix(in srgb, var(--blue), white 62%); /* the lighter stripes on the border */
+    --box-shadow: color-mix(in srgb, var(--blue), black 12%); /* edge under the text box */
+    --dialog-text: color-mix(in srgb, var(--blue), black 55%); /* text box text color */
+  }
+  .now {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 4vw, 2.5rem);
+    align-items: center;
+  }
+  /* bigger screens: the player stays pinned to the top while you scroll the
+     track list, which fades out under it */
+  @media (min-width: 701px) {
+    .now {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding-block: 1.5rem 1rem;
+      background: var(--paper-light);
+    }
+    .now::after {
+      content: '';
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 2.5rem;            /* how long the fade is */
+      background: linear-gradient(var(--paper-light), transparent);
+      pointer-events: none;
+    }
+  }
+
+  /* ---------- left: title, buttons, bar ---------- */
+  /* song title: white letters, dark outline, Midge-blue drop under it */
+  .deck h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+    color: #fff;
+    -webkit-text-stroke: 0.14em var(--ink);
+    paint-order: stroke fill;
+  }
+  .error { color: #9a3b2c; font-size: var(--text-s); min-height: 1.2em; margin: 0; }
+
+  /* buttons: solid dark circles with a white symbol. Hover: snap to 1.1x. */
+  .controls { display: flex; align-items: center; gap: 0.75rem; margin: 0.75rem 0 0.5rem; }
+  .controls button {
+    position: relative;
+    display: block;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;                  /* symbol color */
+    font-size: 1.15rem;           /* symbol size */
+  }
+  .controls .main { width: 66px; height: 66px; font-size: 1.6rem; }
+  .disc { position: absolute; inset: 0; display: grid; place-items: center; }
+  @media (hover: hover) { .controls button:hover { transform: scale(var(--hover-scale)); } }
+  .controls button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .i-pause, .is-playing .i-play { display: none; }
+  .is-playing .i-pause { display: block; }
+
+  /* progress bar: a plain rounded bar; Midge runs through the middle of it
+     at the current spot (the bar passes behind him) */
+  /* volume: a plain black speaker icon + a thin slider */
+  .volume { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .volume button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);            /* icon color */
+    font-size: 1.5rem;            /* icon size */
+  }
+  @media (hover: hover) { .volume button:hover { transform: scale(var(--hover-scale)); } }
+  .volume button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .i-off, .is-muted .i-on { display: none; }
+  .is-muted .i-off { display: block; }
+  .volume input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 9rem;                  /* slider length */
+    height: 6px;
+    margin: 0;
+    border-radius: 999px;
+    /* black up to the volume, faint after */
+    background: linear-gradient(to right, var(--ink) calc(var(--vol) * 100%), rgb(29 40 48 / 0.12) 0);
+    cursor: pointer;
+  }
+  .volume input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .volume input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--ink); }
+  .volume input:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+  .bar {
+    position: relative;
+    height: 10px;
+    margin-top: calc(20 * var(--px));        /* space above the bar (room for Midge) */
+    border-radius: 999px;
+    background: rgb(29 40 48 / 0.12);
+  }
+  .fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--pos) * 100%);
+    border-radius: inherit;
+    background: var(--bar-color);
+  }
+  .midge {
+    position: absolute;
+    top: 50%;
+    translate: 0 -70%;                      /* how high Midge sits (-50% = centered on the bar) */
+    left: calc(var(--pos) * 100% - 16 * var(--px)); /* centered on the spot */
+    width: calc(32 * var(--px));
+    height: calc(20 * var(--px));
+    background: url(/art/player/midge-sit.png) 0 0 / 100% 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  /* Midge only runs while music plays */
+  .is-playing .midge {
+    background: url(/art/player/midge-run.png) 0 0 / calc(160 * var(--px)) 100%;
+    animation: run 0.5s steps(5) infinite;
+  }
+  @keyframes run { to { background-position-x: calc(-160 * var(--px)); } }
+  @media (prefers-reduced-motion: reduce) { .is-playing .midge { animation: none; } }
+  /* the real slider sits invisibly on top, so clicking/dragging/keys work */
+  .bar input {
+    position: absolute;
+    inset: -12px 0;
+    width: 100%;
+    height: calc(100% + 24px);
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .bar:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .times { display: flex; justify-content: space-between; margin: 0.4rem 0 0; font-size: var(--text-s); }
+
+  /* ---------- right: text box ---------- */
+  .dialog {
+    position: relative;
+    min-height: 13rem;
+    padding: 2.75rem 3rem 3.25rem;
+    isolation: isolate;          /* keeps the outline behind the text */
+    rotate: -2deg;               /* the tilt */
+    display: grid;
+    align-content: center;
+    font-family: var(--font-dialog);
+    font-weight: 800;
+    color: var(--dialog-text);
+  }
+  .dialog-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible;
+    filter: drop-shadow(4px 5px 0 var(--box-shadow)); /* the darker edge under the box */
+  }
+  .stripe-a { fill: var(--box-border); }
+  .stripe-b { fill: var(--box-stripe); }
+  .dialog-bg path {
+    fill: var(--box-fill);
+    stroke: url(#box-stripes);
+    stroke-width: 8;                 /* border thickness (screen px) */
+  }
+  /* name tag on the top edge */
+  .speaker {
+    position: absolute;
+    top: -0.2rem;
+    left: 2.5rem;
+    padding: 0.15rem 0.9rem;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 1rem;
+    rotate: -4deg;
+  }
+  .dialog p { margin: 0; font-size: 1.3rem; line-height: 1.5; }
+  /* the little orange "more" arrow (still) */
+  .more {
+    position: absolute;
+    right: 2.5rem;
+    bottom: 1.9rem;
+    width: 18px;
+    height: 14px;
+    background: var(--blue);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  /* ---------- track list ---------- */
+  button { font: inherit; color: var(--ink); cursor: pointer; }
+  .tracklist { list-style: none; margin: 2.5rem 0 0; padding: 0; border-top: 1.5px dashed rgb(29 40 48 / 0.18); }
+  .tracklist button {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.7rem 0.5rem;
+    border: 0;
+    border-bottom: 1.5px dashed rgb(29 40 48 / 0.18);
+    background: transparent;
+    text-align: left;
+  }
+  .tracklist button:hover { background: color-mix(in srgb, var(--blue), transparent 88%); }
+  .tracklist .is-current { font-weight: 700; background: color-mix(in srgb, var(--blue), transparent 80%); }
+  .num { color: var(--ink-soft); }
+  .tracklist button { align-items: center; }
+  .name { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .heart { display: block; width: 1em; height: 1em; fill: #ff3d6e; }   /* songs marked fave: true (an empty space on the rest, so the columns line up) */
+  /* right side of a row: heart + song length */
+  .right { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+  .len { min-width: 2.75rem; text-align: right; color: var(--ink-soft); font-size: var(--text-s); }
+  /* NEW tag (new: true) */
+  /* what the song was made in */
+  .studio-icon { display: block; width: 1.5rem; height: 1.5rem; }   /* app icon size */
+  .studio {
+    padding: 0.15em 0.6em;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .studio.fl   { color: #e8730c; }   /* FL Studio tag color */
+  .studio.kira { color: #7a5ad6; }   /* Kira Studio tag color */
+  .new {
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font: 800 0.72rem var(--font-dialog);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 700px) {
+    .now { grid-template-columns: 1fr; }
+    .dialog { margin-top: 1.5rem; }
+  }
+</style>

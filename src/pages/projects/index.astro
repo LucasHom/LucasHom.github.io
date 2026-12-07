@@ -1,0 +1,50 @@
+---
+// Projects list. One card per file in src/content/projects/, sorted by `order`.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaperImage from '../../components/PaperImage.astro';
+import ToolChips from '../../components/ToolChips.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="projects" page="projects">
+  <main class="page">
+    <ul class="projects">
+      {
+        projects.map((g, i) => (
+          <li class="card" style={`rotate: ${i % 2 ? 0.6 : -0.6}deg`}>
+            <a href={`/projects/${g.id}`}>
+              <PaperImage src={g.data.cover} alt={g.data.coverAlt} label="cover art" ratio="16 / 9" />
+              <h2>{g.data.title}</h2>
+              <p class="muted">{g.data.summary}</p>
+              {g.data.tools?.length > 0 && <div class="card-tools"><ToolChips tools={g.data.tools} small /></div>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</BaseLayout>
+
+<style>
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    background: var(--paper-light);
+    padding: 0.75rem 0.75rem 0.25rem;
+    border-radius: var(--radius-card);
+    box-shadow: 0 1px 2px rgb(29 40 48 / 0.08);
+  }
+  .card a { color: var(--ink); text-decoration: none; display: block; }
+  .card h2 { margin: 0.9rem 0 0.25rem; }
+  .card a:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; }
+  .card p { font-size: var(--text-s); }
+  .card-tools { margin: 0.25rem 0 0.6rem; }
+</style>

@@ -1,0 +1,136 @@
+---
+// BackgroundTiles: the home wallpaper, rebuilt from your desktop wallpaper
+// (references/2-desktop-wallpaper-full.png) in white with blue-grey depth.
+// Measured from that image (1918×1079):
+//   - a regular grid of rounded squares, 272px apart, one tile dead center
+//   - each tile = a lighter 18px rim around an even lighter face (228 / 190px)
+//   - a gentle "pincushion" curve: lines bow in toward the screen's center
+//     lines (strong left-right, subtle top-bottom), like an old curved screen
+//   - a top-to-bottom gradient that steps in faint bands (~18px tall):
+//     that stepping is the hint of CRT texture
+// All the math runs once at build time; the page just gets a static picture.
+//
+// Tweak: colors live in theme.css (--wall-top, --wall-bottom, --tile-rim,
+//        --tile-face). Curve strength = `curve` below.
+
+const W = 1918, H = 1079;               // the wallpaper's own size
+const cx = W / 2, cy = H / 2;           // the curve is centered on the screen
+// zoom: 1 = same tile size as your desktop wallpaper. Lower = zoomed out
+// (smaller, more tiles); higher = zoomed in. The curve stays the same.
+const zoom = 0.72;
+const step = 272 * zoom;                // grid spacing
+const face = 190 * zoom;                // inner square
+const rim = 19 * zoom;                  // rim width around it
+const radius = 0.22;                    // corner roundness (fraction of size)
+const bandHeight = 18;                  // height of each gradient step
+
+// Pincushion warp: takes a point on the flat grid, returns where it lands on
+// the curved "screen". u, v are distances from center (in units of 1000px).
+//   a: how much columns bow toward the vertical center line (left/right)
+//   b: how much rows bow toward the horizontal center line (top/bottom)
+//   c, d: tiles spread slightly further apart toward the edges
+const curve = { a: 0.27, b: 0.06, c: 0.045, d: 0.03 };
+const S = 1000;
+function warp(x: number, y: number): [number, number] {
+  const u = (x - cx) / S, v = (y - cy) / S;
+  return [
+    cx + S * u * (1 + curve.c * u * u + curve.a * v * v - curve.a * 0.08),
+    cy + S * v * (1 + curve.d * v * v + curve.b * u * u - curve.b * 0.2),
+  ];
+}
+
+// A rounded square as a list of points (so every point can be warped).
+function roundedSquare(x0: number, y0: number, size: number): string {
+  const r = size * radius, pts: [number, number][] = [];
+  const corners = [
+    [x0 + size - r, y0 + r, -90], [x0 + size - r, y0 + size - r, 0],
+    [x0 + r, y0 + size - r, 90], [x0 + r, y0 + r, 180],
+  ] as const;
+  for (const [ccx, ccy, start] of corners) {
+    for (let i = 0; i <= 6; i++) {                        // corner arc
+      const t = ((start + (i / 6) * 90) * Math.PI) / 180;
+      pts.push([ccx + r * Math.cos(t), ccy + r * Math.sin(t)]);
+    }
+  }
+  // add points along each straight edge too, so edges can bend
+  const dense: [number, number][] = [];
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i], q = pts[(i + 1) % pts.length];
+    dense.push(p);
+    const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const n = Math.floor(len / 40);
+    for (let k = 1; k <= n; k++) dense.push([p[0] + ((q[0] - p[0]) * k) / (n + 1), p[1] + ((q[1] - p[1]) * k) / (n + 1)]);
+  }
+  return 'M' + dense.map((p) => warp(p[0], p[1]).map((n) => n.toFixed(1)).join(' ')).join('L') + 'Z';
+}
+
+const rims: string[] = [], faces: string[] = [];
+// enough rows/columns to fill the screen at any zoom (+1 spare on each side)
+const cols = Math.ceil(cx / step) + 1, rows = Math.ceil(cy / step) + 1;
+for (let row = -rows; row <= rows; row++) {
+  for (let col = -cols; col <= cols; col++) {
+    const mx = cx + col * step, my = cy + row * step;   // tile center on the flat grid
+    const outer = face + rim * 2;
+    rims.push(roundedSquare(mx - outer / 2, my - outer / 2, outer));
+    faces.push(roundedSquare(mx - face / 2, my - face / 2, face));
+  }
+}
+
+// gradient as discrete bands (each one a bit more of --wall-bottom)
+const bands = Math.ceil(H / bandHeight);
+---
+
+<svg class="bg-tiles" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- a "stepped" gradient: each band is one flat color (hard stops), no seams -->
+    <linearGradient id="wall-steps" x1="0" y1="0" x2="0" y2="1">
+      {
+        Array.from({ length: bands }, (_, i) => {
+          const o = (i / (bands - 1)).toFixed(3);
+          return (
+            <>
+              <stop offset={(i / bands).toFixed(4)} style={`stop-color: var(--wall-bottom); stop-opacity: ${o}`} />
+              <stop offset={((i + 1) / bands).toFixed(4)} style={`stop-color: var(--wall-bottom); stop-opacity: ${o}`} />
+            </>
+          );
+        })
+      }
+    </linearGradient>
+  </defs>
+  <rect class="top" width={W} height={H} />
+  <rect width={W} height={H} fill="url(#wall-steps)" />
+  <path class="rim" d={rims.join('')} />
+  <path class="face" d={faces.join('')} />
+</svg>
+<!-- CRT layer on top of the wallpaper: soft horizontal bands -->
+<div class="crt" aria-hidden="true"></div>
+
+<style>
+  .bg-tiles {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .top { fill: var(--wall-top); }
+  .rim { fill: var(--tile-rim); }
+  .face { fill: var(--tile-face); }
+
+  /* CRT texture. Strength is set in theme.css (--crt-bands). */
+  .crt {
+    position: fixed;
+    inset: 0;
+    z-index: -1; /* same layer as the wallpaper, drawn after it = on top */
+    pointer-events: none;
+    background:
+      /* bands: each one lighter at its top edge, darker at its bottom,
+         so the steps read faintly from top to bottom */
+      repeating-linear-gradient(
+        to bottom,
+        rgb(255 255 255 / var(--crt-bands)) 0,
+        rgb(30 60 110 / var(--crt-bands)) var(--crt-band-size)
+      );
+  }
+</style>

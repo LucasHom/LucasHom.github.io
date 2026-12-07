@@ -1,0 +1,106 @@
+---
+// MiniPlayer: small player in the corner of every page except /music.
+// It also holds the site's single <audio> element (see src/scripts/player.ts).
+// Tracks come from src/content/music/tracks.yaml.
+import Icon from './Icon.astro';
+
+interface Props { tracks: { title: string; file: string; cover?: string | null; notes?: string; start?: boolean }[] }
+const { tracks } = Astro.props;
+const first = tracks.find((t) => t.start) ?? tracks[0]; // the song it starts on (start: true in tracks.yaml)
+---
+
+<audio id="site-audio" preload="none" data-tracks={JSON.stringify(tracks)}></audio>
+
+{
+  tracks.length > 0 && (
+    <div class="mini-player" role="region" aria-label="music player">
+      <button type="button" data-mini="prev" aria-label="previous track"><Icon name="previous" /></button>
+      <button type="button" class="main" data-mini="toggle" aria-label="play">
+        <span class="i-play"><Icon name="right" /></span>
+        <span class="i-pause"><Icon name="pause" /></span>
+      </button>
+      <button type="button" data-mini="next" aria-label="next track"><Icon name="next" /></button>
+      <a class="title" href="/music" data-mini="title">{first.title}</a>
+    </div>
+  )
+}
+
+<script>
+  import { getPlayer, type PlayerState } from '../scripts/player';
+
+  // This script runs once; the mini player element is kept across pages.
+  const player = getPlayer();
+  const root = document.querySelector<HTMLElement>('.mini-player');
+
+  if (player && root) {
+    root.querySelector('[data-mini="toggle"]')!.addEventListener('click', () => player.toggle());
+    root.querySelector('[data-mini="prev"]')!.addEventListener('click', () => player.prev());
+    root.querySelector('[data-mini="next"]')!.addEventListener('click', () => player.next());
+
+    const toggle = root.querySelector<HTMLElement>('[data-mini="toggle"]')!;
+    const title = root.querySelector<HTMLElement>('[data-mini="title"]')!;
+
+    document.addEventListener('player:update', (e) => {
+      const s = (e as CustomEvent<PlayerState>).detail;
+      root.classList.toggle('is-playing', s.playing);
+      toggle.setAttribute('aria-label', s.playing ? 'pause' : 'play');
+      title.textContent = s.error ?? s.tracks[s.index]?.title ?? '';
+    });
+  }
+</script>
+
+<style>
+  .mini-player {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: var(--mini-player-h);
+    max-width: min(340px, calc(100vw - 2rem));
+    padding: 0 1rem 0 0.5rem;
+    background: rgb(251 252 251 / 0.94);
+    border: 1px solid rgb(29 40 48 / 0.12);
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgb(29 40 48 / 0.08);
+    font-size: var(--text-s);
+  }
+  /* the full player takes over on the music page */
+  :global(body[data-page='music']) .mini-player { display: none; }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button:hover { background: rgb(143 211 232 / 0.35); }
+  .main { width: 40px; height: 40px; background: var(--aqua); }
+  .main:hover { background: var(--sky); }
+
+  .i-pause, .is-playing .i-play { display: none; }
+  .is-playing .i-pause { display: block; }
+
+  .title {
+    margin-left: 0.35rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .title:hover { text-decoration: underline; }
+
+  /* phones: a slim bar across the bottom (body has padding so it never covers content) */
+  @media (max-width: 600px) {
+    .mini-player { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; max-width: none; }
+  }
+</style>

@@ -1,0 +1,145 @@
+# ==========================================================================
+# tracks.yaml: your own music, in play order (newest first; the dates in
+# the comments are when each file was made).
+#
+# TO ADD A TRACK:
+#   1. put the mp3 in public/audio/  (keep it under ~20 MB; GitHub's hard limit is 100 MB)
+#   2. copy a block below and edit it
+#
+# OPTIONAL, per song:
+#   new: true    -> a NEW tag in the track list
+#   fave: true   -> a heart next to the title (songs you like a lot)
+#   studio: fl / kira -> a "FL Studio" or "Kira Studio" tag (what you made it in)
+#   start: true  -> the player starts on this song when someone opens the site
+#                   (only one song; if none has it, the first song is used)
+# ==========================================================================
+
+tracks:
+  - title: "foolish fungi fellas"     # made 2026-11-14
+    file: /audio/foolish-fungi-fellas.mp3
+    studio: kira
+    notes: 'Made during the CPGD Cranberry Jam for our .io-like game, MycoMyco! This track mimics the jumpiness of "Sozo" by River Boy.'   # <- what this song is / where it is from
+    fave: true
+    new: true
+
+  - title: "Hazebane"     # made 2026-11-01
+    file: /audio/hazebane.mp3
+    studio: kira
+    notes: 'This is a boss theme for Hazebane. The short beats in the beginning are designed for an entrance sequence! Inspired by Bowser''s Fury.'   # <- what this song is / where it is from
+    fave: true
+
+  - title: "Don't Look Down"     # made 2026-11-01
+    file: /audio/dont-look-down.mp3
+    studio: kira
+    notes: 'If the Leviathan in Hazebane played baseball, this would be its walk-up song.'   # <- what this song is / where it is from
+
+  - title: "Nimbaloo"     # made 2026-10-24
+    file: /audio/nimbaloo.mp3
+    studio: kira
+    notes: 'Take a break. Made for in between wave sequences in Hazebane.'   # <- what this song is / where it is from
+
+  - title: "The Halcyra"     # made 2026-10-24
+    file: /audio/the-halcyra.mp3
+    studio: kira
+    notes: 'Lay your eyes upon the mighty Halcyra! This airship will traverse the breathing fog of creatures. Keep it light on deck...'   # <- what this song is / where it is from
+
+  - title: "IFEEL3015"     # made 2026-09-11
+    file: /audio/ifeel3015.mp3
+    start: true
+    studio: kira
+    notes: 'Inspired by the September 2015 eShop theme. Low and high pitch patterns argue over the era of gaming this song represents.'   # <- what this song is / where it is from
+    fave: true
+
+  - title: "Angel Hour"     # made 2026-08-04
+    file: /audio/angel-hour.mp3
+    studio: kira
+    notes: 'It was 4am. idk how I made this. Song length: 1:11'   # <- what this song is / where it is from
+    fave: true
+
+  - title: "fortenova"     # made 2026-07-13
+    file: /audio/fortenova.mp3
+    studio: kira
+    notes: 'All I listened to during this time was bossa. This is the first time I felt like I perfected my isolations.'   # <- what this song is / where it is from
+    fave: true
+
+  - title: "Aftermath"     # made 2026-07-05
+    file: /audio/aftermath.mp3
+    studio: kira
+    notes: 'Yeah I was just trying something funky. The second half was not intentional, I sped up the bpm as an experiment and it led to this.'   # <- what this song is / where it is from
+
+  - title: "(1)"     # made 2026-07-05
+    file: /audio/1.mp3
+    studio: kira
+    notes: '...'   # <- what this song is / where it is from
+
+  - title: "Another Me"     # made 2026-06-10
+    file: /audio/another-me.mp3
+    studio: kira
+    notes: 'Made for a time travel game: There Can Only Be One. Inspired by "Breaking the Boxes" by Daniel Pemberton.'   # <- what this song is / where it is from
+
+  - title: "Tidal Tune"     # made 2026-06-10
+    file: /audio/tidal-tune.mp3
+    studio: kira
+    notes: 'A fun track I made while at Pismo Beach. Just sketching what I was feeling at the time!'   # <- what this song is / where it is from
+
+  - title: "Dead Money"     # made 2026-06-10
+    file: /audio/dead-money.mp3
+    studio: kira
+    notes: 'Made for a villain in SLOTSICK! that appears similarly to how Bowser appears halfway through a Mario Party game.'   # <- what this song is / where it is from
+
+  - title: "Sigils"     # made 2026-06-06
+    file: /audio/sigils.mp3
+    studio: kira
+    notes: 'I was hanging with the British Laddies and we made this together (kinda).'   # <- what this song is / where it is from
+    fave: true
+
+  - title: "Home For A Reason"     # made 2026-04-26
+    file: /audio/home-for-a-reason.mp3
+    studio: kira
+    notes: 'I watched Project Hail Mary and made this the next night. I''ve never liked a movie enough to make art just because I liked it... until this movie. Rocky hate Mark'   # <- what this song is / where it is from
+    fave: true
+
+  - title: "Anticipation"     # made 2026-04-11
+    file: /audio/anticipation.mp3
+    studio: kira
+    notes: 'Made for the There Can Only Be One start screen.'   # <- what this song is / where it is from
+
+  - title: "Dual Dilemma"     # made 2026-04-03
+    file: /audio/dual-dilemma.mp3
+    studio: kira
+    notes: 'This track is supposed to depict someone on the chopping block.'   # <- what this song is / where it is from
+
+  - title: "On the Board"     # made 2026-06-10
+    file: /audio/on-the-board.mp3
+    studio: kira
+    notes: 'One of the first tracks I made on Kira Studio. Helped me realize that starting songs with bossa chords makes constructing random songs easy.'   # <- what this song is / where it is from
+
+  - title: "shit butt"     # made 2026-02-17
+    file: /audio/shit-butt.mp3
+    studio: kira
+    notes: 'some bs. This was my first time using Kira Studio.'   # <- what this song is / where it is from
+
+  - title: "Basically Baldi"     # made 2026-02-16
+    file: /audio/basically-baldi.mp3
+    studio: kira
+    notes: 'Very similar to shit butt, but this one sounded more like Baldi''s Basics than shit butt. So it didn''t get a dumb name.'   # <- what this song is / where it is from
+
+  - title: "Me if I was on MtWildwood"     # made 2025-03-06
+    file: /audio/me-if-i-was-on-mtwildwood.mp3
+    studio: fl
+    notes: 'Inspired by Mt. Wildwood in Yo-kai Watch!'   # <- what this song is / where it is from
+
+  - title: "Me if I was standing at an alter"     # made 2025-03-03
+    file: /audio/me-if-i-was-standing-at-an-alter.mp3
+    studio: fl
+    notes: 'In my early music prod days I wasn''t able to create the vibe I wanted, so I always ended up with random songs. This was supposed to be an Undertale-like friend theme. Still ended up cool tho.'   # <- what this song is / where it is from
+
+  - title: "Me if I shit my butt"     # made 2025-03-02
+    file: /audio/me-if-i-shit-my-butt.mp3
+    studio: fl
+    notes: 'Chick-fil-A for a week straight freshman year of college does this.'   # <- what this song is / where it is from
+
+  - title: "Me if I owned a mini sailship"     # made 2025-03-01
+    file: /audio/me-if-i-owned-a-mini-sailship.mp3
+    studio: fl
+    notes: 'wheeeeeeeeeeeeeee First song!'   # <- what this song is / where it is from
