@@ -1,7 +1,7 @@
 ---
-// Splash: the top of the home screen. Your sprites are packed into one
-// "mural" (like a Smash Bros. poster), with your name on top like a game logo.
-// The mural bobs gently as one piece (3DS home banner); the name stays still.
+// Splash: the home screen under the icons. Your name floats centered between the
+// icons and the top of the mural; under it your sprites are packed into one "mural" standing on the
+// bottom edge. The mural bobs gently as one piece; the name stays still.
 // Content: src/data/site.yaml → name, mural.
 // Bob speed/height: --bob-time / --bob-height in theme.css.
 //
@@ -27,39 +27,53 @@ const pieces = mural.flatMap((m, i) => {
 ---
 
 <section class="splash" aria-label="intro">
-  <div class="bob">
-    <div class="mural">
-      {
-        pieces.map((p) => (
-          <span class="piece" data-i={p.i} style={`--x:${p.x}; --y:${p.y}; --w:${p.w}; --h:${p.h}; rotate:${p.tilt}deg`}>
-            <img src={p.src} alt={p.alt} />
-            {p.tint && <span class:list={['tint', p.tintMode]} style={`--tint:${p.tint}; --src:url(${p.src})`} />}
-          </span>
-        ))
-      }
+  <!-- the sprites stand on the bottom edge of the screen and spill a little past it -->
+  <div class="floor">
+    <!-- your name, centered in the gap between the icons and the top of the mural -->
+    <div class="name"><h1 data-text={name}>{name}</h1></div>
+    <div class="bob">
+      <div class="mural">
+        {
+          pieces.map((p) => (
+            <span class="piece" data-i={p.i} style={`--x:${p.x}; --y:${p.y}; --w:${p.w}; --h:${p.h}; rotate:${p.tilt}deg`}>
+              <img src={p.src} alt={p.alt} />
+              {p.tint && <span class:list={['tint', p.tintMode]} style={`--tint:${p.tint}; --src:url(${p.src})`} />}
+            </span>
+          ))
+        }
+      </div>
     </div>
-  </div>
-  <div class="name" style={`--name-y:${nameY}`}>
-    <h1>{name}</h1>
   </div>
 </section>
 {editing && <script is:inline type="module" src="/__mural/editor.js"></script>}
 
 <style>
   .splash {
-    position: relative;
     height: 100%;
-    container-type: size; /* lets sizes below scale with this box (cqh / cqw units) */
+    min-height: 0;
     display: grid;
-    place-items: center;
-    /* one art pixel = --p screen pixels (a whole number, at least 1) */
-    --p: max(1px, round(down, min(100cqw / 240, 100cqh / 135), 1px));
-    --lift: 9; /* raises the whole mural (and name) this many art pixels (9 = centered under the icons) */
+    grid-template-rows: 1fr;
+    justify-items: center;
+  }
+  /* the area the mural fills. One art pixel = --p screen pixels (a whole
+     number, at least 1), the biggest that fits this box. */
+  .floor {
+    width: 100%;
+    min-height: 0;
+    container-type: size;           /* lets --p scale with this box (cqh / cqw units) */
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-items: end;               /* the mural stands on the bottom */
+    --name-size: clamp(2.25rem, min(16cqh, 7.5cqw), 7rem);   /* name size */
+    --sink: 12;                     /* how many art pixels the crowd spills past the bottom edge */
+    /* the mural gets whatever height is left after room for your name */
+    --p: max(1px, round(nearest, min(100cqw / 240, (100cqh - var(--name-size) * 1.3) / (135 - var(--sink))), 1px));
+    --mural-top: calc(100cqh - (135 - var(--sink)) * var(--p));   /* where the mural's top edge lands */
   }
 
   /* the mural layer bobs as one piece */
   .bob {
-    grid-area: 1 / 1;
     animation: bob var(--bob-time) ease-in-out infinite alternate;
   }
   @keyframes bob {
@@ -72,9 +86,11 @@ const pieces = mural.flatMap((m, i) => {
 
   .mural {
     position: relative;
-    top: calc(var(--lift) * -1 * var(--p));
+    top: calc(var(--sink) * var(--p));
     width: calc(240 * var(--p));
     height: calc(135 * var(--p));
+    /* soft dark shadow that follows the outline of the whole crowd, so it stands out from the tiles */
+    filter: drop-shadow(0 calc(2 * var(--p)) calc(5 * var(--p)) rgb(16 22 32 / 0.55));  /* down, blur, darkness */
     /* no clipping: sprites may poke past the edges */
   }
   /* each sprite: x = its center, y = where its feet are (bottom edge).
@@ -104,37 +120,66 @@ const pieces = mural.flatMap((m, i) => {
      a dark one (outlines still stay dark) */
   .tint.bright { mix-blend-mode: overlay; }
 
-  /* the title: still, over the mural: dark letters with a white outline,
-     over a soft dark shade, so it reads on top of busy art */
+  /* your name: still (doesn't bob), centered between the icons and the mural top */
   .name {
-    grid-area: 1 / 1;
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    /* sits over the lower part of the mural, like a game logo.
-       Set by muralNameY in site.yaml (art pixels). */
-    translate: 0 calc((var(--name-y) - var(--lift)) * var(--p));
-  }
-  /* soft dark shade behind the name that fades out before the edges */
-  .name::before {
-    content: '';
     position: absolute;
-    inset: -120% -40%;    /* how far the shade spreads past the name */
+    z-index: 1;
+    left: 0;
+    right: 0;
+    top: calc(var(--mural-top) * 0.6 + 3cqh);   /* 0.5 = halfway between icons and mural; the + 3cqh nudges it lower */
+    translate: 0 -50%;
+    display: grid;
+    justify-items: center;
+    font-size: var(--name-size);
     pointer-events: none;
-    z-index: -1;
-    background: radial-gradient(closest-side, rgb(16 22 32 / 0.8), rgb(16 22 32 / 0.6) 50%, transparent); /* darkness: center, middle */
   }
+  /* the name is two layers: the black outline (with the shadow) underneath,
+     and the striped letters on top */
   .name h1 {
+    /* CRT colors: swap these to recolor the name */
+    --crt-top: #fff;            /* glow at the top of the letters */
+    --crt-bottom: #c9eef8;      /* glow at the bottom of the letters */
+    position: relative;
     margin: 0;
-    font-size: min(19cqh, 8.5cqw);
+    font-family: var(--font-display);
+    font-size: 1em;
     line-height: 0.95;
     letter-spacing: 0.03em;
-    color: var(--ink);                  /* dark letters */
-    -webkit-text-stroke: 0.14em #fff;   /* white outline (thickness) */
-    paint-order: stroke fill;           /* outline sits behind the letters */
+    white-space: nowrap;
+    color: #000;
+    -webkit-text-stroke: 0.14em #000;   /* black outline (thickness) */
+    filter: drop-shadow(0.06em 0.08em 0 #000);   /* hard pixel drop shadow: right, down, no blur */
+  }
+  .name h1::after {
+    content: attr(data-text);
+    content: attr(data-text) / "";   /* decorative copy: screen readers skip it */
+    position: absolute;
+    inset: 0;
+    -webkit-text-stroke: 0;
+    /* CRT screen look: thin dark scanlines over a white-to-pale-aqua glow */
+    background:
+      repeating-linear-gradient(to bottom, rgb(16 22 32 / 0.32) 0 2px, transparent 2px 4px),  /* scanlines: darkness, line, gap */
+      linear-gradient(to bottom, var(--crt-top) 35%, var(--crt-bottom));   /* glow */
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
   }
 
   @media (max-aspect-ratio: 1 / 1) {
-    .name h1 { font-size: 12cqw; }
+    /* tall phones: the mural is bigger (its sides run off the screen) and sits in the
+       middle of the space under your name instead of down behind the music player */
+    .floor {
+      align-items: center;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: unsafe center;   /* keep it centered even though it's wider than the screen */
+      overflow-x: clip;
+      width: auto;
+      justify-self: stretch;
+      margin-inline: -3cqw;           /* run to the screen edges, past the home screen's side padding */
+      --p: max(1px, round(down, 100cqw / 170, 1px));
+      --sink: 0;
+      --name-size: min(11cqw, 3.5rem);
+      --mural-top: calc((100cqh - 135 * var(--p)) / 2);
+    }
   }
 </style>

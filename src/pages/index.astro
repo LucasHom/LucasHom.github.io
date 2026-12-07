@@ -27,27 +27,23 @@ const site = await getSite();
     height: 100svh;
     overflow: hidden;
     padding: 0;
-    display: grid;
-    place-items: center;
   }
 
-  /* the 16:9 frame: as big as fits the window, centered */
+  /* the home screen fills the whole window: icons on top, then your name,
+     then the mural standing on the bottom edge */
   .stage {
-    width: min(100vw, calc(100svh * 16 / 9));
-    aspect-ratio: 16 / 9;
+    width: 100vw;
+    height: 100svh;
     container-type: size;
     display: grid;
-    /* the icon row sits on top (like every other page); the splash takes the rest */
     grid-template-rows: auto 1fr;
-    padding: 3cqh 3cqw 3cqh;
+    padding: 3cqh 3cqw 0;          /* no bottom padding: the sprites stand on the edge */
     --icon-size: clamp(48px, 12cqh, 104px);
     --dock-gap: clamp(1.25rem, 5cqw, 3.5rem);
   }
 
-  /* phones held upright: fill the screen instead of a tiny 16:9 strip,
-     leaving room for the music player at the bottom */
+  /* phones held upright: smaller icons */
   @media (max-aspect-ratio: 1 / 1) {
-    .stage { width: 100vw; height: 100svh; aspect-ratio: auto; --icon-size: 58px; --dock-gap: 1.1rem;
-      padding-bottom: calc(var(--mini-player-h) + 1.25rem); }
+    .stage { --icon-size: 58px; --dock-gap: 1.1rem; }
   }
 </style>
