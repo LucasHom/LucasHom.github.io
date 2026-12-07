@@ -180,12 +180,12 @@ links:
   - label: itch.io
     icon: itch
     color: "#fa5c5c"
-    url: https://itch.io                    # <- your itch.io page
+    url: https://highwire.itch.io           # <- your itch.io page
   - label: Discord
     icon: discord
     color: "#5865f2"
-    url: https://discord.com                # <- your Discord invite / profile link
+    url: https://discord.com/users/439581760402227210   # <- your Discord profile
   - label: LinkedIn
     icon: linkedin
     color: "#0a66c2"
-    url: https://www.linkedin.com           # <- your LinkedIn profile
+    url: https://www.linkedin.com/in/lucas-hom-543752300/   # <- your LinkedIn profile
