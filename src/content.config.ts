@@ -146,6 +146,35 @@ const friends = defineCollection({
   }),
 });
 
+// ---------- experience.yaml → the 3D shapes and the list on the experience page ----------
+// Used by: src/pages/experience.astro
+const experience = defineCollection({
+  loader: glob({ pattern: 'experience.yaml', base: './src/content' }),
+  schema: z.object({
+    sections: z.array(
+      z.object({
+        title: z.string(),
+        places: z.array(
+          z.object({
+            name: z.string(),
+            short: z.string().nullish(),               // shorter name under the shape
+            role: z.string(),
+            where: z.string().default(''),
+            dates: z.string(),
+            shape: z.enum(['cube', 'tile', 'coin', 'pyramid', 'hexagon', 'prism', 'shield']).default('cube'), // see src/lib/shapes.ts
+            color: z.string(),                         // the shape's color
+            logo: z.string(),                          // goes on the shape
+            logoSize: z.number().default(0.6),         // how much of a side it fills (1 = all of it)
+            tileSize: z.number().nullish(),            // same, for the flat square in the list (if it needs its own)
+            points: z.array(z.string()).default([]),
+            link: z.object({ label: z.string(), url: z.string() }).nullish(),
+          }),
+        ),
+      }),
+    ),
+  }),
+});
+
 // ---------- about.md → the about page ----------
 // Used by: src/pages/about.astro
 const about = defineCollection({
@@ -157,5 +186,5 @@ const about = defineCollection({
   }),
 });
 
-export const collections = { site, homeGrid, projects, music, faves, friends, about };
+export const collections = { site, homeGrid, projects, music, faves, friends, experience, about };
 

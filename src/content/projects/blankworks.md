@@ -7,7 +7,7 @@
 # ==========================================================================
 title: "Blankworks"
 summary: "Put your blank face on"   # <- 1 line shown on the projects list
-order: 2                              # lower number = shown first
+order: 3                              # lower number = shown first
 cover: /projects/blankworks/cover.png
 coverAlt: "Pixel art of the four Blankworks characters fanned out over a white circle"
 background:                           # e.g. /projects/blankworks/bg.png (faint art behind the page)

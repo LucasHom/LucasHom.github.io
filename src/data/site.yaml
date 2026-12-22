@@ -4,7 +4,7 @@
 
 name: Lucas Hom          # big title on the home screen + browser tab title
 handle: highwire         # not shown anywhere right now
-description: lorem ipsum dolor sit amet   # <- 1 sentence for search engines / link previews
+description: ""         # optional sentence for search engines / link previews ("" = none)
 
 # Home screen mural: your sprites packed together behind your name, like a
 # Smash Bros. poster. Images live in public/art/mural/.

@@ -7,7 +7,7 @@
 # ==========================================================================
 title: "A Million Beers"
 summary: "Grub drinks a million beers"   # <- 1 line shown on the projects list
-order: 3                              # lower number = shown first
+order: 4                              # lower number = shown first
 cover: /projects/a-million-beers/cover.jpg
 coverAlt: "A green orc holding a beer mug in a candlelit medieval tavern"
 background:                           # e.g. /projects/a-million-beers/bg.png (faint art behind the page)

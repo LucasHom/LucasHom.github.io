@@ -7,7 +7,7 @@
 # ==========================================================================
 title: "Totally Accurate T-BONE Simulator"
 summary: "Keith driving simulator"   # <- 1 line shown on the projects list
-order: 11                              # lower number = shown first
+order: 12                              # lower number = shown first
 cover: /projects/t-bone-simulator/cover.jpg
 coverAlt: "TATBS title art with a red car and other cars flying through the sky"
 background:                           # e.g. /projects/t-bone-simulator/bg.png (faint art behind the page)

@@ -7,7 +7,7 @@
 # ==========================================================================
 title: "Build By Bubble"
 summary: "Bubble Blowin' Barry Blowin' Bridges"   # <- 1 line shown on the projects list
-order: 10                              # lower number = shown first
+order: 11                              # lower number = shown first
 cover: /projects/build-by-bubble/cover.png
 coverAlt: "A pixel-art cave level with a small character and a bubble"
 background:                           # e.g. /projects/build-by-bubble/bg.png (faint art behind the page)

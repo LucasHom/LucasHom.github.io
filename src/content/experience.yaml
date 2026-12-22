@@ -1,0 +1,115 @@
+# ==========================================================================
+# experience.yaml: the experience page. Every place below gets a spinning
+# 3D shape at the top and an entry in the list under it, in this order.
+#
+# TO ADD A PLACE: copy a "- name:" block and change it.
+#   short:     shorter name for under the shape (optional)
+#   shape:     cube, tile, coin, pyramid, hexagon, prism or shield (made in src/lib/shapes.ts)
+#   color:     the shape's color
+#   logo:      an image in public/logos/experience/ (see-through background)
+#   logoSize:  how much of a side the logo fills, 1 = the whole side
+#   tileSize:  the same for the flat square in the list (optional)
+#   link:      an optional button
+# ==========================================================================
+
+sections:
+  - title: work
+    places:
+      - name: Highwire Studios
+        short: Highwire
+        role: Founder & Game Developer
+        where: San Luis Obispo, CA
+        dates: January 2024 - Present
+        shape: tile
+        color: "#d3203a"
+        logo: /apple-touch-icon.png
+        logoSize: 0.92
+        tileSize: 1
+        points:
+          - Designed and published 10+ 2D/3D games on itch.io using Unity (URP) and C#, spanning roguelike, strategy, simulation, and puzzle genres
+          - Built Gameloop, a playtesting platform for indie developers, using React and Supabase
+          - Moderated 6 rounds of playtests with 100+ players on Gameloop, using the results to rebalance games and rework core concepts
+          - Developing Blankworks, a multiplayer social deduction game for commercial release on Steam
+        link: { label: see the games, url: /projects }
+
+      - name: KiwiCo
+        role: Content & AI Intern
+        where: Mountain View, CA
+        dates: June 2025 - September 2025
+        shape: cube
+        color: "#1ab064"
+        logo: /logos/experience/kiwico.png
+        points:
+          - Created short-form content across all company social media accounts, generating 30M+ views
+          - Automated content team processes in n8n, with workflows still in use today
+          - Onboarded the entire company onto early agentic AI tools through team workshops
+          - Directed product advertisements for cable TV and web
+
+      - name: theCoderSchool
+        role: Code Coach
+        where: Walnut Creek, CA
+        dates: May 2022 - September 2024
+        shape: coin
+        color: "#23282c"
+        logo: /logos/experience/thecoderschool.png
+        logoSize: 0.84
+        points:
+          - Hosted summer camps of 20+ students, teaching Python, Game Design, Scratch, HTML, CSS, and C#
+          - Prepared high school students for the AP Computer Science Principles and AP Computer Science A exams
+
+      - name: Parnassus Investments
+        short: Parnassus
+        role: Software Development Intern
+        where: San Francisco, CA
+        dates: June 2022 - August 2022
+        shape: pyramid
+        color: "#06519d"
+        logo: /logos/experience/parnassus.png
+        logoSize: 0.56
+        tileSize: 0.8
+        points:
+          - Created automated test cases in Mabl for the company website
+          - Reviewed progress and QA issues with developers daily to maintain site quality and functionality
+
+  - title: leadership
+    places:
+      - name: Cal Poly Game Development Club
+        short: CPGD
+        role: President
+        where: San Luis Obispo, CA
+        dates: January 2025 - Present
+        shape: hexagon
+        color: "#007ab0"
+        logo: /logos/experience/cpgd.png
+        logoSize: 0.72
+        points:
+          - Grew concurrent active membership 10x, from 5 to 50 members, the club’s highest membership since 2009
+          - Led, marketed, and participated in major game-development events, including 4 yearly game jams and industry nights featuring panelists from AAA studios
+
+      - name: Sigma Eta Pi
+        role: Director of Founder’s Education & Technology
+        where: San Luis Obispo, CA
+        dates: September 2025 - December 2026
+        shape: prism
+        color: "#0a1e3b"
+        logo: /logos/experience/sigma-eta-pi.png
+        logoSize: 0.95
+        tileSize: 0.8
+        points:
+          - Guided members through the internal incubator process, teaching customer development, validation, pitching, and modern entrepreneurship skills
+          - Collaborated with Cal Poly’s largest engineering organizations and startup accelerators like Entrepreneurs First to expand entrepreneurship programming and outreach
+
+  - title: education
+    places:
+      - name: California Polytechnic State University
+        short: Cal Poly
+        role: Bachelor of Science, Computer Science
+        where: San Luis Obispo, CA
+        dates: June 2028
+        shape: shield
+        color: "#154734"
+        logo: /logos/experience/cal-poly.svg
+        logoSize: 0.72
+        points:
+          - GPA 3.6
+          - "Relevant coursework: Data Structures, Object-Oriented Programming, Introduction to Computer Organization, Discrete Structures, Systems Programming, Design and Analysis of Algorithms, Introduction to Computer Security, Introduction to Databases, Intro to Software Engineering, Programming Languages, Game Development and Design"

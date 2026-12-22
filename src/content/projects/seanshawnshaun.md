@@ -7,7 +7,7 @@
 # ==========================================================================
 title: "SeanShawnShaun"
 summary: "A game of, and for, a friend"   # <- 1 line shown on the projects list
-order: 9                              # lower number = shown first
+order: 10                              # lower number = shown first
 cover: /projects/seanshawnshaun/cover.jpg
 coverAlt: "A tic-tac-toe board with cut-out photos of a friend as the pieces"
 background:                           # e.g. /projects/seanshawnshaun/bg.png (faint art behind the page)

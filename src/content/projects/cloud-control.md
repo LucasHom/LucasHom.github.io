@@ -7,7 +7,7 @@
 # ==========================================================================
 title: "Cloud Control"
 summary: "Protect your community from falling sludge!"   # <- 1 line shown on the projects list
-order: 6                              # lower number = shown first
+order: 7                              # lower number = shown first
 cover: /projects/cloud-control/cover.jpg
 coverAlt: "Cloud Control title logo over a pixel-art apartment street"
 background:                           # e.g. /projects/cloud-control/bg.png (faint art behind the page)

@@ -24,6 +24,11 @@ icons:
     color: "#f5b30c"   # yellow
     icon: /icons/wrench.png
 
+  - label: experience
+    href: /experience
+    color: "#e0483e"   # red
+    icon: /icons/save.png
+
   - label: music
     href: /music
     color: "#2f8ee0"   # blue

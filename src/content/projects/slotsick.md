@@ -7,7 +7,7 @@
 # ==========================================================================
 title: "SLOTSICK!"
 summary: "Never sick of slots"   # <- 1 line shown on the projects list
-order: 4                              # lower number = shown first
+order: 5                              # lower number = shown first
 cover: /projects/slotsick/cover.png
 coverAlt: "Three red and white pixel-art slot reels on a purple background"
 background:                           # e.g. /projects/slotsick/bg.png (faint art behind the page)

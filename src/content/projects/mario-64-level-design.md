@@ -7,7 +7,7 @@
 # ==========================================================================
 title: "Mario 64 Level Design"
 summary: "Collect all 6 stars!"   # <- 1 line shown on the projects list
-order: 7                              # lower number = shown first
+order: 8                              # lower number = shown first
 cover: /projects/mario-64-level-design/cover.jpg
 coverAlt: "Mario standing on brick blocks in a colorful 3D level with a coin nearby"
 background:                           # e.g. /projects/mario-64-level-design/bg.png (faint art behind the page)

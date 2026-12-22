@@ -7,7 +7,7 @@
 # ==========================================================================
 title: "Quarter Note"
 summary: "Compose the perfect work-life balance..."   # <- 1 line shown on the projects list
-order: 8                              # lower number = shown first
+order: 9                              # lower number = shown first
 cover: /projects/quarter-note/cover.png
 coverAlt: "Quarter Note title screen with a start game button"
 background:                           # e.g. /projects/quarter-note/bg.png (faint art behind the page)

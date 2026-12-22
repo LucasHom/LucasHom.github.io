@@ -7,7 +7,7 @@
 # ==========================================================================
 title: "Mob Boss Maids"
 summary: "Do it for ya family eh?"   # <- 1 line shown on the projects list
-order: 5                              # lower number = shown first
+order: 6                              # lower number = shown first
 cover: /projects/mob-boss-maids/cover.png
 coverAlt: "A blood-splattered kitchen seen in VR, with a gun and a cleaning tool in the hands"
 background:                           # e.g. /projects/mob-boss-maids/bg.png (faint art behind the page)
