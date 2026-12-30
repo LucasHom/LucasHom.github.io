@@ -9,17 +9,17 @@ title: "Hazebane"
 summary: "To a land without haze"   # <- 1 line shown on the projects list
 order: 1                              # lower number = shown first
 cover: /projects/hazebane/cover.png
-coverAlt: "Pixel art of a huge pink leviathan looming over a small white-winged creature on the deck of a flying ship"
+coverAlt: "Pixel art of a small white-winged creature carrying a tall stack of materials through the haze, with shadowy monsters around it"
 background:                           # e.g. /projects/hazebane/bg.png (faint art behind the page)
 tools: [Unity, Blender, Aseprite, Kira Studio]   # what you made it with. Logos: public/icons/tools/<name>.svg (see ToolChips.astro)
 playLinks:
-  - label: download on itch.io
+  - label: play in browser on itch.io
     url: https://highwire.itch.io/hazebane
 screenshots:                          # files in public/projects/hazebane/
   - src: /projects/hazebane/banner.png
-    alt: "The Hazebane ship's deck at sunset, with the leviathan rising behind it and creatures flying alongside"
+    alt: "The Hazebane logo over the ship's deck at sunset, with the leviathan rising behind it"
   - src: /projects/hazebane/title-art.png
-    alt: "The winged creature balancing a tall stack of materials in front of the leviathan"
+    alt: "The winged creature balancing a tall stack of materials while monsters drift in the haze"
 ---
 
 <!-- TODO: itch only lists the controls, so this is a draft; rewrite it in your own words -->

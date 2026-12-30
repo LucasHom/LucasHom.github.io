@@ -7,7 +7,7 @@
 #   2. copy a block below and edit it
 #
 # OPTIONAL, per song:
-#   new: true    -> a NEW tag in the track list
+#   new: true    -> a NEW tag in the track list (only songs made in the past month)
 #   fave: true   -> a heart next to the title (songs you like a lot)
 #   studio: fl / kira -> a "FL Studio" or "Kira Studio" tag (what you made it in)
 #   start: true  -> the player starts on this song when someone opens the site
@@ -15,12 +15,18 @@
 # ==========================================================================
 
 tracks:
+  - title: "Silverwater Observatory"     # made 2026-12-30
+    file: /audio/silverwater-observatory.mp3
+    studio: kira
+    notes: 'Inspired by Astral Observatory by Koji Kondo. Hoping for a Majora''s Mask remake!'   # <- what this song is / where it is from
+    fave: true
+    new: true
+
   - title: "foolish fungi fellas"     # made 2026-11-14
     file: /audio/foolish-fungi-fellas.mp3
     studio: kira
     notes: 'Made during the CPGD Cranberry Jam for our .io-like game, MycoMyco! This track mimics the jumpiness of "Sozo" by River Boy.'   # <- what this song is / where it is from
     fave: true
-    new: true
 
   - title: "Hazebane"     # made 2026-11-01
     file: /audio/hazebane.mp3
