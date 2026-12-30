@@ -146,30 +146,24 @@ const friends = defineCollection({
   }),
 });
 
-// ---------- experience.yaml → the 3D shapes and the list on the experience page ----------
-// Used by: src/pages/experience.astro
+// ---------- experience.yaml → the things that fall out of the bag on the experience page ----------
+// Used by: src/components/Experience.astro, src/pages/experience/[place].astro
 const experience = defineCollection({
   loader: glob({ pattern: 'experience.yaml', base: './src/content' }),
   schema: z.object({
-    sections: z.array(
+    // pngs in public/art/bag/junk/. width = a photo, shown this many pixels wide
+    junk: z.array(z.object({ file: z.string(), width: z.number().optional() })).default([]),
+    places: z.array(
       z.object({
-        title: z.string(),
-        places: z.array(
-          z.object({
-            name: z.string(),
-            short: z.string().nullish(),               // shorter name under the shape
-            role: z.string(),
-            where: z.string().default(''),
-            dates: z.string(),
-            shape: z.enum(['cube', 'tile', 'coin', 'pyramid', 'hexagon', 'prism', 'shield']).default('cube'), // see src/lib/shapes.ts
-            color: z.string(),                         // the shape's color
-            logo: z.string(),                          // goes on the shape
-            logoSize: z.number().default(0.6),         // how much of a side it fills (1 = all of it)
-            tileSize: z.number().nullish(),            // same, for the flat square in the list (if it needs its own)
-            points: z.array(z.string()).default([]),
-            link: z.object({ label: z.string(), url: z.string() }).nullish(),
-          }),
-        ),
+        id: z.string(),                            // the address: /experience/<id>
+        name: z.string(),
+        story: z.string(),
+        item: imagePath,                           // cut-out photo of the real thing (else a logo sticker)
+        logo: z.string(),
+        logoSize: z.number().default(0.6),         // how much of the sticker it fills (1 = all of it)
+        color: z.string(),
+        media: z.array(z.object({ src: z.string(), alt, url: z.string().nullish() })).default([]),
+        links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
       }),
     ),
   }),

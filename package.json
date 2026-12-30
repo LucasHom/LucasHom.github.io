@@ -9,7 +9,6 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.4.14",
-    "three": "^0.188.0"
+    "astro": "^7.4.14"
   }
 }

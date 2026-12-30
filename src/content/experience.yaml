@@ -1,115 +1,117 @@
 # ==========================================================================
-# experience.yaml: the experience page. Every place below gets a spinning
-# 3D shape at the top and an entry in the list under it, in this order.
+# experience.yaml: the things that fall out of the bag on the experience page.
+# Each place is one item. Clicking it opens a popup with what you did there.
 #
-# TO ADD A PLACE: copy a "- name:" block and change it.
-#   short:     shorter name for under the shape (optional)
-#   shape:     cube, tile, coin, pyramid, hexagon, prism or shield (made in src/lib/shapes.ts)
-#   color:     the shape's color
-#   logo:      an image in public/logos/experience/ (see-through background)
-#   logoSize:  how much of a side the logo fills, 1 = the whole side
-#   tileSize:  the same for the flat square in the list (optional)
-#   link:      an optional button
+# TO ADD A PLACE: copy a "- id:" block and change it.
+#   id:      the address: id kiwico → /experience/kiwico (send people this link)
+#   story:   one or two sentences, that's the whole popup besides the pictures
+#   media:   pictures and videos (jpg, png, webp, mp4), shown in this order. Put the
+#            files in public/experience/<id>/ and add them like this:
+#              media:
+#                - src: /experience/kiwico/short-1.mp4
+#                  alt: "what it shows"
+#                  url: https://...                     # optional, makes a picture clickable
+#   links:   plain links under the pictures, like - { label: watch it, url: https://... }
+#
+# THE ITEM ITSELF:
+#   item:    a cut-out photo of the real thing (see-through background).
+#            Until there is one, the logo is shown as a sticker:
+#   logo / logoSize (1 = fills the sticker) / color
+#
+# JUNK: little sprites from my games (and a banana) that fall out too. Clicking one makes it hop.
+#   Pick from assets/sprites/index.html, copy the picture to public/art/bag/junk/
+#   and add its file name to the list below. For a photo, also say how wide to show it.
+#
+# RESUME: the download button at the top is public/Lucas Hom Resume.pdf. To update it,
+# replace that file and keep the name.
 # ==========================================================================
 
-sections:
-  - title: work
-    places:
-      - name: Highwire Studios
-        short: Highwire
-        role: Founder & Game Developer
-        where: San Luis Obispo, CA
-        dates: January 2024 - Present
-        shape: tile
-        color: "#d3203a"
-        logo: /apple-touch-icon.png
-        logoSize: 0.92
-        tileSize: 1
-        points:
-          - Designed and published 10+ 2D/3D games on itch.io using Unity (URP) and C#, spanning roguelike, strategy, simulation, and puzzle genres
-          - Built Gameloop, a playtesting platform for indie developers, using React and Supabase
-          - Moderated 6 rounds of playtests with 100+ players on Gameloop, using the results to rebalance games and rework core concepts
-          - Developing Blankworks, a multiplayer social deduction game for commercial release on Steam
-        link: { label: see the games, url: /projects }
+junk:
+  - file: anotherme-iconSheet-04.png
+  - file: cloudcontrol-large_guarded_sewage_ball.png
+  - file: hazebane-purple_blob.png
+  - file: hazebane-orange_star.png
+  - file: hazebane-teal_crystal.png
+  - file: hazebane-jaw_red.png
+  - file: slotsick-sheet32x32-06.png
+  - file: csc203project4-chef.png
+  - { file: banana.png, width: 140 }
 
-      - name: KiwiCo
-        role: Content & AI Intern
-        where: Mountain View, CA
-        dates: June 2025 - September 2025
-        shape: cube
-        color: "#1ab064"
-        logo: /logos/experience/kiwico.png
-        points:
-          - Created short-form content across all company social media accounts, generating 30M+ views
-          - Automated content team processes in n8n, with workflows still in use today
-          - Onboarded the entire company onto early agentic AI tools through team workshops
-          - Directed product advertisements for cable TV and web
+places:
+  - id: kiwico
+    name: KiwiCo
+    story: "I made short videos for every KiwiCo account, and they got 30M+ views. I also directed ads for cable TV."
+    item:
+    logo: /logos/experience/kiwico.png
+    color: "#1ab064"
+    media: []
+    links: []
 
-      - name: theCoderSchool
-        role: Code Coach
-        where: Walnut Creek, CA
-        dates: May 2022 - September 2024
-        shape: coin
-        color: "#23282c"
-        logo: /logos/experience/thecoderschool.png
-        logoSize: 0.84
-        points:
-          - Hosted summer camps of 20+ students, teaching Python, Game Design, Scratch, HTML, CSS, and C#
-          - Prepared high school students for the AP Computer Science Principles and AP Computer Science A exams
+  - id: highwire
+    name: Highwire Studios
+    story: "My game studio. I've put 10+ games on itch.io, and Blankworks is headed to Steam."
+    item:
+    logo: /apple-touch-icon.png
+    logoSize: 1
+    color: "#d3203a"
+    media:
+      - src: /projects/blankworks/cover.png
+        alt: "Blankworks cover art"
+        url: /projects/blankworks
+      - src: /projects/hazebane/cover.png
+        alt: "Hazebane cover art"
+        url: /projects/hazebane
+      - src: /projects/myco-myco/cover.jpg
+        alt: "MycoMyco cover art"
+        url: /projects/myco-myco
+    links: []
 
-      - name: Parnassus Investments
-        short: Parnassus
-        role: Software Development Intern
-        where: San Francisco, CA
-        dates: June 2022 - August 2022
-        shape: pyramid
-        color: "#06519d"
-        logo: /logos/experience/parnassus.png
-        logoSize: 0.56
-        tileSize: 0.8
-        points:
-          - Created automated test cases in Mabl for the company website
-          - Reviewed progress and QA issues with developers daily to maintain site quality and functionality
+  - id: cpgd
+    name: Cal Poly Game Development Club
+    story: "I'm the president. We went from 5 active members to 50, the most since 2009, and we run 4 game jams a year."
+    item:
+    logo: /logos/experience/cpgd.png
+    logoSize: 0.78
+    color: "#007ab0"
+    media: []
+    links: []
 
-  - title: leadership
-    places:
-      - name: Cal Poly Game Development Club
-        short: CPGD
-        role: President
-        where: San Luis Obispo, CA
-        dates: January 2025 - Present
-        shape: hexagon
-        color: "#007ab0"
-        logo: /logos/experience/cpgd.png
-        logoSize: 0.72
-        points:
-          - Grew concurrent active membership 10x, from 5 to 50 members, the club’s highest membership since 2009
-          - Led, marketed, and participated in major game-development events, including 4 yearly game jams and industry nights featuring panelists from AAA studios
+  - id: sigma-eta-pi
+    name: Sigma Eta Pi
+    story: "I taught members how to start a company: talking to customers, testing ideas and pitching."
+    item:
+    logo: /logos/experience/sigma-eta-pi.png
+    logoSize: 0.84
+    color: "#0a1e3b"
+    media: []
+    links: []
 
-      - name: Sigma Eta Pi
-        role: Director of Founder’s Education & Technology
-        where: San Luis Obispo, CA
-        dates: September 2025 - December 2026
-        shape: prism
-        color: "#0a1e3b"
-        logo: /logos/experience/sigma-eta-pi.png
-        logoSize: 0.95
-        tileSize: 0.8
-        points:
-          - Guided members through the internal incubator process, teaching customer development, validation, pitching, and modern entrepreneurship skills
-          - Collaborated with Cal Poly’s largest engineering organizations and startup accelerators like Entrepreneurs First to expand entrepreneurship programming and outreach
+  - id: thecoderschool
+    name: theCoderSchool
+    story: "I taught Python, game design, web and C# at summer camps, and got high schoolers ready for AP Computer Science."
+    item:
+    logo: /logos/experience/thecoderschool.png
+    logoSize: 0.84
+    color: "#23282c"
+    media: []
+    links: []
 
-  - title: education
-    places:
-      - name: California Polytechnic State University
-        short: Cal Poly
-        role: Bachelor of Science, Computer Science
-        where: San Luis Obispo, CA
-        dates: June 2028
-        shape: shield
-        color: "#154734"
-        logo: /logos/experience/cal-poly.svg
-        logoSize: 0.72
-        points:
-          - GPA 3.6
-          - "Relevant coursework: Data Structures, Object-Oriented Programming, Introduction to Computer Organization, Discrete Structures, Systems Programming, Design and Analysis of Algorithms, Introduction to Computer Security, Introduction to Databases, Intro to Software Engineering, Programming Languages, Game Development and Design"
+  - id: parnassus
+    name: Parnassus Investments
+    story: "A summer internship. I wrote automated tests for the company website."
+    item:
+    logo: /logos/experience/parnassus.png
+    logoSize: 0.8
+    color: "#06519d"
+    media: []
+    links: []
+
+  - id: cal-poly
+    name: Cal Poly
+    story: "I'm studying computer science here, class of 2028."
+    item:
+    logo: /logos/experience/cal-poly.svg
+    logoSize: 0.72
+    color: "#154734"
+    media: []
+    links: []

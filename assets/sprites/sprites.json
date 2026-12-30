@@ -1898,6 +1898,513 @@
   ]
  },
  {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-sailboat.png",
+  "w": 27,
+  "h": 26,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   3,
+   3,
+   27,
+   26
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-wheel.png",
+  "w": 18,
+  "h": 18,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   39,
+   7,
+   18,
+   18
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-stone_cube.png",
+  "w": 28,
+  "h": 29,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   66,
+   2,
+   28,
+   29
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-meat.png",
+  "w": 29,
+  "h": 30,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   97,
+   1,
+   29,
+   30
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-orange_star.png",
+  "w": 30,
+  "h": 30,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   1,
+   33,
+   30,
+   30
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-purple_blob.png",
+  "w": 27,
+  "h": 30,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   35,
+   33,
+   27,
+   30
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-teal_crystal.png",
+  "w": 25,
+  "h": 28,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   68,
+   35,
+   25,
+   28
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-skull.png",
+  "w": 27,
+  "h": 27,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   98,
+   35,
+   27,
+   27
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-chevron_gold.png",
+  "w": 30,
+  "h": 13,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   1,
+   75,
+   30,
+   13
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-arrow_down.png",
+  "w": 28,
+  "h": 29,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   34,
+   66,
+   28,
+   29
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-diamond_cream.png",
+  "w": 32,
+  "h": 32,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   64,
+   64,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-jaw_red.png",
+  "w": 32,
+  "h": 32,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   96,
+   64,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-jaw_blue.png",
+  "w": 32,
+  "h": 32,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   0,
+   96,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-badge_yellow.png",
+  "w": 32,
+  "h": 32,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   32,
+   96,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-badge_green.png",
+  "w": 32,
+  "h": 32,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   64,
+   96,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-bubble_puff.png",
+  "w": 24,
+  "h": 28,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   99,
+   98,
+   24,
+   28
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-crosshair.png",
+  "w": 30,
+  "h": 30,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   1,
+   129,
+   30,
+   30
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-chest_closed.png",
+  "w": 32,
+  "h": 27,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   32,
+   133,
+   32,
+   27
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-chest_open.png",
+  "w": 32,
+  "h": 32,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   64,
+   128,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-speech_bubble.png",
+  "w": 32,
+  "h": 32,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   96,
+   128,
+   32,
+   32
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-chevron_white.png",
+  "w": 30,
+  "h": 13,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   1,
+   171,
+   30,
+   13
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-orbs.png",
+  "w": 24,
+  "h": 21,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   36,
+   165,
+   24,
+   21
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-lock.png",
+  "w": 16,
+  "h": 24,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   72,
+   166,
+   16,
+   24
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/icons-unlock.png",
+  "w": 16,
+  "h": 25,
+  "from": "Hazebane/icons.aseprite",
+  "box": [
+   104,
+   165,
+   16,
+   25
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/totem-01.png",
+  "w": 19,
+  "h": 29,
+  "from": "Hazebane/totems.aseprite",
+  "box": [
+   2,
+   51,
+   19,
+   29
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/totem-02.png",
+  "w": 26,
+  "h": 40,
+  "from": "Hazebane/totems.aseprite",
+  "box": [
+   3,
+   5,
+   26,
+   40
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/totem-03.png",
+  "w": 26,
+  "h": 41,
+  "from": "Hazebane/totems.aseprite",
+  "box": [
+   35,
+   4,
+   26,
+   41
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/totem-04.png",
+  "w": 26,
+  "h": 38,
+  "from": "Hazebane/totems.aseprite",
+  "box": [
+   67,
+   7,
+   26,
+   38
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/totem-05.png",
+  "w": 26,
+  "h": 50,
+  "from": "Hazebane/totems.aseprite",
+  "box": [
+   67,
+   59,
+   26,
+   50
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/totem-06.png",
+  "w": 26,
+  "h": 43,
+  "from": "Hazebane/totems.aseprite",
+  "box": [
+   99,
+   2,
+   26,
+   43
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/totem-07.png",
+  "w": 26,
+  "h": 25,
+  "from": "Hazebane/totems.aseprite",
+  "box": [
+   3,
+   84,
+   26,
+   25
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/totem-08.png",
+  "w": 26,
+  "h": 43,
+  "from": "Hazebane/totems.aseprite",
+  "box": [
+   35,
+   66,
+   26,
+   43
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/totem-09.png",
+  "w": 28,
+  "h": 46,
+  "from": "Hazebane/totems.aseprite",
+  "box": [
+   99,
+   63,
+   28,
+   46
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/creature-01.png",
+  "w": 35,
+  "h": 38,
+  "from": "Hazebane/sheet1.aseprite (first frame)",
+  "box": [
+   5,
+   5,
+   35,
+   38
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/creature-02.png",
+  "w": 36,
+  "h": 38,
+  "from": "Hazebane/sheet1.aseprite (first frame)",
+  "box": [
+   52,
+   7,
+   36,
+   38
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/creature-03.png",
+  "w": 51,
+  "h": 42,
+  "from": "Hazebane/sheet1.aseprite (first frame)",
+  "box": [
+   96,
+   0,
+   51,
+   42
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/creature-04.png",
+  "w": 75,
+  "h": 57,
+  "from": "Hazebane/sheet1.aseprite (first frame)",
+  "box": [
+   162,
+   20,
+   75,
+   57
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/creature-05.png",
+  "w": 33,
+  "h": 35,
+  "from": "Hazebane/sheet1.aseprite (first frame)",
+  "box": [
+   240,
+   11,
+   33,
+   35
+  ]
+ },
+ {
+  "game": "Hazebane",
+  "file": "Hazebane/title.png",
+  "w": 401,
+  "h": 86,
+  "from": "Hazebane/title.aseprite",
+  "box": [
+   0,
+   0,
+   401,
+   86
+  ]
+ },
+ {
   "game": "MycoMyco",
   "file": "MycoMyco/fungusSource.png",
   "w": 75,

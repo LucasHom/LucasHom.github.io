@@ -28,6 +28,8 @@ const tracks = (await getCollection('music')).flatMap((m) => m.data.tracks);
     <img class="airpods" src="/art/props/airpods-case.png" alt="" width="640" height="532" />
     <!-- a suitcase record player beside the middle of the player -->
     <img class="record-player" src="/art/props/record-player.png" alt="" width="718" height="631" />
+    <!-- my headphones, on the right between the speaker and the AirPods case -->
+    <img class="headphones" src="/art/props/headphones.png" alt="" width="454" height="640" />
   </main>
 </BaseLayout>
 
@@ -117,10 +119,11 @@ const tracks = (await getCollection('music')).flatMap((m) => m.data.tracks);
     pointer-events: none;
     filter: drop-shadow(3px 4px 2px rgb(29 40 48 / 0.25)); /* same shadow as the pin */
   }
-  /* the record player, in the left margin halfway down the player */
+  /* going down the page they zigzag: headphones on the right, record player on the left,
+     AirPods case on the right */
   .record-player {
     position: absolute;
-    top: 50%;                    /* how far down the page (50% = the middle) */
+    top: 50%;                    /* how far down the player */
     left: -300px;                /* how far out to the left of the paper */
     width: 260px;                /* record player size */
     height: auto;
@@ -129,11 +132,21 @@ const tracks = (await getCollection('music')).flatMap((m) => m.data.tracks);
     pointer-events: none;
     filter: drop-shadow(-3px 4px 2px rgb(29 40 48 / 0.25)); /* flipped too, so the shadow still falls right */
   }
+  .headphones {
+    position: absolute;
+    top: 33%;                    /* how far down the player */
+    right: -285px;               /* how far out to the right of the paper */
+    width: 220px;                /* headphones size */
+    height: auto;
+    translate: 0 -50%;
+    pointer-events: none;
+    filter: drop-shadow(3px 4px 2px rgb(29 40 48 / 0.25)); /* same shadow as the pin */
+  }
   /* things hanging past the screen edge never add a sideways scroll */
   :global(body[data-page='music']) { overflow-x: clip; }
 
   /* not enough room beside the paper on smaller screens */
-  @media (max-width: 1240px) { .speakers, .airpods, .record-player { display: none; } }
+  @media (max-width: 1240px) { .speakers, .airpods, .record-player, .headphones { display: none; } }
 </style>
 
 <script>

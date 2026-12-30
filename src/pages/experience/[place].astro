@@ -1,0 +1,13 @@
+---
+// One address per place (/experience/kiwico): the same page with the bag already open
+// and that popup showing. Made for sending someone the work from one place.
+import { getEntry } from 'astro:content';
+import Experience from '../../components/Experience.astro';
+
+export async function getStaticPaths() {
+  const places = (await getEntry('experience', 'experience'))?.data.places ?? [];
+  return places.map((p) => ({ params: { place: p.id } }));
+}
+---
+
+<Experience open={Astro.params.place} />

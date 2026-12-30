@@ -1,0 +1,482 @@
+---
+// The experience page: a photo of my bag. Click it and things fall out, one for each
+// place I've worked, plus some junk from my games. Click a thing for a popup with what
+// I did there. Click junk and it hops.
+// Words, pictures, links and the junk list: src/content/experience.yaml
+// Bag photos: public/art/bag/ (open-front.webp is the front half of open.webp, so
+// things can come out from behind it)
+// Used by: src/pages/experience/index.astro and [place].astro
+import { readFileSync } from 'node:fs';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PaperImage from './PaperImage.astro';
+import Sheet from './Sheet.astro';
+import { assetExists } from '../lib/site';
+
+interface Props { open?: string }   // a place id: start with its popup showing
+const { open } = Astro.props;
+
+const { places = [], junk = [] } = (await getEntry('experience', 'experience'))?.data ?? {};
+// a png keeps its width and height at bytes 16 and 20
+const sprites = junk.map(({ file, width }) => {
+  const png = readFileSync(`public/art/bag/junk/${file}`);
+  const [w, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
+  const k = width ? width / 2 / w : 1;   // sizes are in art pixels, shown at 2x (--junk below)
+  return { src: `/art/bag/junk/${file}`, w: w * k, h: h * k, photo: !!width };
+});
+const resume = '/Lucas Hom Resume.pdf';   // in public/. The download keeps this file name
+const isVideo = (src: string) => /\.(mp4|webm|mov)$/i.test(src);
+const dev = import.meta.env.DEV;    // reminders about missing files only show while you're editing
+---
+
+<BaseLayout title="experience" page="experience">
+  <main class="page">
+    {
+      assetExists(resume)
+        ? <a class="button resume" href={encodeURI(resume)} download>download resume</a>
+        : dev && <span class="resume note">missing: public{resume}</span>
+    }
+
+    <div class="stage" data-open={open}>
+      <button class="bag" type="button" aria-expanded="false" aria-label="open my bag">
+        <img class="closed" src="/art/bag/closed.webp" width="1200" height="1024" alt="" />
+        <img class="opened" src="/art/bag/open.webp" width="1200" height="1024" alt="" />
+        <img class="pointer closed" src="/art/bag/pointer.png" width="17" height="22" alt="" />
+      </button>
+      <img class="front opened" src="/art/bag/open-front.webp" width="1200" height="1024" alt="" />
+      {
+        places.map((p) => (
+          <button class="item" type="button" data-place={p.id} aria-label={p.name} title={p.name} hidden>
+            {assetExists(p.item)
+              ? <img class="photo" src={p.item} alt="" draggable="false" />
+              : <span class="sticker" style={`--c: ${p.color}; --s: ${p.logoSize * 100}%`}><img src={p.logo} alt="" draggable="false" /></span>}
+          </button>
+        ))
+      }
+      {
+        sprites.map((s) => (
+          <span class:list={['item', 'junk', { smooth: s.photo }]} style={`--w: ${s.w}; --h: ${s.h}`} data-w={s.w} data-h={s.h} aria-hidden="true" hidden>
+            <img src={s.src} width={s.w} height={s.h} alt="" draggable="false" />
+          </span>
+        ))
+      }
+    </div>
+
+    {/* popups: a sheet of paper pinned up, like the other pages. Click outside to close. */}
+    {
+      places.map((p, i) => (
+        <dialog id={p.id} aria-labelledby={`${p.id}-name`} open={open === p.id}>
+          <button class="visually-hidden close" type="button">close</button>
+          <Sheet pin="red" seed={i + 3}>
+            <h2 id={`${p.id}-name`}>{p.name}</h2>
+            <p>{p.story}</p>
+            {p.media.length > 0 && (
+              <ul class="media">
+                {p.media.map((m) => (
+                  <li>
+                    {isVideo(m.src)
+                      ? <video src={m.src} aria-label={m.alt} controls playsinline preload="metadata" />
+                      : m.url
+                        ? <a href={m.url}><PaperImage src={m.src} alt={m.alt} ratio="16 / 9" /></a>
+                        : <PaperImage src={m.src} alt={m.alt} ratio="auto" />}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {p.links.length > 0 && <p class="links">{p.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>}
+          </Sheet>
+        </dialog>
+      ))
+    }
+  </main>
+</BaseLayout>
+
+<style>
+  main { position: relative; }
+  .resume { position: absolute; right: 0; top: -2.6rem; }   /* level with the page title */
+  .note {
+    padding: 0.4em 0.8em;
+    border: 1.5px dashed rgb(29 40 48 / 0.3);
+    color: var(--ink-soft);
+    font-size: var(--text-s);
+  }
+
+  /* ---------- the bag ---------- */
+  .stage {
+    --bag: min(560px, 92%);
+    --item: 116px;
+    --junk: 2;                /* junk size: screen pixels per art pixel */
+    position: relative;
+    height: 560px;
+    user-select: none;
+  }
+  .bag, .front {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    width: var(--bag);
+    translate: -50% 0;
+  }
+  .bag { z-index: 1; padding: 0; border: 0; background: none; cursor: pointer; }
+  .bag img { position: relative; width: 100%; height: auto; }
+
+  /* closed: the bag rumbles in short bursts, like it's about to pop open */
+  .bag .closed:not(.pointer) { animation: rumble 1.6s linear infinite; }
+  @keyframes rumble {          /* how far it shakes; still from 40% to the end */
+    0%, 40%, 100% { transform: none; }
+    5%  { transform: translate(-2px, 0) rotate(-0.7deg); }
+    10% { transform: translate(2px, -1px) rotate(0.8deg); }
+    15% { transform: translate(-2px, 0) rotate(-0.9deg); }
+    20% { transform: translate(2px, -2px) rotate(0.9deg); }
+    25% { transform: translate(-2px, 0) rotate(-0.7deg); }
+    30% { transform: translate(1px, -1px) rotate(0.5deg); }
+    35% { transform: translate(-1px, 0) rotate(-0.3deg); }
+  }
+
+  /* closed: a pointer pulses on the bag, so you know to click it */
+  .bag .pointer {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 51px;               /* 3 screen pixels per art pixel */
+    image-rendering: pixelated;
+    animation: pulse 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes pulse { to { scale: 1.15; } }   /* how much it grows */
+  @media (prefers-reduced-motion: reduce) { .bag .closed { animation: none !important; } }
+  .front { z-index: 3; height: auto; pointer-events: none; }
+  .stage:not(.is-open) .opened,
+  .stage.is-open .closed { display: none; }
+  .bag::before {   /* soft shadow the bag sits on */
+    content: '';
+    position: absolute;
+    inset: 59% 8% 30%;
+    background: radial-gradient(closest-side, rgb(29 40 48 / 0.3), transparent);
+  }
+
+  /* ---------- the things in it ---------- */
+  .item {
+    position: absolute;
+    z-index: 2;               /* behind the front of the bag until it's on the way down */
+    top: 0;
+    left: 0;
+    width: var(--item);
+    height: var(--item);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: pan-y;      /* phones can still scroll the page from here */
+  }
+  .item.out { z-index: 4; }
+  .item[hidden] { display: none; }
+  .sticker {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: var(--radius-tile);
+    background: var(--c);
+  }
+  .sticker { width: 100%; height: 100%; border: 6px solid #fff; box-shadow: 0 2px 5px rgb(29 40 48 / 0.35); }
+  .sticker img { width: var(--s); height: var(--s); object-fit: contain; }
+  .photo { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px rgb(29 40 48 / 0.35)); }
+  .junk { width: calc(var(--w) * var(--junk) * 1px); height: calc(var(--h) * var(--junk) * 1px); }
+  .junk img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  .smooth img { image-rendering: auto; filter: drop-shadow(0 2px 3px rgb(29 40 48 / 0.35)); }
+  @media (hover: hover) {
+    .item:hover > * { scale: var(--hover-scale); }
+  }
+
+  /* ---------- the popup ---------- */
+  dialog {
+    width: min(640px, 100%);
+    max-width: none;
+    max-height: 100dvh;
+    padding: 3rem 1rem 2rem;      /* room for the pin, and to click outside on phones */
+    overflow: auto;
+    border: 0;
+    background: none;
+    color: var(--ink);
+  }
+  dialog::backdrop { background: rgb(29 40 48 / 0.45); }
+  dialog h2 { margin-top: 1.25rem; font-size: 1.75rem; }
+  .media {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .media video { display: block; width: 100%; max-height: 60vh; border-radius: var(--radius-card); background: #000; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 1rem 0 0; }
+
+  @media (max-width: 600px) {
+    .stage { --item: 84px; --junk: 1.5; height: 400px; }
+    .media { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+    .bag, .front { bottom: 56px; }
+    .bag .pointer { width: 34px; }
+    .resume { position: static; display: inline-block; margin-bottom: 0.5rem; }
+  }
+</style>
+
+<script>
+  // ---------- things to tweak ----------
+  const GRAVITY = 2400;      // how fast things fall
+  const JUMP = 0.42;         // how high they fly out, as a share of the bag's height
+  const BOUNCE = 0.52;       // 0 = lands dead, 1 = bounces forever
+  const HOP = 750;           // how hard junk jumps when you click it
+  const GAP = 0.06;          // seconds between one thing coming out and the next
+
+  type Thing = {
+    el: HTMLElement; r: number; w: number; h: number;
+    x: number; y: number; vx: number; vy: number;
+    angle: number; spin: number; rest: number;   // rest = the small lean it ends up with
+    wait: number; held: boolean;
+    hopping: boolean;   // on its way up from a click: slips past whatever is on top of it
+  };
+
+  let stop: (() => void) | undefined;
+
+  function setup() {
+    stop?.();
+    stop = undefined;
+    const stage = document.querySelector<HTMLElement>('.stage');
+    if (!stage) return;   // not on this page
+    const bag = stage.querySelector<HTMLButtonElement>('.bag')!;
+    const items = [...stage.querySelectorAll<HTMLElement>('.item')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const off = new AbortController();
+    const on = { signal: off.signal };
+
+    let things: Thing[] = [];
+    let frame = 0;
+    let last = 0;
+    let quiet = 0;    // how long everything has been still
+    let ran = 0;      // how long it has been going
+
+    // ---------- physics: everything is a circle that likes to end up the right way up ----------
+    const step = (dt: number) => {
+      const [w, h] = [stage.clientWidth, stage.clientHeight];
+      const loose = things.filter((t) => {
+        if (t.wait > 0) t.wait -= dt;
+        return t.wait <= 0;
+      });
+      for (const t of loose) {
+        t.el.hidden = false;
+        if (!t.held) {
+          t.vy += GRAVITY * dt;
+          t.x += t.vx * dt;
+          t.y += t.vy * dt;
+          if (t.vy > 0) {
+            t.el.classList.add('out');   // on the way down: now in front of the bag
+            t.hopping = false;
+          }
+        }
+        // slow things tip themselves upright
+        if (Math.hypot(t.vx, t.vy) < 160) {
+          const lean = ((t.angle - t.rest + 540) % 360 + 360) % 360 - 180;
+          t.spin += (-lean * 60 - t.spin * 9) * dt;
+        }
+        t.angle += t.spin * dt;
+      }
+      for (let i = 0; i < loose.length; i++) {
+        for (let j = i + 1; j < loose.length; j++) {
+          const [a, b] = [loose[i], loose[j]];
+          if (!a.el.classList.contains('out') || !b.el.classList.contains('out')) continue;
+          if (a.hopping || b.hopping) continue;
+          let dx = b.x - a.x, dy = b.y - a.y;
+          const d = Math.hypot(dx, dy) || 1;
+          const over = a.r + b.r - d;
+          if (over <= 0) continue;
+          dx /= d; dy /= d;
+          const [sa, sb] = a.held ? [0, 1] : b.held ? [1, 0]
+            : [b.r ** 2 / (a.r ** 2 + b.r ** 2), a.r ** 2 / (a.r ** 2 + b.r ** 2)];   // big things push small ones around
+          a.x -= dx * over * sa; a.y -= dy * over * sa;
+          b.x += dx * over * sb; b.y += dy * over * sb;
+          const hit = (a.vx - b.vx) * dx + (a.vy - b.vy) * dy;
+          if (hit > 0) {
+            const push = hit * (hit > 80 ? 1 + BOUNCE : 1);
+            a.vx -= dx * push * sa; a.vy -= dy * push * sa;
+            b.vx += dx * push * sb; b.vy += dy * push * sb;
+          }
+          // things leaning on each other lose speed, so a pile comes to rest
+          if (Math.abs(hit) < 80) for (const t of [a, b]) if (!t.held) { t.vx *= 0.97; t.vy *= 0.97; }
+        }
+      }
+      for (const t of loose) {
+        if (t.x < t.r) { t.x = t.r; t.vx = Math.abs(t.vx) * BOUNCE; }
+        if (t.x > w - t.r) { t.x = w - t.r; t.vx = -Math.abs(t.vx) * BOUNCE; }
+        // long things (the banana) lie flat instead of floating on their circle
+        const turn = (t.angle * Math.PI) / 180;
+        const low = Math.min(t.r, (Math.abs(Math.cos(turn)) * t.h + Math.abs(Math.sin(turn)) * t.w) / 2);
+        if (t.y > h - low) {
+          t.y = h - low;
+          t.vy = t.vy > 90 ? -t.vy * BOUNCE : 0;
+          t.vx *= Math.exp(-3 * dt);
+          t.spin += ((t.vx / t.r) * 57 - t.spin) * Math.min(1, 6 * dt);   // rolls along the floor
+        }
+      }
+      const still = loose.length === things.length &&
+        things.every((t) => !t.held && Math.hypot(t.vx, t.vy) < 45 && Math.abs(t.spin) < 6);
+      quiet = still ? quiet + dt : 0;
+      ran += dt;
+    };
+    const draw = () => {
+      for (const t of things) t.el.style.transform = `translate(${t.x - t.w / 2}px, ${t.y - t.h / 2}px) rotate(${t.angle}deg)`;
+    };
+    const STEP = 1 / 120;
+    const done = () => quiet > 0.25 || (ran > 9 && !things.some((t) => t.held));
+    const tick = (now: number) => {
+      let left = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      for (; left > 0; left -= STEP) step(STEP);
+      draw();
+      frame = done() ? 0 : requestAnimationFrame(tick);   // stops completely once everything has landed
+    };
+    const wake = () => {
+      quiet = ran = 0;
+      if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    };
+    const settle = () => {   // straight to the end, no movement
+      cancelAnimationFrame(frame);
+      frame = 0;
+      quiet = ran = 0;
+      while (!done()) step(STEP);
+      draw();
+    };
+
+    // ---------- opening and closing the bag ----------
+    const openBag = (instant: boolean) => {
+      stage.classList.add('is-open');
+      bag.setAttribute('aria-expanded', 'true');
+      bag.setAttribute('aria-label', 'put everything back in my bag');
+      const [w, h] = [stage.clientWidth, stage.clientHeight];
+      const [bw, bh] = [bag.offsetWidth, bag.offsetHeight];
+      const css = getComputedStyle(stage);
+      const size = parseFloat(css.getPropertyValue('--item'));
+      const px = parseFloat(css.getPropertyValue('--junk'));
+      const count = items.filter((el) => el.dataset.place).length;
+      const top = h - parseFloat(getComputedStyle(bag).bottom) - bh;
+      const up = Math.sqrt(2 * GRAVITY * bh * JUMP);
+      const order = items.map((_, i) => i).sort(() => Math.random() - 0.5);   // who comes out when
+      things = items.map((el, i) => {
+        el.hidden = true;
+        el.classList.remove('out');
+        const junk = !el.dataset.place;
+        const [tw, th] = junk ? [Number(el.dataset.w) * px, Number(el.dataset.h) * px] : [size, size];
+        const r = (tw + th) / 4;
+        const share = junk ? Math.random() : (i + 0.5) / count;               // places spread out evenly, junk goes anywhere
+        const spot = r + share * (w - r * 2);                                 // where it should land
+        const x = w / 2 + (share - 0.5) * bw * 0.45;
+        const vy = -up * (0.85 + Math.random() * 0.3);
+        const y = top + bh * 0.46;
+        const air = (-vy + Math.sqrt(vy * vy + 2 * GRAVITY * (h - r - y))) / GRAVITY;
+        return {
+          el, r, w: tw, h: th, x, y, vx: ((spot - x) / air) * 0.85, vy,
+          angle: Math.random() * 360, spin: (Math.random() - 0.5) * 900, rest: (Math.random() - 0.5) * 16,
+          wait: order[i] * GAP + 0.001, held: false, hopping: false,
+        };
+      });
+      if (instant || calm.matches) settle(); else wake();
+    };
+    const closeBag = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      things = [];
+      items.forEach((el) => { el.hidden = true; });
+      stage.classList.remove('is-open');
+      bag.setAttribute('aria-expanded', 'false');
+      bag.setAttribute('aria-label', 'open my bag');
+    };
+    bag.addEventListener('click', () => { if (things.length) closeBag(); else openBag(false); }, on);
+
+    // ---------- popups. The address changes with them, so it can be copied and sent ----------
+    const address = (path: string) => history.replaceState(history.state, '', path);
+    const show = (id: string) => {
+      const box = document.getElementById(id) as HTMLDialogElement;
+      box.showModal();
+      box.scrollTop = 0;
+      address(`/experience/${id}`);
+    };
+    document.querySelectorAll<HTMLDialogElement>('main dialog').forEach((box) => {
+      box.querySelector('.close')!.addEventListener('click', () => box.close(), on);
+      box.addEventListener('click', (e) => { if (e.target === box) box.close(); }, on);   // a click outside it
+      box.addEventListener('close', () => {
+        box.querySelectorAll('video').forEach((v) => v.pause());
+        address('/experience');
+      }, on);
+    });
+
+    // ---------- clicking, dragging and throwing ----------
+    items.forEach((el, i) => {
+      let from: { x: number; y: number; t: number } | undefined;
+      let moved = false;
+      el.addEventListener('pointerdown', (e) => {
+        if (e.button) return;
+        from = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+        moved = false;
+        el.setPointerCapture(e.pointerId);   // keep hold of it even on a fast flick
+      }, on);
+      el.addEventListener('pointermove', (e) => {
+        if (!from) return;
+        const t = things[i];
+        const [dx, dy] = [e.clientX - from.x, e.clientY - from.y];
+        if (!moved && Math.hypot(dx, dy) < 6) return;     // a shaky click is still a click
+        if (!moved) { moved = t.held = true; el.classList.add('out'); }
+        const dt = Math.max((e.timeStamp - from.t) / 1000, 0.008);
+        t.x += dx; t.y += dy;
+        t.vx = Math.max(-1800, Math.min(1800, dx / dt));
+        t.vy = Math.max(-1800, Math.min(1800, dy / dt));
+        from = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+        wake();
+      }, on);
+      const drop = (e: PointerEvent) => {
+        if (from && moved) {
+          if (e.timeStamp - from.t > 80) things[i].vx = things[i].vy = 0;   // stopped before letting go
+          things[i].held = false;
+          wake();
+        }
+        from = undefined;
+      };
+      el.addEventListener('pointerup', drop, on);
+      el.addEventListener('pointercancel', drop, on);
+      const hop = () => {   // click it again in the air to keep it up
+        if (calm.matches) return;
+        const t = things[i];
+        t.hopping = true;
+        t.vy = Math.max(Math.min(t.vy, 0) - HOP, -1200);
+        t.vx += (Math.random() - 0.5) * 240;
+        t.spin += (Math.random() - 0.5) * 700;
+        wake();
+      };
+      el.addEventListener('click', () => {
+        if (!moved) { if (el.dataset.place) show(el.dataset.place); else hop(); }
+        moved = false;
+      }, on);
+    });
+
+    // the page got wider or narrower: put things back inside
+    let width = stage.clientWidth;
+    const sizes = new ResizeObserver(() => {
+      if (stage.clientWidth === width) return;
+      width = stage.clientWidth;
+      if (things.length) openBag(true);
+    });
+    sizes.observe(stage);
+
+    // came here from a link to one place
+    const start = stage.dataset.open;
+    if (start) {
+      (document.getElementById(start) as HTMLDialogElement).removeAttribute('open');
+      openBag(true);
+      show(start);
+    }
+
+    stop = () => { cancelAnimationFrame(frame); sizes.disconnect(); off.abort(); };
+  }
+
+  document.addEventListener('astro:page-load', setup);
+  document.addEventListener('astro:before-swap', () => { stop?.(); stop = undefined; });
+</script>
