@@ -1,0 +1,72 @@
+---
+// WorkingOn: a "now playing" pill with a construction-stripe border that says what I'm working on.
+// Change the words in src/data/site.yaml (workingOn). No text = no pill.
+// Used by: src/pages/projects/index.astro
+import { getSite, getHomeIcons } from '../lib/site';
+
+const text = (await getSite()).workingOn;
+const icon = (await getHomeIcons()).find((i) => i.href === '/projects');   // same wrench + yellow as the nav
+---
+
+{
+  text && (
+    <div class="working-on" style={`--c: ${icon?.color}`}>
+      <div class="inside">
+        <span class="disc"><img src={icon?.icon} alt="" width="46" height="46" /></span>
+        <span>
+          <small>currently working on</small>
+          <span class="text">{text}</span>
+        </span>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  /* construction stripes; the padding is how thick the border is */
+  .working-on {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 2.25rem;
+    padding: 8px;
+    border-radius: 48px;
+    background: repeating-linear-gradient(-45deg, var(--c) 0 9px, var(--ink) 9px 18px);
+    box-shadow: 0 2px 5px rgb(29 40 48 / 0.2);
+  }
+  .inside {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1.9rem 0.6rem 0.6rem;
+    border-radius: 40px;
+    background: #fffdf6;
+    line-height: 1.3;
+  }
+  .disc {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  small { display: block; font-size: var(--text-s); }
+  .text { font: 900 1.35rem / 1.25 var(--font-display); }
+  @media (max-width: 600px) {
+    .inside { gap: 0.8rem; padding-right: 1.2rem; }
+    .text { font-size: 1.1rem; }
+  }
+
+  /* the wrench keeps tightening a bolt */
+  .disc img {
+    translate: -1.2px -2.7px;    /* centers the whole swing in the circle (left, up) */
+    transform-origin: 39% 37%;   /* pivots where the jaws grip the bolt (the hole in the handle is 69% 71%) */
+    animation: wrench 1.4s ease-in-out infinite;
+  }
+  @keyframes wrench {
+    0%, 100% { rotate: -20deg; }
+    45%, 60% { rotate: 25deg; }
+  }
+  @media (prefers-reduced-motion: reduce) { .disc img { animation: none; } }
+</style>

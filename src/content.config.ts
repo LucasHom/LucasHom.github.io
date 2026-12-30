@@ -29,6 +29,7 @@ const site = defineCollection({
   schema: z.object({
     name: z.string(),
     handle: z.string(),
+    workingOn: z.string().default(''),   // pill on the projects page
     description: z.string().default(''),
     muralNameY: z.number().default(38),  // name offset below the mural's middle, in art pixels
     // home mural: x/y in "art pixels" on a 240 × 135 grid (see Splash.astro)

@@ -6,6 +6,10 @@ name: Lucas Hom          # big title on the home screen + browser tab title
 handle: highwire         # not shown anywhere right now
 description: ""         # optional sentence for search engines / link previews ("" = none)
 
+# The "currently working on" pill at the top of the projects page.
+# "" hides it.
+workingOn: Preparing Blankworks for a Steam release
+
 # Home screen mural: your sprites packed together behind your name, like a
 # Smash Bros. poster. Images live in public/art/mural/.
 # The mural is a 240 x 135 grid of "art pixels" (its real pixels get scaled up

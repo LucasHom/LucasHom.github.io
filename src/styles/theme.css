@@ -83,7 +83,8 @@
   /* ---------- motion ----------
      The site is instant: no page transitions or hover easing. The only
      moving things are listed here, plus the bag shaking and the things
-     bouncing out of it (their numbers are in src/components/Experience.astro). */
+     bouncing out of it (their numbers are in src/components/Experience.astro)
+     and the wrench in WorkingOn.astro. */
   --hover-scale: 1.1;        /* icons snap to 1.1x on hover/focus */
   --bob-time: 1.6s;          /* home art bob: time for one move up OR down */
   --bob-height: 3px;         /* home art bob: how far it moves each way */
