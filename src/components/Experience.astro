@@ -38,6 +38,7 @@ const dev = import.meta.env.DEV;    // reminders about missing files only show w
     }
 
     <div class="stage" data-open={open}>
+      <button class="button organize" type="button">organize</button>
       <button class="bag" type="button" aria-expanded="false" aria-label="open my bag">
         <img class="closed" src="/art/bag/closed.webp" width="1200" height="1024" alt="" />
         <img class="opened" src="/art/bag/open.webp" width="1200" height="1024" alt="" />
@@ -187,6 +188,10 @@ const dev = import.meta.env.DEV;    // reminders about missing files only show w
     .item:hover > * { scale: var(--hover-scale); }
   }
 
+  /* hangs all the buttons up in a grid (only there while the bag is open) */
+  .organize { position: absolute; z-index: 5; top: 0.75rem; right: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  .stage:not(.is-open) .organize { display: none; }
+
   /* ---------- the popup ---------- */
   dialog {
     width: min(640px, 100%);
@@ -217,6 +222,7 @@ const dev = import.meta.env.DEV;    // reminders about missing files only show w
     .media { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
     .bag, .front { bottom: 56px; }
     .bag .pointer { width: 34px; }
+    .organize { top: -3rem; }       /* beside the resume button */
     .resume { position: static; display: inline-block; margin-bottom: 0.5rem; }
   }
 </style>
@@ -227,6 +233,7 @@ const dev = import.meta.env.DEV;    // reminders about missing files only show w
   const JUMP = 0.42;         // how high they fly out, as a share of the bag's height
   const BOUNCE = 0.52;       // 0 = lands dead, 1 = bounces forever
   const HOP = 750;           // how hard junk jumps when you click it
+  const KNOCK = 600;         // how hard a pinned button has to be hit to fall off the grid
   const GAP = 0.06;          // seconds between one thing coming out and the next
 
   type Thing = {
@@ -234,6 +241,7 @@ const dev = import.meta.env.DEV;    // reminders about missing files only show w
     x: number; y: number; vx: number; vy: number;
     angle: number; spin: number; rest: number;   // rest = the small lean it ends up with
     wait: number; held: boolean;
+    pin?: { x: number; y: number };   // hung up by the organize button, from the middle of its top edge
     hopping: boolean;   // on its way up from a click: slips past whatever is on top of it
   };
 
@@ -250,6 +258,8 @@ const dev = import.meta.env.DEV;    // reminders about missing files only show w
     const off = new AbortController();
     const on = { signal: off.signal };
 
+    const organize = stage.querySelector<HTMLButtonElement>('.organize')!;
+
     let things: Thing[] = [];
     let frame = 0;
     let last = 0;
@@ -265,6 +275,15 @@ const dev = import.meta.env.DEV;    // reminders about missing files only show w
       });
       for (const t of loose) {
         t.el.hidden = false;
+        if (t.pin) {   // hangs from its pin and swings back to straight
+          t.spin = Math.max(-250, Math.min(250, t.spin + (-t.angle * 60 - t.spin * 5) * dt));
+          t.angle += t.spin * dt;
+          const a = (t.angle * Math.PI) / 180;
+          t.x = t.pin.x - Math.sin(a) * (t.h / 2);
+          t.y = t.pin.y + Math.cos(a) * (t.h / 2);
+          t.vx = t.vy = 0;
+          continue;
+        }
         if (!t.held) {
           t.vy += GRAVITY * dt;
           t.x += t.vx * dt;
@@ -285,27 +304,43 @@ const dev = import.meta.env.DEV;    // reminders about missing files only show w
         for (let j = i + 1; j < loose.length; j++) {
           const [a, b] = [loose[i], loose[j]];
           if (!a.el.classList.contains('out') || !b.el.classList.contains('out')) continue;
-          if (a.hopping || b.hopping) continue;
+          if ((a.hopping && !b.pin) || (b.hopping && !a.pin)) continue;
           let dx = b.x - a.x, dy = b.y - a.y;
           const d = Math.hypot(dx, dy) || 1;
           const over = a.r + b.r - d;
           if (over <= 0) continue;
           dx /= d; dy /= d;
-          const [sa, sb] = a.held ? [0, 1] : b.held ? [1, 0]
-            : [b.r ** 2 / (a.r ** 2 + b.r ** 2), a.r ** 2 / (a.r ** 2 + b.r ** 2)];   // big things push small ones around
+          const hit = (a.vx - b.vx) * dx + (a.vy - b.vy) * dy;
+          // pinned buttons: a hard hit knocks them down, a soft one just makes them swing
+          const fell: Thing[] = [];
+          for (const [t, by, side] of [[a, b, -1], [b, a, 1]] as const) {
+            if (!t.pin || hit < 80) continue;
+            if (hit * (by.r / t.r) > KNOCK) { t.pin = undefined; fell.push(t); }
+            else t.spin -= side * dx * hit * 0.3;
+          }
+          // who moves: big things push small ones around, held and pinned things don't budge
+          const [fa, fb] = [a.held || a.pin, b.held || b.pin];
+          const [ma, mb] = [a.r ** 2, b.r ** 2];
+          const sa = fa ? 0 : fb ? 1 : mb / (ma + mb);
+          const sb = fb ? 0 : fa ? 1 : ma / (ma + mb);
           a.x -= dx * over * sa; a.y -= dy * over * sa;
           b.x += dx * over * sb; b.y += dy * over * sb;
-          const hit = (a.vx - b.vx) * dx + (a.vy - b.vy) * dy;
           if (hit > 0) {
             const push = hit * (hit > 80 ? 1 + BOUNCE : 1);
             a.vx -= dx * push * sa; a.vy -= dy * push * sa;
             b.vx += dx * push * sb; b.vy += dy * push * sb;
+          }
+          // it drops instead of shooting off and taking the whole grid with it
+          for (const t of fell) {
+            const slow = Math.min(1, 350 / Math.hypot(t.vx, t.vy));
+            t.vx *= slow; t.vy *= slow;
           }
           // things leaning on each other lose speed, so a pile comes to rest
           if (Math.abs(hit) < 80) for (const t of [a, b]) if (!t.held) { t.vx *= 0.97; t.vy *= 0.97; }
         }
       }
       for (const t of loose) {
+        if (t.pin) continue;
         if (t.x < t.r) { t.x = t.r; t.vx = Math.abs(t.vx) * BOUNCE; }
         if (t.x > w - t.r) { t.x = w - t.r; t.vx = -Math.abs(t.vx) * BOUNCE; }
         // long things (the banana) lie flat instead of floating on their circle
@@ -390,6 +425,24 @@ const dev = import.meta.env.DEV;    // reminders about missing files only show w
       bag.setAttribute('aria-expanded', 'false');
       bag.setAttribute('aria-label', 'open my bag');
     };
+    // organize: every button jumps to its spot in a grid and hangs there. The junk stays loose
+    const hangUp = () => {
+      const buttons = things.filter((t) => t.el.dataset.place);
+      const [w, size] = [stage.clientWidth, buttons[0].w];
+      const across = w > 600 ? 4 : 3;
+      const gap = Math.min(size * 0.35, (w - across * size) / (across - 1));
+      buttons.forEach((t, i) => {
+        const row = Math.floor(i / across);
+        const inRow = Math.min(across, buttons.length - row * across);   // a short last row is centered
+        const x = w / 2 + (i % across - (inRow - 1) / 2) * (size + gap);
+        t.pin = { x, y: 8 + row * (size + Math.min(gap, 24)) };
+        t.angle = t.spin = t.wait = 0;
+        t.held = t.hopping = false;
+        t.el.classList.add('out');
+      });
+      if (calm.matches) settle(); else wake();
+    };
+    organize.addEventListener('click', hangUp, on);
     bag.addEventListener('click', () => { if (things.length) closeBag(); else openBag(false); }, on);
 
     // ---------- popups. The address changes with them, so it can be copied and sent ----------
@@ -424,7 +477,7 @@ const dev = import.meta.env.DEV;    // reminders about missing files only show w
         const t = things[i];
         const [dx, dy] = [e.clientX - from.x, e.clientY - from.y];
         if (!moved && Math.hypot(dx, dy) < 6) return;     // a shaky click is still a click
-        if (!moved) { moved = t.held = true; el.classList.add('out'); }
+        if (!moved) { moved = t.held = true; t.pin = undefined; el.classList.add('out'); }
         const dt = Math.max((e.timeStamp - from.t) / 1000, 0.008);
         t.x += dx; t.y += dy;
         t.vx = Math.max(-1800, Math.min(1800, dx / dt));
@@ -462,7 +515,10 @@ const dev = import.meta.env.DEV;    // reminders about missing files only show w
     const sizes = new ResizeObserver(() => {
       if (stage.clientWidth === width) return;
       width = stage.clientWidth;
-      if (things.length) openBag(true);
+      if (!things.length) return;
+      const hung = things.some((t) => t.pin);
+      openBag(true);
+      if (hung) hangUp();
     });
     sizes.observe(stage);
 
