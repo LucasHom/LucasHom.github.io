@@ -40,11 +40,25 @@ junk:
 places:
   - id: kiwico
     name: KiwiCo
-    story: "I made short videos for every KiwiCo account, and they got 30M+ views. I also directed ads for cable TV."
+    story: "I made short videos for every KiwiCo account, and they got 30M+ views. I also directed ads for cable TV, and built a workflow that posts our TikToks to YouTube."
     item:
     logo: /logos/experience/kiwico.png
     color: "#1ab064"
-    media: []
+    media:
+      - src: /experience/kiwico/animatronics.webp
+        alt: "Secrets Hidden Behind Animatronic Design, a KiwiCo video on YouTube"
+        url: https://www.youtube.com/watch?v=Y3tNsKF-8CA
+      - src: /experience/kiwico/shorts.webp
+        alt: "KiwiCo shorts: magnetic slime, a smoking bottle and an animatronic dog"
+        url: https://www.youtube.com/@KiwiCo/shorts
+      - src: /experience/kiwico/the-information.webp
+        alt: "The Information: highlights from its Women in Tech, Media and Finance conference"
+        url: https://www.theinformation.com/articles/openais-potential-ipo-ai-ending-9-9-6-wtf-highlights
+      - src: /experience/kiwico/workflow.webp
+        alt: "the workflow that checks, titles and uploads each video"
+        url: /experience/kiwico/workflow.webp
+      - src: /experience/kiwico/ad-results.webp
+        alt: "results for one ad, which made 3.88 times what it cost"
     links: []
 
   - id: highwire

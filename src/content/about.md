@@ -1,8 +1,8 @@
 ---
 # about.md: the about page. Write below the second --- line.
 title: about
-photo: /apple-touch-icon.png   # for now: your profile picture (same as the tab icon). Swap for e.g. /photos/me.webp later
-photoAlt: "My profile picture"
+photo: /photos/lucas.webp
+photoAlt: "Lucas smiling"
 ---
 
 I absolutely LOVE the game development process and the design work that goes behind a larger system game. What brought me into game development was the ability to explore an intersection between the arts and computer science, which has led me to building huge systems for games while also producing art and music that fit my vision.

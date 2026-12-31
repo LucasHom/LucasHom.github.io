@@ -129,6 +129,7 @@ const faves = defineCollection({
 const friends = defineCollection({
   loader: glob({ pattern: 'friends.yaml', base: './src/content' }),
   schema: z.object({
+    show: z.boolean().default(true),           // false = hide the whole wall
     photos: z.array(
       z.object({
         src: z.string(),                       // e.g. /photos/friends/osaka.webp

@@ -11,7 +11,7 @@ import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PaperImage from './PaperImage.astro';
 import Sheet from './Sheet.astro';
-import { assetExists } from '../lib/site';
+import { assetExists, newTab } from '../lib/site';
 
 interface Props { open?: string }   // a place id: start with its popup showing
 const { open } = Astro.props;
@@ -78,13 +78,13 @@ const dev = import.meta.env.DEV;    // reminders about missing files only show w
                     {isVideo(m.src)
                       ? <video src={m.src} aria-label={m.alt} controls playsinline preload="metadata" />
                       : m.url
-                        ? <a href={m.url}><PaperImage src={m.src} alt={m.alt} ratio="16 / 9" /></a>
+                        ? <a href={m.url} {...newTab(m.url)}><PaperImage src={m.src} alt={m.alt} ratio="16 / 9" /></a>
                         : <PaperImage src={m.src} alt={m.alt} ratio="auto" />}
                   </li>
                 ))}
               </ul>
             )}
-            {p.links.length > 0 && <p class="links">{p.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>}
+            {p.links.length > 0 && <p class="links">{p.links.map((l) => <a href={l.url} {...newTab(l.url)}>{l.label}</a>)}</p>}
           </Sheet>
         </dialog>
       ))

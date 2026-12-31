@@ -84,3 +84,7 @@ export function mp3Duration(src?: string | null): number | null {
   }
   return ((buf.length - i) * 8) / (rates[brIdx] * 1000);
 }
+
+/** Links to other sites and to full-size pictures open in a new tab; my own pages don't. Use: <a href={url} {...newTab(url)}> */
+export const newTab = (url?: string | null) =>
+  /^https?:|\.(webp|png|jpe?g)$/.test(url ?? '') ? { target: '_blank', rel: 'noopener' } : {};

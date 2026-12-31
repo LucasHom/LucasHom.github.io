@@ -3,7 +3,7 @@
 // No text on the page: the title is the picture's alt text and hover tooltip.
 // Until the picture exists, a placeholder slot shows where to put it.
 // TEMPLATE for the `faves` schema in src/content.config.ts.
-import { assetExists } from '../lib/site';
+import { assetExists, newTab } from '../lib/site';
 
 interface Props {
   title: string;
@@ -16,7 +16,7 @@ const Tag = link ? 'a' : 'div';
 ---
 
 <li class="fave">
-  <Tag class="tile" href={link || undefined} title={title}>
+  <Tag class="tile" href={link || undefined} {...newTab(link)} title={title}>
     {
       has ? (
         <img src={image} alt={title} loading="lazy" decoding="async" />

@@ -5,6 +5,7 @@ import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Sheet from '../components/Sheet.astro';
 import FaveCard from '../components/FaveCard.astro';
+import PinBoard from '../components/PinBoard.astro';
 import Polaroid from '../components/Polaroid.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 
@@ -12,7 +13,8 @@ const about = await getEntry('about', 'about');
 if (!about) throw new Error('src/content/about.md is missing');
 const { Content } = await render(about);
 const faves = (await getCollection('faves')).sort((a, b) => a.data.order - b.data.order);
-const friends = (await getEntry('friends', 'friends'))?.data.photos ?? [];
+const wall = (await getEntry('friends', 'friends'))?.data;
+const friends = wall?.show ? wall.photos : [];   // on/off switch: show in src/content/friends.yaml
 const photoTilts = [-3, 2, -1.5, 3.5, -2.5, 1, -3.5, 2.5]; // polaroids hang a bit crooked
 ---
 
@@ -53,6 +55,10 @@ const photoTilts = [-3, 2, -1.5, 3.5, -2.5, 1, -3.5, 2.5]; // polaroids hang a b
         </section>
       )
     }
+
+    <section class="inspirations" aria-label="creative inspirations">
+      <PinBoard />
+    </section>
 
     <section class="faves" aria-labelledby="faves-title">
       <h2 id="faves-title" class="faves-title">favorites</h2>
@@ -118,7 +124,7 @@ const photoTilts = [-3, 2, -1.5, 3.5, -2.5, 1, -3.5, 2.5]; // polaroids hang a b
     gap: 3.5rem 1.75rem; /* rows, columns */
   }
 
-  .faves { margin-top: 3rem; }
+  .inspirations, .faves { margin-top: 3rem; }
   .faves-title { font-size: var(--text-xl); }
   .cat { margin-top: 2rem; }
   .cat h3 { font-family: var(--font-display); font-size: 1.75rem; margin: 0 0 0.75rem; }

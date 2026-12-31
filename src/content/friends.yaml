@@ -6,6 +6,8 @@
 #   wide:    true = a wide print (4:3) instead of square, so a group photo fits
 #   zoom:    1.5 = zoom in 1.5x toward `focus`
 #   holder:  what holds it to the wall: blue, green, yellow or orange (a pushpin) or clip (a binder clip)
+show: false     # true = show the photos on the about page, false = hide them
+
 photos:
   # 1
   - src: /photos/friends/osaka.webp

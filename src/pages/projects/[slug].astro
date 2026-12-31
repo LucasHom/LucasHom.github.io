@@ -7,7 +7,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PaperImage from '../../components/PaperImage.astro';
 import Sheet from '../../components/Sheet.astro';
 import ToolChips from '../../components/ToolChips.astro';
-import { assetExists } from '../../lib/site';
+import { assetExists, newTab } from '../../lib/site';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -35,7 +35,7 @@ const { Content } = await render(project);
           {
             data.playLinks.length > 0 && (
               <p class="play">
-                {data.playLinks.map((l) => <a class="button" href={l.url}>{l.label}</a>)}
+                {data.playLinks.map((l) => <a class="button" href={l.url} {...newTab(l.url)}>{l.label}</a>)}
               </p>
             )
           }

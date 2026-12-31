@@ -1,0 +1,80 @@
+---
+// PinBoard: my creative inspirations on a cork board (about page).
+import Pin from './Pin.astro';
+
+// Everything is placed in % of the board, so it all scales together.
+// x, y = the center. w = the width. tilt = degrees.
+
+// the pictures I pin up: these are the main thing. Files go in public/art/board/pinned/
+// { file: 'name.webp', alt: 'what it is', x: 30, y: 30, w: 17, tilt: -3, pin: 'red' },   (pin: blue, green, yellow, orange, red; leave pin out for cutouts; at: how far along the top the pin sits, in %)
+// Later in the list = on top when they overlap.
+const pinned: { file: string; alt: string; x: number; y: number; w: number; tilt: number; pin?: string; at?: number }[] = [
+  { file: 'game-awards.webp', alt: 'the orchestra playing at The Game Awards, Game of the Year on the screen', x: 24, y: 17.5, w: 22, tilt: -5, pin: 'red', at: 40 },
+  { file: 'hylian-shield.webp', alt: 'the Hylian Shield from Zelda', x: 43, y: 18.5, w: 13, tilt: 10 },
+  { file: 'botw.webp', alt: 'Link and Zelda in a field, Breath of the Wild', x: 63, y: 24, w: 28, tilt: 4, pin: 'yellow', at: 58 },
+  { file: 'streamer.webp', alt: 'a streamer in headphones and glasses looking down', x: 22, y: 38.5, w: 17, tilt: 6, pin: 'blue', at: 62 },
+  { file: 'sky-train.webp', alt: 'a blue train flying through the clouds', x: 47.5, y: 44.5, w: 15.5, tilt: -8, pin: 'green', at: 45 },
+  { file: 'battleblock.webp', alt: 'two BattleBlock Theater characters holding a sign', x: 35.6, y: 40, w: 9, tilt: -8 },
+  { file: 'diver.webp', alt: 'a diver giving a thumbs up', x: 82, y: 39, w: 13.5, tilt: 8 },
+  { file: 'boat.webp', alt: 'a little red fishing boat', x: 23.5, y: 67, w: 19, tilt: -6 },
+  { file: 'mario.webp', alt: 'Mario jumping over brick blocks', x: 67, y: 57.5, w: 17, tilt: 5 },
+  { file: 'car-eats-car.webp', alt: 'the grinning red car from Car Eats Car', x: 47, y: 65, w: 18.5, tilt: 6, pin: 'red', at: 42 },
+  { file: 'goose.webp', alt: 'the goose from Untitled Goose Game holding keys', x: 59.5, y: 81, w: 8.5, tilt: -10 },
+  { file: 'swords-souls.webp', alt: 'Swords and Souls', x: 79, y: 76, w: 12.5, tilt: -10 },
+  { file: 'annoying-dog.webp', alt: 'the Annoying Dog from Undertale', x: 38, y: 86, w: 10.5, tilt: 7 },
+];
+
+// my sprites around the edge (public/art/board/): decoration, so they stay a bit quieter
+const stickers = [
+  { file: 'chip', x: 7.5, y: 11, w: 3.4, tilt: -14 },          // SLOTSICK
+  { file: 'mushroom', x: 7, y: 30, w: 3.2, tilt: 16 },       // CSC203 Project 4
+  { file: 'hydrant', x: 8, y: 87, w: 3.2, tilt: -9 },       // Cloud Control
+  { file: 'hoop', x: 91, y: 13, w: 7, tilt: 8 },           // FL Happy Faces
+  { file: 'umbrella', x: 92, y: 63, w: 4.4, tilt: -20 },      // Cloud Control
+  { file: 'blobfish', x: 90.5, y: 87, w: 7, tilt: -8 },    // Hazebane
+];
+---
+
+<div class="board">
+  <img class="cork" src="/art/board/board.webp" width="1920" height="1326" alt="" loading="lazy" decoding="async" />
+  {stickers.map((s) => (
+    <img class="sticker" src={`/art/board/${s.file}.png`} alt="" loading="lazy" style={`left: ${s.x}%; top: ${s.y}%; width: ${s.w}%; rotate: ${s.tilt}deg`} />
+  ))}
+  {pinned.map((p) => (
+    <div class:list={[p.pin ? 'print' : 'cutout']} style={`left: ${p.x}%; top: ${p.y}%; width: ${p.w}%; rotate: ${p.tilt}deg`}>
+      <img src={`/art/board/pinned/${p.file}`} alt={p.alt} loading="lazy" decoding="async" />
+      {p.pin && <span class="tack" style={`left: ${p.at ?? 50}%; width: ${(2.9 / p.w) * 100}%`}><Pin color={p.pin} /></span>}
+    </div>
+  ))}
+</div>
+
+<style>
+  .board {
+    position: relative;
+    aspect-ratio: 1920 / 1326;
+    background: #c08a52;   /* while the picture loads */
+    box-shadow: 0 3px 10px rgb(29 40 48 / 0.35);
+  }
+  .cork { display: block; width: 100%; height: 100%; }
+  .sticker {
+    position: absolute;
+    translate: -50% -50%;
+    image-rendering: pixelated;
+    filter: saturate(0.8) brightness(0.93) drop-shadow(0 1px 1px rgb(0 0 0 / 0.4));   /* flat against the cork */
+  }
+  /* a pinned picture, no border, lifted off the board */
+  .print {
+    position: absolute;
+    translate: -50% -50%;
+    box-shadow: 0 1px 2px rgb(40 20 0 / 0.4), 3px 8px 14px rgb(40 20 0 / 0.5);
+  }
+  /* a picture with a see-through background: the shadow follows its shape */
+  .cutout {
+    position: absolute;
+    translate: -50% -50%;
+    filter: drop-shadow(0 1px 1px rgb(40 20 0 / 0.45)) drop-shadow(3px 6px 6px rgb(40 20 0 / 0.45));
+  }
+  .print img, .cutout img { display: block; width: 100%; height: auto; }
+  .tack { position: absolute; top: 0; translate: -35% -45%; }   /* every pin is the same size */
+  .tack :global(.pin) { width: 100%; }
+</style>
