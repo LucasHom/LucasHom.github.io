@@ -8,7 +8,7 @@
 title: "Build By Bubble"
 summary: "Bubble Blowin' Barry Blowin' Bridges"   # <- 1 line shown on the projects list
 order: 11                              # lower number = shown first
-cover: /projects/build-by-bubble/cover.png
+cover: /projects/build-by-bubble/cover.webp
 coverAlt: "A pixel-art cave level with a small character and a bubble"
 background:                           # e.g. /projects/build-by-bubble/bg.png (faint art behind the page)
 tools: [Unity, Aseprite]   # what you made it with. Logos: public/icons/tools/<name>.svg (see ToolChips.astro)

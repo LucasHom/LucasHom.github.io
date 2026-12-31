@@ -8,7 +8,7 @@
 title: "Mario 64 Level Design"
 summary: "Collect all 6 stars!"   # <- 1 line shown on the projects list
 order: 8                              # lower number = shown first
-cover: /projects/mario-64-level-design/cover.jpg
+cover: /projects/mario-64-level-design/cover.webp
 coverAlt: "Mario standing on brick blocks in a colorful 3D level with a coin nearby"
 background:                           # e.g. /projects/mario-64-level-design/bg.png (faint art behind the page)
 tools: [Unity]   # what you made it with. Logos: public/icons/tools/<name>.svg (see ToolChips.astro)

@@ -16,15 +16,15 @@ order: 3                 # lower number = shown first
 
 entries:
   - title: "Project Hail Mary"
-    image: /faves/movies-shows/project-hail-mary.jpg
+    image: /faves/movies-shows/project-hail-mary.webp
     link:                        # optional
 
   - title: "Regular Show"
-    image: /faves/movies-shows/regular-show.jpg
+    image: /faves/movies-shows/regular-show.webp
     link:                        # optional
 
   - title: "Catch Me If You Can"
-    image: /faves/movies-shows/catch-me-if-you-can.jpg
+    image: /faves/movies-shows/catch-me-if-you-can.webp
     link:                        # optional
 
   - title: "Monster"

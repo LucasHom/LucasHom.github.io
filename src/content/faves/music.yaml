@@ -16,17 +16,17 @@ order: 2                 # lower number = shown first
 
 entries:
   - title: "Nectar by Joji"
-    image: /faves/music/nectar.jpg
+    image: /faves/music/nectar.webp
     link:                        # optional
 
   - title: "Twenty Twenty by Djo"
-    image: /faves/music/twenty-twenty.jpg
+    image: /faves/music/twenty-twenty.webp
     link:                        # optional
 
   - title: "Songs About Jane by Maroon 5"
-    image: /faves/music/songs-about-jane.jpg
+    image: /faves/music/songs-about-jane.webp
     link:                        # optional
 
   - title: "Steven Universe: Season 1 (Original Score)"
-    image: /faves/music/steven-universe-season-1.jpg
+    image: /faves/music/steven-universe-season-1.webp
     link:                        # optional

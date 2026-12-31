@@ -8,30 +8,30 @@
 #   holder:  what holds it to the wall: blue, green, yellow or orange (a pushpin) or clip (a binder clip)
 photos:
   # 1
-  - src: /photos/friends/osaka.jpg
+  - src: /photos/friends/osaka.webp
     alt: Me and three friends doing peace signs under the Glico sign in Osaka at night
     caption: "Glico Man + Super Kawaii"
     holder: clip
     focus: 50% 78%
   # 2
-  - src: /photos/friends/twenties-party.jpg
+  - src: /photos/friends/twenties-party.webp
     alt: Four of us dressed up for a 1920s party in front of gold tinsel
     caption: "College OG's"
     holder: clip
   # 3
-  - src: /photos/friends/gingerbread.jpg
+  - src: /photos/friends/gingerbread.webp
     alt: Eight friends behind a table of gingerbread houses
     caption: "Winning Gingerbread Night!"
     holder: clip
     focus: 50% 40%
   # 4
-  - src: /photos/friends/robot-expo.jpg
+  - src: /photos/friends/robot-expo.webp
     alt: Three of us posing next to a giant robot spider at an expo
     caption: "Opensauce"
     holder: clip
     focus: 35% 50%
   # 5
-  - src: /photos/friends/lake-day.jpg
+  - src: /photos/friends/lake-day.webp
     alt: Four of us sitting in the back of a pickup truck by a lake
     caption: "South Dakota Home Base"
     holder: clip
@@ -39,19 +39,19 @@ photos:
     focus: 25% 40%
     zoom: 1.2
   # 6
-  - src: /photos/friends/halloween.jpg
+  - src: /photos/friends/halloween.webp
     alt: Four of us in Halloween costumes outside at night
     caption: "CPGD Halloween + Aaron from Twilight"
     holder: clip
     focus: 52% 70%
     zoom: 1.3
   # 7
-  - src: /photos/friends/houseboat.jpg
+  - src: /photos/friends/houseboat.webp
     alt: Friends on a houseboat at night, pointing at one of us cleaning a fish
     caption: "Indonesian Child"
     holder: clip
   # 8
-  - src: /photos/friends/road-trip.jpg
+  - src: /photos/friends/road-trip.webp
     alt: Car selfie with two friends in the back seat
     caption: "Me at Safari"
     holder: clip

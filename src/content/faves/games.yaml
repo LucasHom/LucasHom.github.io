@@ -16,15 +16,15 @@ order: 1                 # lower number = shown first
 
 entries:
   - title: "The Legend of Zelda: Breath of the Wild"
-    image: /faves/games/breath-of-the-wild.jpg
+    image: /faves/games/breath-of-the-wild.webp
     link:                        # optional
 
   - title: "Inscryption"
-    image: /faves/games/inscryption.jpg
+    image: /faves/games/inscryption.webp
     link:                        # optional
 
   - title: "Yo-kai Watch 2: Bony Spirits"
-    image: /faves/games/yokai-watch-2.jpg
+    image: /faves/games/yokai-watch-2.webp
     link:                        # optional
 
   - title: "Stardew Valley"

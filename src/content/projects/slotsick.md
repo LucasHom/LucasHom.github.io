@@ -16,7 +16,7 @@ playLinks:
   - label: play in browser on itch.io
     url: https://highwire.itch.io/slotsick
 screenshots:                          # TO ADD ONE: copy a src + alt pair
-  - src: /projects/slotsick/shot-1.png
+  - src: /projects/slotsick/shot-1.webp
     alt: "SLOTSICK! screenshot 1"
   - src: /projects/slotsick/shot-2.png
     alt: "SLOTSICK! screenshot 2"

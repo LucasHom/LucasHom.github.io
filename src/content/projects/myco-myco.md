@@ -8,7 +8,7 @@
 title: "MycoMyco"
 summary: "Myco-manage your colony"   # <- 1 line shown on the projects list
 order: 2                              # lower number = shown first
-cover: /projects/myco-myco/cover.jpg
+cover: /projects/myco-myco/cover.webp
 coverAlt: "MycoMyco title art: spotted mushroom letters over colorful spore territory"
 background:                           # e.g. /projects/myco-myco/bg.png (faint art behind the page)
 tools: [Unity, Netcode for GameObjects, Aseprite, Kira Studio]   # what you made it with. Logos: public/icons/tools/<name>.svg (see ToolChips.astro)

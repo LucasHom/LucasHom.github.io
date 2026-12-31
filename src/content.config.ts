@@ -21,14 +21,13 @@ import { z } from 'astro/zod';
 const imagePath = z.string().nullish();
 const alt = z.string().default('');
 
-// ---------- site.yaml → name, handle, socials, home splash art ----------
+// ---------- site.yaml → name, socials, home splash art ----------
 // Used by: src/layouts/BaseLayout.astro, src/components/Splash.astro,
 //          src/components/Footer.astro, src/pages/about.astro
 const site = defineCollection({
   loader: glob({ pattern: 'site.yaml', base: './src/data' }),
   schema: z.object({
     name: z.string(),
-    handle: z.string(),
     workingOn: z.string().default(''),   // pill on the projects page
     description: z.string().default(''),
     muralNameY: z.number().default(38),  // name offset below the mural's middle, in art pixels
@@ -49,7 +48,7 @@ const site = defineCollection({
       .default([]),
     links: z
       // icon: a file name in public/icons/social/ (without .svg), e.g. github; color: its square
-      .array(z.object({ label: z.string(), url: z.string(), icon: z.string().nullish(), color: z.string().nullish(), note: z.string().nullish() }))
+      .array(z.object({ label: z.string(), url: z.string(), icon: z.string().nullish(), color: z.string().nullish() }))
       .default([]),
   }),
 });
@@ -97,8 +96,6 @@ const music = defineCollection({
       z.object({
         title: z.string(),
         file: z.string(),                   // e.g. /audio/song.mp3
-        cover: imagePath,
-        coverAlt: alt,
         notes: z.string().default(''),
         new: z.boolean().default(false),    // shows a NEW tag in the track list
         fave: z.boolean().default(false),   // shows a heart next to the title
@@ -117,7 +114,6 @@ const faves = defineCollection({
   schema: z.object({
     title: z.string(),
     order: z.number().default(99),
-    intro: z.string().default(''),
     entries: z.array(
       z.object({
         title: z.string(),
@@ -135,7 +131,7 @@ const friends = defineCollection({
   schema: z.object({
     photos: z.array(
       z.object({
-        src: z.string(),                       // e.g. /photos/friends/osaka.jpg
+        src: z.string(),                       // e.g. /photos/friends/osaka.webp
         alt,
         caption: z.string().default(''),       // written on the white strip under the photo
         focus: z.string().default('50% 50%'),  // which part stays in the square crop (x% y%)

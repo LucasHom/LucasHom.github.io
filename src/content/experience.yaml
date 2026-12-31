@@ -58,10 +58,10 @@ places:
       - src: /projects/blankworks/cover.png
         alt: "Blankworks cover art"
         url: /projects/blankworks
-      - src: /projects/hazebane/cover.png
+      - src: /projects/hazebane/cover.webp
         alt: "Hazebane cover art"
         url: /projects/hazebane
-      - src: /projects/myco-myco/cover.jpg
+      - src: /projects/myco-myco/cover.webp
         alt: "MycoMyco cover art"
         url: /projects/myco-myco
     links: []
@@ -80,7 +80,7 @@ places:
     name: Sigma Eta Pi
     story: "I taught members how to start a company: talking to customers, testing ideas and pitching."
     item:
-    logo: /logos/experience/sigma-eta-pi.png
+    logo: /logos/experience/sigma-eta-pi.webp
     logoSize: 0.84
     color: "#0a1e3b"
     media: []
@@ -90,7 +90,7 @@ places:
     name: theCoderSchool
     story: "I taught Python, game design, web and C# at summer camps, and got high schoolers ready for AP Computer Science."
     item:
-    logo: /logos/experience/thecoderschool.png
+    logo: /logos/experience/thecoderschool.webp
     logoSize: 0.84
     color: "#23282c"
     media: []

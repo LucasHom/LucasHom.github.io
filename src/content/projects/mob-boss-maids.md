@@ -8,7 +8,7 @@
 title: "Mob Boss Maids"
 summary: "Do it for ya family eh?"   # <- 1 line shown on the projects list
 order: 6                              # lower number = shown first
-cover: /projects/mob-boss-maids/cover.png
+cover: /projects/mob-boss-maids/cover.webp
 coverAlt: "A blood-splattered kitchen seen in VR, with a gun and a cleaning tool in the hands"
 background:                           # e.g. /projects/mob-boss-maids/bg.png (faint art behind the page)
 tools: [Unity, XR Interaction Toolkit]   # what you made it with. Logos: public/icons/tools/<name>.svg (see ToolChips.astro)
@@ -16,9 +16,9 @@ playLinks:
   - label: download on itch.io
     url: https://highwire.itch.io/mbm
 screenshots:                          # TO ADD ONE: copy a src + alt pair
-  - src: /projects/mob-boss-maids/shot-2.png
+  - src: /projects/mob-boss-maids/shot-2.webp
     alt: "Mob Boss Maids screenshot 1"
-  - src: /projects/mob-boss-maids/shot-3.png
+  - src: /projects/mob-boss-maids/shot-3.webp
     alt: "Mob Boss Maids screenshot 2"
 ---
 

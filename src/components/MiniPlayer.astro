@@ -4,7 +4,7 @@
 // Tracks come from src/content/music/tracks.yaml.
 import Icon from './Icon.astro';
 
-interface Props { tracks: { title: string; file: string; cover?: string | null; notes?: string; start?: boolean }[] }
+interface Props { tracks: { title: string; file: string; notes?: string; start?: boolean }[] }
 const { tracks } = Astro.props;
 const first = tracks.find((t) => t.start) ?? tracks[0]; // the song it starts on (start: true in tracks.yaml)
 ---

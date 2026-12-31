@@ -3,7 +3,6 @@
 # ==========================================================================
 
 name: Lucas Hom          # big title on the home screen + browser tab title
-handle: highwire         # not shown anywhere right now
 description: ""         # optional sentence for search engines / link previews ("" = none)
 
 # The "currently working on" pill at the top of the projects page.

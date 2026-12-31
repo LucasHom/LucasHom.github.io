@@ -8,7 +8,7 @@
 title: "Cloud Control"
 summary: "Protect your community from falling sludge!"   # <- 1 line shown on the projects list
 order: 7                              # lower number = shown first
-cover: /projects/cloud-control/cover.jpg
+cover: /projects/cloud-control/cover.webp
 coverAlt: "Cloud Control title logo over a pixel-art apartment street"
 background:                           # e.g. /projects/cloud-control/bg.png (faint art behind the page)
 tools: [Unity, Aseprite, FL Studio]   # what you made it with. Logos: public/icons/tools/<name>.svg (see ToolChips.astro)
@@ -16,15 +16,15 @@ playLinks:
   - label: download on itch.io
     url: https://highwire.itch.io/cloudcontrol
 screenshots:                          # TO ADD ONE: copy a src + alt pair
-  - src: /projects/cloud-control/shot-1.png
+  - src: /projects/cloud-control/shot-1.webp
     alt: "Cloud Control screenshot 1"
-  - src: /projects/cloud-control/shot-2.png
+  - src: /projects/cloud-control/shot-2.webp
     alt: "Cloud Control screenshot 2"
   - src: /projects/cloud-control/shot-3.png
     alt: "Cloud Control screenshot 3"
-  - src: /projects/cloud-control/shot-4.png
+  - src: /projects/cloud-control/shot-4.webp
     alt: "Cloud Control screenshot 4"
-  - src: /projects/cloud-control/shot-5.jpg
+  - src: /projects/cloud-control/shot-5.webp
     alt: "Cloud Control screenshot 5"
 ---
 

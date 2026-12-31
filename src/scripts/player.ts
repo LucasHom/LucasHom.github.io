@@ -8,7 +8,7 @@
 //   document.addEventListener('player:update', (e) => e.detail ...)
 // ==========================================================================
 
-export type Track = { title: string; file: string; cover?: string | null; notes?: string; start?: boolean };
+export type Track = { title: string; file: string; notes?: string; start?: boolean };
 
 export type PlayerState = {
   tracks: Track[];

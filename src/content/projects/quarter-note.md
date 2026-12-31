@@ -16,9 +16,9 @@ playLinks:
   - label: play in browser on itch.io
     url: https://highwire.itch.io/quarternote
 screenshots:                          # TO ADD ONE: copy a src + alt pair
-  - src: /projects/quarter-note/shot-1.png
+  - src: /projects/quarter-note/shot-1.webp
     alt: "Quarter Note screenshot 1"
-  - src: /projects/quarter-note/shot-2.png
+  - src: /projects/quarter-note/shot-2.webp
     alt: "Quarter Note screenshot 2"
 ---
 

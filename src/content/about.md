@@ -1,7 +1,7 @@
 ---
 # about.md: the about page. Write below the second --- line.
 title: about
-photo: /apple-touch-icon.png   # for now: your profile picture (same as the tab icon). Swap for e.g. /photos/me.jpg later
+photo: /apple-touch-icon.png   # for now: your profile picture (same as the tab icon). Swap for e.g. /photos/me.webp later
 photoAlt: "My profile picture"
 ---
 

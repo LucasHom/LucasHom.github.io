@@ -8,7 +8,7 @@
 title: "Hazebane"
 summary: "To a land without haze"   # <- 1 line shown on the projects list
 order: 1                              # lower number = shown first
-cover: /projects/hazebane/cover.png
+cover: /projects/hazebane/cover.webp
 coverAlt: "Pixel art of a small white-winged creature carrying a tall stack of materials through the haze, with shadowy monsters around it"
 background:                           # e.g. /projects/hazebane/bg.png (faint art behind the page)
 tools: [Unity, Blender, Aseprite, Kira Studio]   # what you made it with. Logos: public/icons/tools/<name>.svg (see ToolChips.astro)
@@ -16,9 +16,9 @@ playLinks:
   - label: play in browser on itch.io
     url: https://highwire.itch.io/hazebane
 screenshots:                          # files in public/projects/hazebane/
-  - src: /projects/hazebane/banner.png
+  - src: /projects/hazebane/banner.webp
     alt: "The Hazebane logo over the ship's deck at sunset, with the leviathan rising behind it"
-  - src: /projects/hazebane/title-art.png
+  - src: /projects/hazebane/title-art.webp
     alt: "The winged creature balancing a tall stack of materials while monsters drift in the haze"
 ---
 
